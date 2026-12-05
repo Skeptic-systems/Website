@@ -23,7 +23,6 @@ import {
 } from "@/lib/github";
 import { requestJson } from "@/lib/request";
 import { useSectionIntersection } from "@/lib/use-section-intersection";
-import { cn } from "@/lib/utils";
 
 const CARD_HOVER_PALETTES = [
   { glow: "rgba(52, 211, 153, 0.18)", border: "rgba(52, 211, 153, 0.35)" },

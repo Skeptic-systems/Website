@@ -1,8 +1,8 @@
-FROM node:20-bullseye-slim AS deps
+FROM node:24-bookworm-slim AS deps
 RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 ENV NODE_ENV=production
-RUN corepack enable && corepack prepare pnpm@10.20.0 --activate
+RUN corepack enable && corepack prepare pnpm@10.34.9 --activate
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
 COPY apps ./apps
 RUN mkdir -p apps/api/drizzle
@@ -12,7 +12,7 @@ FROM deps AS build
 WORKDIR /app/apps/api
 RUN pnpm build
 
-FROM oven/bun:1.1 AS runner
+FROM oven/bun:1 AS runner
 RUN ln -s /usr/local/bin/bun /usr/local/bin/node
 WORKDIR /app/apps/api
 ENV NODE_ENV=production
