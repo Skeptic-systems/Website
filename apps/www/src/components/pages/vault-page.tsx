@@ -1,36 +1,29 @@
 "use client";
 
-import Link from "next/link";
-import { useTranslations } from "next-intl";
-import { useCallback, type ComponentType } from "react";
 import {
+  IconBrandDocker,
   IconCertificate,
   IconClock,
-  IconBrandDocker,
   IconServer2,
   IconTerminal2,
 } from "@tabler/icons-react";
-import {
-  Brain,
-  CaretLeft,
-  CaretRight,
-  type IconWeight,
-} from "phosphor-react";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Brain, CaretLeft, CaretRight, type IconWeight } from "phosphor-react";
+import { type ComponentType, useCallback } from "react";
 
 import { geist } from "@/app/fonts";
 import { sectionHeadingClass } from "@/components/common/section-heading";
-import {
-  type GsapSectionSetup,
-  useGsapSection,
-} from "@/lib/gsap-animations";
-import {
-  buildVaultToolHref,
-  type VaultToolKey,
-  VAULT_TOOLS,
-} from "@/lib/vault";
+import { type GsapSectionSetup, useGsapSection } from "@/lib/gsap-animations";
 import { cn } from "@/lib/utils";
+import { buildVaultToolHref, VAULT_TOOLS, type VaultToolKey } from "@/lib/vault";
 
-type IconComponent = ComponentType<{ className?: string; stroke?: number; weight?: IconWeight; size?: number }>;
+type IconComponent = ComponentType<{
+  className?: string;
+  stroke?: number;
+  weight?: IconWeight;
+  size?: number;
+}>;
 
 const TOOL_ICONS: Record<VaultToolKey, IconComponent> = {
   certConverter: IconCertificate,
@@ -58,7 +51,7 @@ export function VaultPageContent() {
           ease,
           delay: index * 0.06,
           clearProps: "all",
-        },
+        }
       );
     });
 
@@ -75,7 +68,7 @@ export function VaultPageContent() {
           ease,
           scrollTrigger: { trigger: section, start: "top 84%", once: true },
           clearProps: "transform,opacity",
-        },
+        }
       );
 
       const cards = section.querySelectorAll<HTMLElement>("[data-animate='vault-card']");
@@ -92,7 +85,7 @@ export function VaultPageContent() {
             stagger: 0.05,
             scrollTrigger: { trigger: section, start: "top 80%", once: true },
             clearProps: "transform,opacity",
-          },
+          }
         );
       }
     });
@@ -123,10 +116,7 @@ export function VaultPageContent() {
             <div className="relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
               <div className="space-y-5">
                 <div className="space-y-3">
-                  <h1
-                    data-animate="vault-hero"
-                    className={sectionHeadingClass("text-left")}
-                  >
+                  <h1 data-animate="vault-hero" className={sectionHeadingClass("text-left")}>
                     {t("meta.title")}
                   </h1>
                   <p
@@ -144,7 +134,9 @@ export function VaultPageContent() {
               >
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.12),transparent_55%)]" />
                 <div className="relative space-y-4">
-                  <span className={`${geist.className} text-[0.6rem] uppercase tracking-[0.35em] text-neutral-400`}>
+                  <span
+                    className={`${geist.className} text-[0.6rem] uppercase tracking-[0.35em] text-neutral-400`}
+                  >
                     {t("meta.previewPath")}
                   </span>
 
@@ -153,23 +145,37 @@ export function VaultPageContent() {
                     <Link href="/skills" className="block transition hover:text-white">
                       ai-skills/
                     </Link>
-                    <Link href="/vault/cert-converter" className="block transition hover:text-white">
+                    <Link
+                      href="/vault/cert-converter"
+                      className="block transition hover:text-white"
+                    >
                       cert-converter/
                     </Link>
-                    <Link href="/vault/docker-run-to-compose" className="block transition hover:text-white">
+                    <Link
+                      href="/vault/docker-run-to-compose"
+                      className="block transition hover:text-white"
+                    >
                       docker-run-to-compose/
                     </Link>
-                    <Link href="/vault/crontab-converter" className="block transition hover:text-white">
+                    <Link
+                      href="/vault/crontab-converter"
+                      className="block transition hover:text-white"
+                    >
                       crontab-converter/
                     </Link>
-                    <Link href="/vault/quick-commands" className="block transition hover:text-white">
+                    <Link
+                      href="/vault/quick-commands"
+                      className="block transition hover:text-white"
+                    >
                       quick-commands/
                     </Link>
-                    <Link href="/vault/hostname-generator" className="block transition hover:text-white">
+                    <Link
+                      href="/vault/hostname-generator"
+                      className="block transition hover:text-white"
+                    >
                       hostname-generator/
                     </Link>
                   </div>
-
                 </div>
               </div>
             </div>
@@ -186,14 +192,19 @@ export function VaultPageContent() {
                 <Brain className="h-6 w-6" weight="fill" />
               </div>
               <div className="relative min-w-0 flex-1">
-                <h2 className={`${geist.className} text-lg font-bold text-neutral-900 dark:text-neutral-50`}>
+                <h2
+                  className={`${geist.className} text-lg font-bold text-neutral-900 dark:text-neutral-50`}
+                >
                   {t("aiSkills.headline")}
                 </h2>
                 <p className="mt-1 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
                   {t("aiSkills.description")}
                 </p>
               </div>
-              <CaretRight className="h-5 w-5 shrink-0 text-neutral-400 transition group-hover:translate-x-0.5 group-hover:text-neutral-600 dark:text-neutral-500 dark:group-hover:text-neutral-300" weight="bold" />
+              <CaretRight
+                className="h-5 w-5 shrink-0 text-neutral-400 transition group-hover:translate-x-0.5 group-hover:text-neutral-600 dark:text-neutral-500 dark:group-hover:text-neutral-300"
+                weight="bold"
+              />
             </Link>
 
             {VAULT_TOOLS.map((tool) => {
@@ -214,20 +225,25 @@ export function VaultPageContent() {
                   <div
                     className={cn(
                       "relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-neutral-900/90 text-white shadow-md ring-1 ring-white/10 dark:bg-white/10",
-                      tool.palette.accent,
+                      tool.palette.accent
                     )}
                   >
                     <IconComponent className="h-6 w-6" stroke={1.5} />
                   </div>
                   <div className="relative min-w-0 flex-1">
-                    <h2 className={`${geist.className} text-lg font-bold text-neutral-900 dark:text-neutral-50`}>
+                    <h2
+                      className={`${geist.className} text-lg font-bold text-neutral-900 dark:text-neutral-50`}
+                    >
                       {t(`tools.${tool.key}.title`)}
                     </h2>
                     <p className="mt-1 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
                       {t(`tools.${tool.key}.description`)}
                     </p>
                   </div>
-                  <CaretRight className="h-5 w-5 shrink-0 text-neutral-400 transition group-hover:translate-x-0.5 group-hover:text-neutral-600 dark:text-neutral-500 dark:group-hover:text-neutral-300" weight="bold" />
+                  <CaretRight
+                    className="h-5 w-5 shrink-0 text-neutral-400 transition group-hover:translate-x-0.5 group-hover:text-neutral-600 dark:text-neutral-500 dark:group-hover:text-neutral-300"
+                    weight="bold"
+                  />
                 </Link>
               );
             })}

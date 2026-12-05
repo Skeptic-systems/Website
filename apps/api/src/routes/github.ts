@@ -1,5 +1,6 @@
 import { Hono } from "hono";
-
+import { githubEnv } from "../config/env";
+import { redis } from "../lib/redis";
 import type {
   GitHubContentEntry,
   GitHubFileContent,
@@ -13,8 +14,6 @@ import {
   fetchGitHubRepositoryFile,
   fetchGitHubRepositoryReadme,
 } from "../services/github";
-import { githubEnv } from "../config/env";
-import { redis } from "../lib/redis";
 
 export const githubRoutes = new Hono();
 
@@ -43,7 +42,9 @@ const readCachedPinnedRepositories = async (): Promise<GitHubPinnedRepository[] 
   }
 };
 
-const writeCachedPinnedRepositories = async (repositories: GitHubPinnedRepository[]): Promise<void> => {
+const writeCachedPinnedRepositories = async (
+  repositories: GitHubPinnedRepository[]
+): Promise<void> => {
   try {
     const payload = JSON.stringify({ repositories });
     await redis.set(PINNED_CACHE_KEY, payload, "EX", PINNED_CACHE_TTL_SECONDS);
@@ -103,7 +104,9 @@ githubRoutes.get("/pinned", async (c) => {
 
     if (cachedRepositories) {
       c.header("X-Cache", "HIT");
-      return c.json<{ repositories: GitHubPinnedRepository[] }>({ repositories: cachedRepositories });
+      return c.json<{ repositories: GitHubPinnedRepository[] }>({
+        repositories: cachedRepositories,
+      });
     }
 
     const repositories = await fetchGitHubPinnedRepositories();
@@ -131,7 +134,10 @@ githubRoutes.get("/repos/:repo/contents", async (c) => {
     return c.json({ error: "Repository name must be provided" }, 400);
   }
 
-  const repository = buildRepositoryIdentifier(repoParam, typeof ownerParam === "string" ? ownerParam : null);
+  const repository = buildRepositoryIdentifier(
+    repoParam,
+    typeof ownerParam === "string" ? ownerParam : null
+  );
 
   if (repository === null) {
     return c.json(
@@ -145,10 +151,7 @@ githubRoutes.get("/repos/:repo/contents", async (c) => {
 
   const rawPath = typeof pathParam === "string" ? pathParam : "";
   const path = sanitizeRelativePath(rawPath);
-  const ref =
-    typeof refParam === "string" && refParam.trim().length > 0
-      ? refParam.trim()
-      : null;
+  const ref = typeof refParam === "string" && refParam.trim().length > 0 ? refParam.trim() : null;
 
   try {
     const entries = await fetchGitHubRepositoryContents(repository, path, ref);
@@ -173,7 +176,10 @@ githubRoutes.get("/repos/:repo/file", async (c) => {
     return c.json({ error: "Repository name must be provided" }, 400);
   }
 
-  const repository = buildRepositoryIdentifier(repoParam, typeof ownerParam === "string" ? ownerParam : null);
+  const repository = buildRepositoryIdentifier(
+    repoParam,
+    typeof ownerParam === "string" ? ownerParam : null
+  );
 
   if (repository === null) {
     return c.json(
@@ -195,10 +201,7 @@ githubRoutes.get("/repos/:repo/file", async (c) => {
     return c.json({ error: "File path must not be empty" }, 400);
   }
 
-  const ref =
-    typeof refParam === "string" && refParam.trim().length > 0
-      ? refParam.trim()
-      : null;
+  const ref = typeof refParam === "string" && refParam.trim().length > 0 ? refParam.trim() : null;
 
   try {
     const file = await fetchGitHubRepositoryFile(repository, sanitizedPath, ref);
@@ -222,7 +225,10 @@ githubRoutes.get("/repos/:repo/readme", async (c) => {
     return c.json({ error: "Repository name must be provided" }, 400);
   }
 
-  const repository = buildRepositoryIdentifier(repoParam, typeof ownerParam === "string" ? ownerParam : null);
+  const repository = buildRepositoryIdentifier(
+    repoParam,
+    typeof ownerParam === "string" ? ownerParam : null
+  );
 
   if (repository === null) {
     return c.json(
@@ -234,10 +240,7 @@ githubRoutes.get("/repos/:repo/readme", async (c) => {
     );
   }
 
-  const ref =
-    typeof refParam === "string" && refParam.trim().length > 0
-      ? refParam.trim()
-      : null;
+  const ref = typeof refParam === "string" && refParam.trim().length > 0 ? refParam.trim() : null;
 
   try {
     const readme = await fetchGitHubRepositoryReadme(repository, ref);
@@ -251,5 +254,3 @@ githubRoutes.get("/repos/:repo/readme", async (c) => {
     return c.json({ error: "Failed to fetch GitHub README" }, 502);
   }
 });
-
-

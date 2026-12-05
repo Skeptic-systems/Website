@@ -185,8 +185,7 @@ const mapTrackBase = (track: SpotifyApiTrack): SpotifyTrack => ({
   album: {
     id: track.album.id,
     name: track.album.name,
-    imageUrl:
-      track.album.images.length > 0 ? track.album.images[0]!.url : null,
+    imageUrl: track.album.images[0]?.url ?? null,
   },
 });
 
@@ -195,9 +194,7 @@ const mapTopTrack = (track: SpotifyApiTrack, index: number): SpotifyTopTrack => 
   rank: index + 1,
 });
 
-const fetchSpotifyTopTracksLive = async (
-  accessToken?: string
-): Promise<SpotifyTopTrack[]> => {
+const fetchSpotifyTopTracksLive = async (accessToken?: string): Promise<SpotifyTopTrack[]> => {
   const token = typeof accessToken === "string" ? accessToken : await requestAccessToken();
 
   const url = new URL(SPOTIFY_TOP_TRACKS_URL);
@@ -263,9 +260,7 @@ const fetchSpotifyCurrentlyPlayingLive = async (
     isPlaying: Boolean(payload.is_playing),
     progressMs: typeof payload.progress_ms === "number" ? payload.progress_ms : null,
     currentlyPlayingType:
-      typeof payload.currently_playing_type === "string"
-        ? payload.currently_playing_type
-        : null,
+      typeof payload.currently_playing_type === "string" ? payload.currently_playing_type : null,
     track: payload.item ? mapTrackBase(payload.item) : null,
   };
 };
@@ -295,16 +290,18 @@ const verifySpotifyScopes = async (accessToken: string): Promise<void> => {
   const scopeIssues: string[] = [];
 
   if (topTracksResult.status === "rejected") {
-    const reason = topTracksResult.reason instanceof Error
-      ? topTracksResult.reason.message
-      : String(topTracksResult.reason);
+    const reason =
+      topTracksResult.reason instanceof Error
+        ? topTracksResult.reason.message
+        : String(topTracksResult.reason);
     scopeIssues.push(`user-top-read (${reason})`);
   }
 
   if (currentlyPlayingResult.status === "rejected") {
-    const reason = currentlyPlayingResult.reason instanceof Error
-      ? currentlyPlayingResult.reason.message
-      : String(currentlyPlayingResult.reason);
+    const reason =
+      currentlyPlayingResult.reason instanceof Error
+        ? currentlyPlayingResult.reason.message
+        : String(currentlyPlayingResult.reason);
     scopeIssues.push(`user-read-currently-playing (${reason})`);
   }
 
@@ -317,4 +314,3 @@ export const verifySpotifyConnection = async (): Promise<void> => {
   const accessToken = await requestAccessToken();
   await verifySpotifyScopes(accessToken);
 };
-

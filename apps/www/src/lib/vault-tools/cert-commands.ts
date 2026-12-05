@@ -117,24 +117,18 @@ export type OperationSpec = {
 
 const VALID_TARGETS: Record<SourceType, readonly TargetType[]> = {
   pemCert: [
-    "derCert", "pkcs7",
-    "pkcs12", "chainBundle",
-    "certDetails", "expiryCheck", "fingerprint",
-  ],
-  derCert: [
-    "pemCert",
+    "derCert",
+    "pkcs7",
     "pkcs12",
-    "certDetails", "expiryCheck", "fingerprint",
-  ],
-  pkcs12: [
-    "pemCert", "derCert", "pkcs7",
+    "chainBundle",
     "certDetails",
+    "expiryCheck",
+    "fingerprint",
   ],
+  derCert: ["pemCert", "pkcs12", "certDetails", "expiryCheck", "fingerprint"],
+  pkcs12: ["pemCert", "derCert", "pkcs7", "certDetails"],
   pkcs7: ["pemCert"],
-  privateKey: [
-    "publicKey", "encryptedKey", "pkcs8Key",
-    "csr", "selfSignedFromKey",
-  ],
+  privateKey: ["publicKey", "encryptedKey", "pkcs8Key", "csr", "selfSignedFromKey"],
   encryptedKey: ["decryptedKey", "publicKey"],
   csr: ["viewCsr", "selfSignedFromCsr"],
   certAndKey: ["pkcs12", "keyMatch"],
@@ -158,7 +152,10 @@ const subjectString = (p: CertParams): string => {
 
 const sanFlags = (san: string): string => {
   if (!san.trim()) return "";
-  const entries = san.split(",").map((s) => s.trim()).filter(Boolean);
+  const entries = san
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
   const values = entries.map((e) => {
     if (/^\d+\.\d+\.\d+\.\d+$/.test(e)) return `IP:${e}`;
     return `DNS:${e}`;
@@ -183,9 +180,24 @@ const locality: ParamField = { key: "locality", required: false, type: "text" };
 const email: ParamField = { key: "email", required: false, type: "text" };
 const sanField: ParamField = { key: "san", required: false, type: "text" };
 const days: ParamField = { key: "days", required: false, type: "text" };
-const keySize: ParamField = { key: "keySize", required: true, type: "select", options: ["2048", "4096"] };
-const curve: ParamField = { key: "curve", required: true, type: "select", options: ["prime256v1", "secp384r1", "secp521r1"] };
-const hash: ParamField = { key: "hash", required: false, type: "select", options: ["sha256", "sha384", "sha512"] };
+const keySize: ParamField = {
+  key: "keySize",
+  required: true,
+  type: "select",
+  options: ["2048", "4096"],
+};
+const curve: ParamField = {
+  key: "curve",
+  required: true,
+  type: "select",
+  options: ["prime256v1", "secp384r1", "secp521r1"],
+};
+const hash: ParamField = {
+  key: "hash",
+  required: false,
+  type: "select",
+  options: ["sha256", "sha384", "sha512"],
+};
 
 const OPERATIONS: Record<string, OperationSpec> = {
   // ── PEM Certificate ──
@@ -218,18 +230,15 @@ const OPERATIONS: Record<string, OperationSpec> = {
   },
   "pemCert->certDetails": {
     params: [inFile],
-    generate: (p) =>
-      `openssl x509 -in ${f(p.inputFile, "cert.pem")} -text -noout`,
+    generate: (p) => `openssl x509 -in ${f(p.inputFile, "cert.pem")} -text -noout`,
   },
   "pemCert->expiryCheck": {
     params: [inFile],
-    generate: (p) =>
-      `openssl x509 -in ${f(p.inputFile, "cert.pem")} -noout -dates`,
+    generate: (p) => `openssl x509 -in ${f(p.inputFile, "cert.pem")} -noout -dates`,
   },
   "pemCert->fingerprint": {
     params: [inFile],
-    generate: (p) =>
-      `openssl x509 -in ${f(p.inputFile, "cert.pem")} -noout -fingerprint -sha256`,
+    generate: (p) => `openssl x509 -in ${f(p.inputFile, "cert.pem")} -noout -fingerprint -sha256`,
   },
 
   // ── DER Certificate ──
@@ -251,13 +260,11 @@ const OPERATIONS: Record<string, OperationSpec> = {
   },
   "derCert->certDetails": {
     params: [inFile],
-    generate: (p) =>
-      `openssl x509 -in ${f(p.inputFile, "cert.der")} -inform DER -text -noout`,
+    generate: (p) => `openssl x509 -in ${f(p.inputFile, "cert.der")} -inform DER -text -noout`,
   },
   "derCert->expiryCheck": {
     params: [inFile],
-    generate: (p) =>
-      `openssl x509 -in ${f(p.inputFile, "cert.der")} -inform DER -noout -dates`,
+    generate: (p) => `openssl x509 -in ${f(p.inputFile, "cert.der")} -inform DER -noout -dates`,
   },
   "derCert->fingerprint": {
     params: [inFile],
@@ -367,8 +374,7 @@ const OPERATIONS: Record<string, OperationSpec> = {
   // ── CSR ──
   "csr->viewCsr": {
     params: [inFile],
-    generate: (p) =>
-      `openssl req -in ${f(p.inputFile, "request.csr")} -text -noout -verify`,
+    generate: (p) => `openssl req -in ${f(p.inputFile, "request.csr")} -text -noout -verify`,
   },
   "csr->selfSignedFromCsr": {
     params: [inFile, keyFile, outFile, days, hash],
@@ -430,12 +436,39 @@ const OPERATIONS: Record<string, OperationSpec> = {
     },
   },
   "none->csrAndKey": {
-    params: [outFile, keyFile, keySize, hash, sanField, cn, org, ou, country, stField, locality, email],
+    params: [
+      outFile,
+      keyFile,
+      keySize,
+      hash,
+      sanField,
+      cn,
+      org,
+      ou,
+      country,
+      stField,
+      locality,
+      email,
+    ],
     generate: (p) =>
       `openssl req -new -newkey rsa:${p.keySize || "2048"} -${p.hash || "sha256"} -nodes -keyout ${f(p.keyFile, "private.key")} -subj ${subjectString(p)}${sanFlags(p.san)} -out ${f(p.outputFile, "request.csr")}`,
   },
   "none->selfSigned": {
-    params: [outFile, keyFile, days, keySize, hash, sanField, cn, org, ou, country, stField, locality, email],
+    params: [
+      outFile,
+      keyFile,
+      days,
+      keySize,
+      hash,
+      sanField,
+      cn,
+      org,
+      ou,
+      country,
+      stField,
+      locality,
+      email,
+    ],
     generate: (p) =>
       `openssl req -x509 -newkey rsa:${p.keySize || "2048"} -${p.hash || "sha256"} -days ${f(p.days, "365")} -nodes -keyout ${f(p.keyFile, "private.key")} -subj ${subjectString(p)}${sanFlags(p.san)} -out ${f(p.outputFile, "selfsigned.pem")}`,
   },
@@ -444,15 +477,13 @@ const OPERATIONS: Record<string, OperationSpec> = {
 export const getValidTargets = (source: SourceType): readonly TargetType[] =>
   VALID_TARGETS[source] ?? [];
 
-export const getOperationSpec = (
-  source: SourceType,
-  target: TargetType,
-): OperationSpec | null => OPERATIONS[`${source}->${target}`] ?? null;
+export const getOperationSpec = (source: SourceType, target: TargetType): OperationSpec | null =>
+  OPERATIONS[`${source}->${target}`] ?? null;
 
 export const generateCommand = (
   source: SourceType,
   target: TargetType,
-  params: CertParams,
+  params: CertParams
 ): string | null => {
   const spec = getOperationSpec(source, target);
   if (!spec) return null;

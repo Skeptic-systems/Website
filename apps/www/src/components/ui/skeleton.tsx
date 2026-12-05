@@ -10,7 +10,7 @@ export function Skeleton({ className, accentColor }: SkeletonProps) {
     <div
       className={cn(
         "relative overflow-hidden rounded-2xl bg-neutral-100/70 dark:bg-neutral-800/50",
-        className,
+        className
       )}
     >
       <div

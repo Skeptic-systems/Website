@@ -33,9 +33,3 @@ jellyfinRoutes.get("/active-sessions", async (c) => {
     return c.json({ error: "Failed to load Jellyfin sessions" }, 502);
   }
 });
-
-
-
-
-
-

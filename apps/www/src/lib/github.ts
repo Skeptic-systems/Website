@@ -4,7 +4,7 @@ export type AsyncState<T> = {
   error: string | null;
 };
 
-export const createAsyncState = <T,>(): AsyncState<T> => ({
+export const createAsyncState = <T>(): AsyncState<T> => ({
   status: "idle",
   data: null,
   error: null,
@@ -130,5 +130,3 @@ export const formatUpdatedDate = (value: string, locale: string): string => {
 
 export const formatCount = (value: number, locale: string): string =>
   new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(value);
-
-

@@ -1,8 +1,8 @@
-import { sql } from "drizzle-orm";
-import { migrate as applySqlMigrations } from "drizzle-orm/postgres-js/migrator";
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { sql } from "drizzle-orm";
+import { migrate as applySqlMigrations } from "drizzle-orm/postgres-js/migrator";
 import { db } from "../db";
 
 const DEFAULT_WAIT_RETRIES = 20;
@@ -24,7 +24,14 @@ const TABLE_DEFINITIONS = {
   ai_moderation_entries: ["id", "user_id", "text_default", "text_en", "text_de"],
   terminal_sessions: ["id", "text_count", "text_limit", "created_at", "updated_at", "expires_at"],
   terminal_messages: ["id", "session_id", "text_default", "text_en", "text_de", "created_at"],
-  terminal_message_reports: ["id", "message_id", "session_id", "reason", "description", "created_at"],
+  terminal_message_reports: [
+    "id",
+    "message_id",
+    "session_id",
+    "reason",
+    "description",
+    "created_at",
+  ],
 } as const;
 
 const ENUM_DEFINITIONS = {
@@ -93,7 +100,7 @@ const waitForDatabaseAvailability = async (): Promise<void> => {
 
       const message = error instanceof Error ? error.message : "Unknown error";
       console.warn(
-        `[database] Connection attempt ${attempt} failed: ${message}. Retrying in ${DEFAULT_WAIT_DELAY_MS}ms.`,
+        `[database] Connection attempt ${attempt} failed: ${message}. Retrying in ${DEFAULT_WAIT_DELAY_MS}ms.`
       );
       await pause(DEFAULT_WAIT_DELAY_MS);
     }
@@ -152,7 +159,10 @@ const logDatabaseSnapshot = async (): Promise<void> => {
   }
 };
 
-const inspectEnumState = async (): Promise<{ missingEnumTypes: EnumName[]; missingEnumValues: EnumDiffMap }> => {
+const inspectEnumState = async (): Promise<{
+  missingEnumTypes: EnumName[];
+  missingEnumValues: EnumDiffMap;
+}> => {
   const enumNames = Object.keys(ENUM_DEFINITIONS) as EnumName[];
   const missingEnumTypes: EnumName[] = [];
   const missingEnumValues: EnumDiffMap = {};
@@ -347,7 +357,9 @@ const synchronizeDatabaseSchema = async (): Promise<void> => {
   const verificationDecision = determineSchemaDecision(verification);
 
   if (verificationDecision.action !== "skip") {
-    throw new Error(`[database] Schema mismatch persists after ${decision.action}: ${verificationDecision.reason}`);
+    throw new Error(
+      `[database] Schema mismatch persists after ${decision.action}: ${verificationDecision.reason}`
+    );
   }
 
   console.log("[database] Schema synchronized successfully");
@@ -497,7 +509,9 @@ async function ensureUserProfileSchema(): Promise<void> {
         `);
       }
     } else {
-      console.warn('[database] Legacy table "users" missing auth_user_id column; skipping data migration.');
+      console.warn(
+        '[database] Legacy table "users" missing auth_user_id column; skipping data migration.'
+      );
     }
 
     await db.execute(sql`DROP TABLE IF EXISTS users_legacy;`);
@@ -515,7 +529,7 @@ async function ensureAiModerationEntriesTable(): Promise<void> {
       text_de TEXT
     );
   `);
-};
+}
 
 async function ensureTerminalEnums(): Promise<void> {
   await db.execute(sql`
@@ -559,7 +573,7 @@ async function ensureTerminalEnums(): Promise<void> {
     END;
     $$;
   `);
-};
+}
 
 export async function ensureTerminalTables(): Promise<void> {
   await db.execute(sql`
@@ -584,19 +598,25 @@ export async function ensureTerminalTables(): Promise<void> {
     );
   `);
 
-  await db.execute(sql`
+  await db
+    .execute(sql`
     ALTER TABLE terminal_messages ALTER COLUMN session_id DROP NOT NULL;
-  `).catch(() => {});
+  `)
+    .catch(() => {});
 
-  await db.execute(sql`
+  await db
+    .execute(sql`
     ALTER TABLE terminal_messages DROP CONSTRAINT IF EXISTS terminal_messages_session_id_terminal_sessions_id_fk;
-  `).catch(() => {});
+  `)
+    .catch(() => {});
 
-  await db.execute(sql`
+  await db
+    .execute(sql`
     ALTER TABLE terminal_messages
       ADD CONSTRAINT terminal_messages_session_id_terminal_sessions_id_fk
       FOREIGN KEY (session_id) REFERENCES terminal_sessions(id) ON DELETE SET NULL;
-  `).catch(() => {});
+  `)
+    .catch(() => {});
 
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS terminal_sessions_expires_idx ON terminal_sessions (expires_at);
@@ -621,7 +641,7 @@ export async function ensureTerminalTables(): Promise<void> {
     CREATE UNIQUE INDEX IF NOT EXISTS terminal_message_reports_message_session_idx
       ON terminal_message_reports (message_id, session_id);
   `);
-};
+}
 
 async function runManualSchemaSync(reason: string): Promise<void> {
   console.log(`[database] Manual schema sync → ${reason}`);
@@ -640,4 +660,3 @@ export const initializeDatabase = async (): Promise<void> => {
   await ensureTerminalEnums();
   await ensureTerminalTables();
 };
-

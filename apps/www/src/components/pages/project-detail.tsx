@@ -1,26 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CaretDown, CaretLeft, CaretRight, FileText, FolderSimple } from "phosphor-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { geist } from "@/app/fonts";
-import { MarkdownContent } from "@/components/common/markdown-content";
 import { LanguageBadge } from "@/components/common/github-language-badge";
+import { MarkdownContent } from "@/components/common/markdown-content";
 import { Button } from "@/components/ui/button";
 import {
   type AsyncState,
-  type GitHubContentEntry,
-  type GitHubPinnedRepository,
-  type GitHubReadme,
   type ContentsResponse,
-  type ReadmeResponse,
   createAsyncState,
   formatCount,
   formatUpdatedDate,
+  type GitHubContentEntry,
+  type GitHubPinnedRepository,
+  type GitHubReadme,
   getAccentColor,
   hexToRgba,
+  type ReadmeResponse,
 } from "@/lib/github";
 import { requestJson } from "@/lib/request";
 import { cn } from "@/lib/utils";
@@ -41,7 +41,9 @@ export function ProjectDetail({ repository }: ProjectDetailProps) {
     throw new Error("Missing NEXT_PUBLIC_API_URL environment variable");
   }
 
-  const [readmeState, setReadmeState] = useState<AsyncState<GitHubReadme>>(createAsyncState<GitHubReadme>());
+  const [readmeState, setReadmeState] = useState<AsyncState<GitHubReadme>>(
+    createAsyncState<GitHubReadme>()
+  );
   const [treeState, setTreeState] = useState<TreeState>({});
   const [expandedPaths, setExpandedPaths] = useState<string[]>([]);
 
@@ -158,7 +160,9 @@ export function ProjectDetail({ repository }: ProjectDetailProps) {
 
       setExpandedPaths((previous) => {
         const isExpanded = previous.includes(entry.path);
-        const next = isExpanded ? previous.filter((value) => value !== entry.path) : [...previous, entry.path];
+        const next = isExpanded
+          ? previous.filter((value) => value !== entry.path)
+          : [...previous, entry.path];
 
         if (!isExpanded) {
           const state = treeState[entry.path];
@@ -212,7 +216,11 @@ export function ProjectDetail({ repository }: ProjectDetailProps) {
         const entries = state.data ?? [];
 
         if (entries.length === 0) {
-          return <p className="text-sm text-neutral-500 dark:text-neutral-400">{t("detail.emptyStructure")}</p>;
+          return (
+            <p className="text-sm text-neutral-500 dark:text-neutral-400">
+              {t("detail.emptyStructure")}
+            </p>
+          );
         }
 
         const sortedEntries = [...entries].sort((a, b) => {
@@ -252,9 +260,15 @@ export function ProjectDetail({ repository }: ProjectDetailProps) {
                   >
                     {isDirectory ? (
                       <span className="flex items-center gap-2 text-neutral-600 dark:text-neutral-300">
-                        {isExpanded ? <CaretDown className="h-4 w-4" /> : <CaretRight className="h-4 w-4" />}
+                        {isExpanded ? (
+                          <CaretDown className="h-4 w-4" />
+                        ) : (
+                          <CaretRight className="h-4 w-4" />
+                        )}
                         <FolderSimple className="h-4 w-4 text-emerald-400" weight="fill" />
-                        <span className="font-medium text-neutral-700 dark:text-neutral-200">{entry.name}</span>
+                        <span className="font-medium text-neutral-700 dark:text-neutral-200">
+                          {entry.name}
+                        </span>
                       </span>
                     ) : (
                       <span className="flex items-center gap-2">
@@ -264,9 +278,7 @@ export function ProjectDetail({ repository }: ProjectDetailProps) {
                     )}
                   </button>
                   {isDirectory && isExpanded ? (
-                    <div className="pl-6">
-                      {renderEntries(entry.path, childState, depth + 1)}
-                    </div>
+                    <div className="pl-6">{renderEntries(entry.path, childState, depth + 1)}</div>
                   ) : null}
                 </li>
               );
@@ -319,15 +331,21 @@ export function ProjectDetail({ repository }: ProjectDetailProps) {
               <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <p className={`${geist.className} text-xs uppercase tracking-[0.28em] text-neutral-500 dark:text-neutral-400`}>
+                    <p
+                      className={`${geist.className} text-xs uppercase tracking-[0.28em] text-neutral-500 dark:text-neutral-400`}
+                    >
                       {repository.owner}
                     </p>
-                    <h1 className={`${geist.className} text-4xl sm:text-5xl font-semibold text-neutral-900 dark:text-neutral-50`}>
+                    <h1
+                      className={`${geist.className} text-4xl sm:text-5xl font-semibold text-neutral-900 dark:text-neutral-50`}
+                    >
                       {repository.name}
                     </h1>
                   </div>
                   {repository.description ? (
-                    <p className="max-w-3xl text-base text-neutral-600 dark:text-neutral-300">{repository.description}</p>
+                    <p className="max-w-3xl text-base text-neutral-600 dark:text-neutral-300">
+                      {repository.description}
+                    </p>
                   ) : null}
                   <p className="text-sm uppercase tracking-[0.32em] text-neutral-400">
                     {t("card.updated", { date: updatedAt })}
@@ -365,7 +383,9 @@ export function ProjectDetail({ repository }: ProjectDetailProps) {
             <div className="grid gap-16 px-10 py-12 lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)]">
               <section className="space-y-6">
                 <div className="flex items-center justify-between gap-3">
-                  <h2 className={`${geist.className} text-sm uppercase tracking-[0.3em] text-neutral-500 dark:text-neutral-400`}>
+                  <h2
+                    className={`${geist.className} text-sm uppercase tracking-[0.3em] text-neutral-500 dark:text-neutral-400`}
+                  >
                     {t("detail.readme")}
                   </h2>
                   {readmeState.status === "error" ? (
@@ -381,10 +401,17 @@ export function ProjectDetail({ repository }: ProjectDetailProps) {
 
                 {readmeState.status === "loading" ? (
                   <div className="space-y-3">
-                    {Array.from({ length: 5 }).map((_, index) => (
-                      <div key={`readme-skeleton-${index}`} className="h-4 w-full animate-pulse rounded-full bg-neutral-200/80 dark:bg-neutral-800/70" />
-                    ))}
-                    <div className="text-xs text-neutral-500 dark:text-neutral-400">{t("detail.loadingReadme")}</div>
+                    {Array.from({ length: 5 }, (_, index) => `readme-skeleton-${index}`).map(
+                      (skeletonKey) => (
+                        <div
+                          key={skeletonKey}
+                          className="h-4 w-full animate-pulse rounded-full bg-neutral-200/80 dark:bg-neutral-800/70"
+                        />
+                      )
+                    )}
+                    <div className="text-xs text-neutral-500 dark:text-neutral-400">
+                      {t("detail.loadingReadme")}
+                    </div>
                   </div>
                 ) : null}
 
@@ -396,16 +423,23 @@ export function ProjectDetail({ repository }: ProjectDetailProps) {
 
                 {readmeState.status === "loaded" && readmeState.data ? (
                   readmeState.data.content.trim().length > 0 ? (
-                    <MarkdownContent content={readmeState.data.content} options={{ linkBase: readmeBase }} />
+                    <MarkdownContent
+                      content={readmeState.data.content}
+                      options={{ linkBase: readmeBase }}
+                    />
                   ) : (
-                    <p className="text-sm text-neutral-600 dark:text-neutral-300">{t("detail.emptyReadme")}</p>
+                    <p className="text-sm text-neutral-600 dark:text-neutral-300">
+                      {t("detail.emptyReadme")}
+                    </p>
                   )
                 ) : null}
               </section>
 
               <section className="space-y-6">
                 <div className="flex items-center justify-between gap-3">
-                  <h2 className={`${geist.className} text-sm uppercase tracking-[0.3em] text-neutral-500 dark:text-neutral-400`}>
+                  <h2
+                    className={`${geist.className} text-sm uppercase tracking-[0.3em] text-neutral-500 dark:text-neutral-400`}
+                  >
                     {t("detail.structure")}
                   </h2>
                   {rootState.status === "error" ? (
@@ -428,5 +462,3 @@ export function ProjectDetail({ repository }: ProjectDetailProps) {
     </div>
   );
 }
-
-

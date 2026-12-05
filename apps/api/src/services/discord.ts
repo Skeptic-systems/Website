@@ -149,7 +149,10 @@ const createCachedFetcher = <T>(fetcher: () => Promise<T>, ttlMs: number) => {
   };
 };
 
-const resolveDiscordCdnAsset = (applicationId: string | null, assetKey: string | null): string | null => {
+const resolveDiscordCdnAsset = (
+  applicationId: string | null,
+  assetKey: string | null
+): string | null => {
   if (assetKey === null || typeof assetKey !== "string" || assetKey.length === 0) {
     return null;
   }
@@ -207,9 +210,10 @@ const mapActivityAsset = (
 });
 
 const mapActivity = (activity: LanyardActivity): DiscordActivity => {
-  const applicationId = typeof activity.application_id === "string" && activity.application_id.length > 0
-    ? activity.application_id
-    : null;
+  const applicationId =
+    typeof activity.application_id === "string" && activity.application_id.length > 0
+      ? activity.application_id
+      : null;
 
   const timestamps = activity.timestamps ?? null;
 
@@ -223,17 +227,13 @@ const mapActivity = (activity: LanyardActivity): DiscordActivity => {
     url: activity.url ?? null,
     createdAt: typeof activity.created_at === "number" ? activity.created_at : null,
     timestamps: {
-      start:
-        timestamps && typeof timestamps.start === "number"
-          ? timestamps.start
-          : null,
-      end:
-        timestamps && typeof timestamps.end === "number"
-          ? timestamps.end
-          : null,
+      start: timestamps && typeof timestamps.start === "number" ? timestamps.start : null,
+      end: timestamps && typeof timestamps.end === "number" ? timestamps.end : null,
     },
     buttons: Array.isArray(activity.buttons)
-      ? activity.buttons.filter((button): button is string => typeof button === "string" && button.length > 0)
+      ? activity.buttons.filter(
+          (button): button is string => typeof button === "string" && button.length > 0
+        )
       : [],
     assets: {
       large: mapActivityAsset(
@@ -250,7 +250,9 @@ const mapActivity = (activity: LanyardActivity): DiscordActivity => {
   };
 };
 
-const mapSpotifyPresence = (spotify: LanyardSpotify | null | undefined): DiscordSpotifyPresence | null => {
+const mapSpotifyPresence = (
+  spotify: LanyardSpotify | null | undefined
+): DiscordSpotifyPresence | null => {
   if (!spotify) {
     return null;
   }
@@ -275,9 +277,7 @@ const mapSpotifyPresence = (spotify: LanyardSpotify | null | undefined): Discord
 };
 
 const mapPresence = (payload: LanyardPresence): DiscordPresence => {
-  const activities = Array.isArray(payload.activities)
-    ? payload.activities.map(mapActivity)
-    : [];
+  const activities = Array.isArray(payload.activities) ? payload.activities.map(mapActivity) : [];
 
   const primaryActivity = activities.find((activity) => activity.type !== 4) ?? null;
 
@@ -320,9 +320,10 @@ const fetchDiscordPresenceLive = async (): Promise<DiscordPresence> => {
   const payload = (await response.json()) as LanyardResponse;
 
   if (!payload.success || !payload.data) {
-    const reason = typeof payload.error === "string" && payload.error.length > 0
-      ? payload.error
-      : "Unknown Lanyard response";
+    const reason =
+      typeof payload.error === "string" && payload.error.length > 0
+        ? payload.error
+        : "Unknown Lanyard response";
     throw new Error(`Lanyard returned an error: ${reason}`);
   }
 
@@ -340,5 +341,3 @@ export const fetchDiscordPresence = async (): Promise<DiscordPresence> =>
 export const verifyDiscordConnection = async (): Promise<void> => {
   await fetchDiscordPresenceLive();
 };
-
-

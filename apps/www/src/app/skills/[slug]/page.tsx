@@ -20,7 +20,8 @@ export async function generateMetadata({
 
   return {
     title: `${skill.frontmatter.title} | AI Skills`,
-    description: skill.summary.length > 0 ? skill.summary : "Cursor-ready skill markdown from the vault.",
+    description:
+      skill.summary.length > 0 ? skill.summary : "Cursor-ready skill markdown from the vault.",
   };
 }
 

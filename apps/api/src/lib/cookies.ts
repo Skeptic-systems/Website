@@ -4,9 +4,12 @@ type HeadersWithGetSetCookie = Headers & {
   getSetCookie?: () => string[];
 };
 
-const hasAttribute = (cookie: string, pattern: RegExp): boolean => pattern.test(cookie);
-
-const setOrAppendAttribute = (cookie: string, pattern: RegExp, replacement: string, appendValue: string): string => {
+const setOrAppendAttribute = (
+  cookie: string,
+  pattern: RegExp,
+  replacement: string,
+  appendValue: string
+): string => {
   if (pattern.test(cookie)) {
     return cookie.replace(pattern, replacement);
   }
@@ -23,7 +26,12 @@ const appendFlag = (cookie: string, flag: string): string => {
 };
 
 const normalizeCookieValue = (cookie: string, domain: string): string => {
-  let updated = setOrAppendAttribute(cookie, /Domain=[^;]+/i, `Domain=${domain}`, `Domain=${domain}`);
+  let updated = setOrAppendAttribute(
+    cookie,
+    /Domain=[^;]+/i,
+    `Domain=${domain}`,
+    `Domain=${domain}`
+  );
   updated = setOrAppendAttribute(updated, /SameSite=[^;]+/i, "SameSite=None", "SameSite=None");
   updated = appendFlag(updated, "Secure");
   return updated;
@@ -64,6 +72,3 @@ export const rewriteAuthCookies = (headers: Headers): void => {
     headers.append("Set-Cookie", normalizeCookieValue(cookie, cookieDomain));
   }
 };
-
-
-

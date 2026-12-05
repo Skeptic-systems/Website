@@ -1,17 +1,15 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-
-import { DashboardFeedback } from "./dashboard-feedback";
 import type {
   FeedbackState,
   ReportReason,
   TerminalFormState,
   TerminalMessage,
 } from "@/components/login/dashboard-types";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { DashboardFeedback } from "./dashboard-feedback";
 
 type TerminalMessagesState = {
   isLoading: boolean;
@@ -78,7 +76,9 @@ export function DashboardTerminalSection({
             onClick={() => messagesState.refetch()}
             disabled={messagesState.isFetching}
           >
-            {messagesState.isFetching ? t("terminal.actions.refreshing") : t("terminal.actions.refresh")}
+            {messagesState.isFetching
+              ? t("terminal.actions.refreshing")
+              : t("terminal.actions.refresh")}
           </Button>
         </div>
       );
@@ -102,7 +102,7 @@ export function DashboardTerminalSection({
                 hasReports
                   ? "border-rose-200/80 bg-rose-50/70 dark:border-rose-500/30 dark:bg-rose-500/5"
                   : "border-neutral-200/70 dark:border-neutral-800/70",
-                isPendingDelete ? "ring-1 ring-amber-300 dark:ring-amber-400" : "",
+                isPendingDelete ? "ring-1 ring-amber-300 dark:ring-amber-400" : ""
               )}
             >
               {isPendingDelete ? (
@@ -174,13 +174,16 @@ export function DashboardTerminalSection({
                 </p>
                 <div className="mt-3 space-y-2 text-sm">
                   <p>
-                    <span className="font-semibold">{t("terminal.fields.textDefault")}:</span> {message.textDefault}
+                    <span className="font-semibold">{t("terminal.fields.textDefault")}:</span>{" "}
+                    {message.textDefault}
                   </p>
                   <p>
-                    <span className="font-semibold">{t("terminal.fields.textEn")}:</span> {message.textEn}
+                    <span className="font-semibold">{t("terminal.fields.textEn")}:</span>{" "}
+                    {message.textEn}
                   </p>
                   <p>
-                    <span className="font-semibold">{t("terminal.fields.textDe")}:</span> {message.textDe}
+                    <span className="font-semibold">{t("terminal.fields.textDe")}:</span>{" "}
+                    {message.textDe}
                   </p>
                 </div>
                 {hasReports ? (
@@ -190,7 +193,9 @@ export function DashboardTerminalSection({
                     </p>
                     <div className="space-y-3">
                       {message.reports.length === 0 ? (
-                        <p className="text-sm text-neutral-600 dark:text-neutral-400">{t("terminal.reports.empty")}</p>
+                        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+                          {t("terminal.reports.empty")}
+                        </p>
                       ) : (
                         message.reports.map((report) => (
                           <div
@@ -203,7 +208,9 @@ export function DashboardTerminalSection({
                             <p className="text-xs text-neutral-500 dark:text-neutral-400">
                               {formatTimestamp(report.createdAt)}
                             </p>
-                            <p className="mt-2 text-sm text-neutral-800 dark:text-neutral-100">{report.description}</p>
+                            <p className="mt-2 text-sm text-neutral-800 dark:text-neutral-100">
+                              {report.description}
+                            </p>
                           </div>
                         ))
                       )}
@@ -226,7 +233,9 @@ export function DashboardTerminalSection({
             {t("terminal.accent")}
           </p>
           <h2 className="mt-2 text-2xl font-semibold">{t("terminal.title")}</h2>
-          <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">{t("terminal.description")}</p>
+          <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">
+            {t("terminal.description")}
+          </p>
         </div>
         {canAdministrate ? (
           <>
@@ -254,7 +263,12 @@ export function DashboardTerminalSection({
                     <Button type="button" onClick={onTerminalSubmit} disabled={updatePending}>
                       {updatePending ? t("terminal.actions.saving") : t("terminal.actions.save")}
                     </Button>
-                    <Button type="button" variant="secondary" onClick={onCancelEdit} disabled={updatePending}>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      onClick={onCancelEdit}
+                      disabled={updatePending}
+                    >
                       {t("terminal.actions.cancel")}
                     </Button>
                   </div>
@@ -272,4 +286,3 @@ export function DashboardTerminalSection({
     </section>
   );
 }
-

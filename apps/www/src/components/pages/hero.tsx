@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
 import { gsap } from "gsap";
+import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
 
 import { geist } from "@/app/fonts";
 
@@ -50,15 +50,13 @@ export function Hero() {
       gsap.fromTo(
         subtitleRef.current,
         { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", delay: 0.9 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", delay: 0.9 }
       );
     }
   }, []);
 
-  const primaryWordGradient =
-    "bg-gradient-to-r from-[#D24444] via-[#a03498] to-[#7950F2]";
-  const secondaryWordGradient =
-    "bg-gradient-to-r from-[#7950F2] via-[#6040e0] to-[#4060f0]";
+  const primaryWordGradient = "bg-gradient-to-r from-[#D24444] via-[#a03498] to-[#7950F2]";
+  const secondaryWordGradient = "bg-gradient-to-r from-[#7950F2] via-[#6040e0] to-[#4060f0]";
 
   return (
     <section className="relative -mt-20 flex min-h-[calc(100vh+5rem)] w-full items-center justify-center bg-transparent pt-20">
@@ -113,5 +111,3 @@ export function Hero() {
     </section>
   );
 }
-
-

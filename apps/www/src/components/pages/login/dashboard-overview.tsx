@@ -37,11 +37,10 @@ export function DashboardOverviewSection({
         <Button type="button" onClick={onSignOut} disabled={isSigningOut}>
           {isSigningOut ? t("actions.signingOut") : t("actions.signOut")}
         </Button>
-        {signOutError ? <span className="text-sm text-red-500 dark:text-red-400">{signOutError}</span> : null}
+        {signOutError ? (
+          <span className="text-sm text-red-500 dark:text-red-400">{signOutError}</span>
+        ) : null}
       </div>
     </section>
   );
 }
-
-
-

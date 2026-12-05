@@ -1,6 +1,6 @@
+import { ensureTerminalTables } from "./database";
 import { rebuildTerminalMessageCache } from "./terminal-message-store";
 import { pruneTerminalSessions, rebuildTerminalSessionCache } from "./terminal-session";
-import { ensureTerminalTables } from "./database";
 
 const DAY_IN_MILLISECONDS = 86_400_000;
 const SESSION_RETENTION_DAYS = 90;
@@ -29,4 +29,3 @@ export const initializeTerminalPersistence = async (): Promise<void> => {
     console.error("Failed to initialize terminal persistence:", error);
   }
 };
-

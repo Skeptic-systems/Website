@@ -1,4 +1,4 @@
-import * as React from "react";
+import type * as React from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -35,7 +35,9 @@ export function GlowTile({
         />
         <div
           className="pointer-events-none absolute inset-0 rounded-[22px] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
-          style={{ background: `radial-gradient(60% 60% at 50% 0%, ${glowFrom}22, transparent 70%)` }}
+          style={{
+            background: `radial-gradient(60% 60% at 50% 0%, ${glowFrom}22, transparent 70%)`,
+          }}
         />
         {icon ? (
           <div className="relative z-10 mb-6 flex items-center justify-center">
@@ -59,5 +61,3 @@ export function GlowTile({
     </div>
   );
 }
-
-

@@ -1,4 +1,9 @@
-import { createMemoryHistory, createRouter, createRoute, createRootRoute } from "@tanstack/react-router";
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRoute,
+  createRouter,
+} from "@tanstack/react-router";
 
 const socialImage = "https://skeptic-systems.com/social-preview.png";
 
@@ -11,7 +16,8 @@ const homeRoute = createRoute({
   path: "/",
   staticData: {
     title: "Skeptic Systems | Portfolio",
-    description: "Skeptic Systems blends infrastructure, modern web, and automation into a single portfolio space.",
+    description:
+      "Skeptic Systems blends infrastructure, modern web, and automation into a single portfolio space.",
     image: socialImage,
   },
 });
@@ -31,7 +37,8 @@ const privacyRoute = createRoute({
   path: "/privacy",
   staticData: {
     title: "Privacy Policy | Skeptic Systems",
-    description: "Transparency around data collection, usage, and retention across Skeptic Systems services.",
+    description:
+      "Transparency around data collection, usage, and retention across Skeptic Systems services.",
     image: socialImage,
   },
 });
@@ -41,7 +48,8 @@ const projectsRoute = createRoute({
   path: "/projects",
   staticData: {
     title: "Projects | Skeptic Systems",
-    description: "Pinned GitHub work highlighting infrastructure tooling, automation, and interface experiments.",
+    description:
+      "Pinned GitHub work highlighting infrastructure tooling, automation, and interface experiments.",
     image: socialImage,
   },
 });
@@ -51,7 +59,8 @@ const projectDetailRoute = createRoute({
   path: "/projects/$slug",
   staticData: {
     title: "Project Detail | Skeptic Systems",
-    description: "Repository structure, README, and metadata for a selected Skeptic Systems project.",
+    description:
+      "Repository structure, README, and metadata for a selected Skeptic Systems project.",
     image: socialImage,
   },
 });
@@ -61,7 +70,8 @@ const terminalRoute = createRoute({
   path: "/terminal",
   staticData: {
     title: "Community Terminal | Skeptic Systems",
-    description: "A moderated community feed that lets visitors drop a short terminal-style message.",
+    description:
+      "A moderated community feed that lets visitors drop a short terminal-style message.",
     image: socialImage,
   },
 });
@@ -101,7 +111,8 @@ const skillsSetupRoute = createRoute({
   path: "/skills/setup",
   staticData: {
     title: "Agent Skills Setup | Skeptic Systems",
-    description: "Set up a central .agents/skills directory and PowerShell shortcuts for reusable AI skills.",
+    description:
+      "Set up a central .agents/skills directory and PowerShell shortcuts for reusable AI skills.",
     image: socialImage,
   },
 });

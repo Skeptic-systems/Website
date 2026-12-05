@@ -1,4 +1,13 @@
-import { boolean, integer, pgEnum, pgTable, serial, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
+import {
+  boolean,
+  integer,
+  pgEnum,
+  pgTable,
+  serial,
+  text,
+  timestamp,
+  uniqueIndex,
+} from "drizzle-orm/pg-core";
 
 export const userRoleEnum = pgEnum("user_role", ["owner", "admin", "member"]);
 
@@ -34,8 +43,7 @@ export const terminalSessions = pgTable("terminal_sessions", {
 
 export const terminalMessages = pgTable("terminal_messages", {
   id: text("id").primaryKey(),
-  sessionId: text("session_id")
-    .references(() => terminalSessions.id, { onDelete: "set null" }),
+  sessionId: text("session_id").references(() => terminalSessions.id, { onDelete: "set null" }),
   textDefault: text("text_default").notNull(),
   textEn: text("text_en"),
   textDe: text("text_de"),
@@ -63,18 +71,7 @@ export const terminalMessageReports = pgTable(
   (table) => ({
     uniqueReporter: uniqueIndex("terminal_message_reports_message_session_idx").on(
       table.messageId,
-      table.sessionId,
+      table.sessionId
     ),
-  }),
+  })
 );
-
-
-
-
-
-
-
-
-
-
-

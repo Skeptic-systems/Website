@@ -1,23 +1,8 @@
-import { Hono, type Context } from "hono";
+import { type Context, Hono } from "hono";
 import { getCookie, setCookie } from "hono/cookie";
 import type { CookieOptions } from "hono/utils/cookie";
 import { z } from "zod";
-import { terminalSessionEnv, terminalModerationEnv } from "../config/env";
-import {
-  ensureTerminalSession,
-  incrementTerminalSessionTextCount,
-  loadTerminalSession,
-  type TerminalSession,
-} from "../services/terminal-session";
-import { moderateTerminalMessage } from "../services/terminal-processor";
-import {
-  deleteTerminalMessageById,
-  fetchRecentTerminalMessages,
-  persistTerminalMessage,
-  rebuildTerminalMessageCache,
-  updateTerminalMessage,
-  type TerminalMessageRecord,
-} from "../services/terminal-message-store";
+import { terminalModerationEnv, terminalSessionEnv } from "../config/env";
 import { readAuthenticatedUser } from "../services/auth-guard";
 import {
   createTerminalMessageReport,
@@ -25,6 +10,21 @@ import {
   reportReasonValues,
   type TerminalMessageReportRecord,
 } from "../services/terminal-message-report-store";
+import {
+  deleteTerminalMessageById,
+  fetchRecentTerminalMessages,
+  persistTerminalMessage,
+  rebuildTerminalMessageCache,
+  type TerminalMessageRecord,
+  updateTerminalMessage,
+} from "../services/terminal-message-store";
+import { moderateTerminalMessage } from "../services/terminal-processor";
+import {
+  ensureTerminalSession,
+  incrementTerminalSessionTextCount,
+  loadTerminalSession,
+  type TerminalSession,
+} from "../services/terminal-session";
 
 const terminalRoutes = new Hono();
 const secureCookies = process.env.NODE_ENV === "production";
@@ -46,7 +46,7 @@ const toSessionPayload = (session: TerminalSession): SessionPayload => ({
 });
 
 const toMessagePayload = (
-  record: TerminalMessageRecord,
+  record: TerminalMessageRecord
 ): Pick<
   TerminalMessageRecord,
   "id" | "textDefault" | "textEn" | "textDe" | "createdAt" | "reportCount"
@@ -60,7 +60,7 @@ const toMessagePayload = (
 });
 
 const toAdminMessagePayload = (
-  record: TerminalMessageRecord,
+  record: TerminalMessageRecord
 ): Pick<
   TerminalMessageRecord,
   "id" | "sessionId" | "textDefault" | "textEn" | "textDe" | "createdAt" | "reportCount"
@@ -75,8 +75,11 @@ const toAdminMessagePayload = (
 });
 
 const toReportPayload = (
-  report: TerminalMessageReportRecord,
-): Pick<TerminalMessageReportRecord, "id" | "reason" | "description" | "createdAt" | "sessionId"> => ({
+  report: TerminalMessageReportRecord
+): Pick<
+  TerminalMessageReportRecord,
+  "id" | "reason" | "description" | "createdAt" | "sessionId"
+> => ({
   id: report.id,
   reason: report.reason,
   description: report.description,
@@ -86,7 +89,7 @@ const toReportPayload = (
 
 const setSessionCookie = (c: Context, sessionId: string): void => {
   const resolvedSameSite = terminalSessionEnv.cookieSameSite ?? (secureCookies ? "None" : "Lax");
-const enforceSecureFlag = resolvedSameSite === "None";
+  const enforceSecureFlag = resolvedSameSite === "None";
 
   const options: CookieOptions = {
     httpOnly: true,
@@ -175,7 +178,9 @@ terminalRoutes.post("/message", async (c) => {
 
   setSessionCookie(c, session.id);
 
-  const { session: updatedSession, isLimitExceeded } = await incrementTerminalSessionTextCount(session.id);
+  const { session: updatedSession, isLimitExceeded } = await incrementTerminalSessionTextCount(
+    session.id
+  );
 
   if (isLimitExceeded) {
     return c.json(
@@ -404,9 +409,8 @@ terminalRoutes.post("/messages/:id/report", async (c) => {
     {
       reportCount: createResult.reportCount,
     },
-    201,
+    201
   );
 });
 
 export { terminalRoutes };
-

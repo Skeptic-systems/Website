@@ -18,6 +18,3 @@ export default async function DashboardRoute() {
 
   return <DashboardPage initialProfile={profile} />;
 }
-
-
-

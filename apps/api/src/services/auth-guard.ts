@@ -12,7 +12,9 @@ export type AuthenticatedUser = {
   profile: typeof users.$inferSelect;
 };
 
-export const readAuthenticatedUser = async (request: Request): Promise<AuthenticatedUser | null> => {
+export const readAuthenticatedUser = async (
+  request: Request
+): Promise<AuthenticatedUser | null> => {
   const sessionResult = await auth.api.getSession({
     headers: request.headers,
   });
@@ -37,6 +39,3 @@ export const readAuthenticatedUser = async (request: Request): Promise<Authentic
     profile,
   };
 };
-
-
-

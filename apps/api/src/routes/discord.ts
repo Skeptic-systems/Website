@@ -17,11 +17,3 @@ discordRoutes.get("/presence", async (c) => {
     return c.json({ error: "Failed to fetch Discord presence" }, 502);
   }
 });
-
-
-
-
-
-
-
-

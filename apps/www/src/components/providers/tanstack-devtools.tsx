@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
-import { TanStackRouterDevtoolsPanel } from "@tanstack/router-devtools";
 import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
+import { TanStackRouterDevtoolsPanel } from "@tanstack/router-devtools";
 import { usePathname, useSearchParams } from "next/navigation";
+import { useEffect, useMemo } from "react";
 
 import { router } from "@/lib/router";
 

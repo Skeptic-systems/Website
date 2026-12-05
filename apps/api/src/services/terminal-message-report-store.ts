@@ -30,7 +30,7 @@ type CreateTerminalMessageReportResult =
   | { status: "not_found" };
 
 const toTerminalMessageReportRecord = (
-  row: typeof terminalMessageReports.$inferSelect,
+  row: typeof terminalMessageReports.$inferSelect
 ): TerminalMessageReportRecord => ({
   id: row.id,
   messageId: row.messageId,
@@ -58,7 +58,7 @@ export const readReportCounts = async (messageIds: string[]): Promise<Map<string
 };
 
 export const createTerminalMessageReport = async (
-  input: CreateTerminalMessageReportInput,
+  input: CreateTerminalMessageReportInput
 ): Promise<CreateTerminalMessageReportResult> => {
   const message = await db.query.terminalMessages.findFirst({
     where: eq(terminalMessages.id, input.messageId),
@@ -74,8 +74,8 @@ export const createTerminalMessageReport = async (
     .where(
       and(
         eq(terminalMessageReports.messageId, input.messageId),
-        eq(terminalMessageReports.sessionId, input.sessionId),
-      ),
+        eq(terminalMessageReports.sessionId, input.sessionId)
+      )
     )
     .limit(1);
 
@@ -104,7 +104,7 @@ export const createTerminalMessageReport = async (
 };
 
 export const fetchReportsForMessages = async (
-  messageIds: string[],
+  messageIds: string[]
 ): Promise<Map<string, TerminalMessageReportRecord[]>> => {
   if (messageIds.length === 0) {
     return new Map();
@@ -133,14 +133,9 @@ export const fetchReportsForMessages = async (
 };
 
 export type {
-  TerminalMessageReportRecord,
-  TerminalReportReason,
   CreateTerminalMessageReportInput,
   CreateTerminalMessageReportResult,
+  TerminalMessageReportRecord,
+  TerminalReportReason,
 };
 export { reportReasonValues };
-
-
-
-
-

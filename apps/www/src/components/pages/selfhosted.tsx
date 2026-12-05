@@ -1,15 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, type ReactElement } from "react";
 import { useTranslations } from "next-intl";
-import { Clock, Cpu, FilmSlate, HardDrive, HardDrives, StackSimple, UsersThree } from "phosphor-react";
+import {
+  Clock,
+  Cpu,
+  FilmSlate,
+  HardDrive,
+  HardDrives,
+  StackSimple,
+  UsersThree,
+} from "phosphor-react";
+import { type ReactElement, useCallback, useEffect, useMemo, useState } from "react";
 
 import { geist } from "@/app/fonts";
 import { sectionHeadingClass } from "@/components/common/section-heading";
-import {
-  type GsapSectionSetup,
-  useGsapSection,
-} from "@/lib/gsap-animations";
+import { type GsapSectionSetup, useGsapSection } from "@/lib/gsap-animations";
 import { requestJson } from "@/lib/request";
 import { useSectionIntersection } from "@/lib/use-section-intersection";
 
@@ -151,9 +156,7 @@ function SectionHeading({
 }: SectionHeadingProps): ReactElement {
   return (
     <div className="space-y-4">
-      <p
-        className={`${geist.className} text-xs uppercase tracking-[0.32em] ${accentClassName}`}
-      >
+      <p className={`${geist.className} text-xs uppercase tracking-[0.32em] ${accentClassName}`}>
         {accent}
       </p>
       <h3
@@ -182,11 +185,15 @@ function StatCard({ label, value, tone }: StatCardProps): ReactElement {
       data-animate="selfhosted-stat"
       className={`group relative w-full overflow-hidden rounded-2xl border bg-white/60 px-5 py-5 backdrop-blur-md transition-shadow hover:shadow-lg dark:bg-neutral-900/50 sm:px-6 sm:py-6 ${accentBorder}`}
     >
-      <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${accentGlow}`} />
+      <div
+        className={`pointer-events-none absolute inset-0 bg-gradient-to-br opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${accentGlow}`}
+      />
       <p className="relative text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-neutral-400 dark:text-neutral-500">
         {label}
       </p>
-      <p className={`${geist.className} relative mt-2 text-3xl font-bold tabular-nums text-neutral-900 dark:text-neutral-50 sm:text-4xl`}>
+      <p
+        className={`${geist.className} relative mt-2 text-3xl font-bold tabular-nums text-neutral-900 dark:text-neutral-50 sm:text-4xl`}
+      >
         {value}
       </p>
     </div>
@@ -340,10 +347,9 @@ export function Selfhosted() {
   const [pelicanError, setPelicanError] = useState(false);
   const [pelicanServers, setPelicanServers] = useState<PelicanActiveServer[]>([]);
   const [pelicanTotal, setPelicanTotal] = useState<number | null>(null);
-  const [pelicanResources, setPelicanResources] = useState<Record<
-    string,
-    PelicanServerResources
-  >>({});
+  const [pelicanResources, setPelicanResources] = useState<Record<string, PelicanServerResources>>(
+    {}
+  );
   const [isPelicanResourcesLoading, setIsPelicanResourcesLoading] = useState(false);
 
   const [isJellyfinLoading, setIsJellyfinLoading] = useState(true);
@@ -427,7 +433,7 @@ export function Selfhosted() {
             { signal: controller.signal }
           );
 
-          if (!response || !response.resources) {
+          if (!response?.resources) {
             return null;
           }
 
@@ -496,7 +502,7 @@ export function Selfhosted() {
           return;
         }
 
-        if (!overview || !overview.overview) {
+        if (!overview?.overview) {
           setJellyfinOverview(null);
           setJellyfinError(true);
         } else {
@@ -614,56 +620,97 @@ export function Selfhosted() {
   const jellyfinSessionsSignature = jellyfinSessions.map((session) => session.id).join("|");
   const jellyfinOverviewKey = jellyfinOverview?.generatedAt ?? "none";
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the signatures re-run the animation when new items render
   const selfhostedAnimation = useCallback<GsapSectionSetup<HTMLDivElement>>(
     ({ node, gsap }) => {
       const ease = "power2.out";
 
       const heading = node.querySelector<HTMLElement>("[data-animate='section-heading']");
       if (heading) {
-        gsap.fromTo(heading, { y: 20, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 0.45, ease,
-          scrollTrigger: { trigger: heading, start: "top 88%", once: true },
-          clearProps: "all",
-        });
+        gsap.fromTo(
+          heading,
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            ease,
+            scrollTrigger: { trigger: heading, start: "top 88%", once: true },
+            clearProps: "all",
+          }
+        );
       }
 
       const introCopies = node.querySelectorAll<HTMLElement>("[data-animate='section-copy']");
       introCopies.forEach((copy, index) => {
-        gsap.fromTo(copy, { y: 14, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 0.35, ease, delay: index * 0.04,
-          scrollTrigger: { trigger: copy, start: "top 88%", once: true },
-          clearProps: "all",
-        });
+        gsap.fromTo(
+          copy,
+          { y: 14, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.35,
+            ease,
+            delay: index * 0.04,
+            scrollTrigger: { trigger: copy, start: "top 88%", once: true },
+            clearProps: "all",
+          }
+        );
       });
 
       const panels = node.querySelectorAll<HTMLElement>("[data-animate='selfhosted-panel']");
       panels.forEach((panel) => {
-        gsap.fromTo(panel, { y: 40, opacity: 0, scale: 0.98 }, {
-          y: 0, opacity: 1, scale: 1, duration: 0.5, ease,
-          scrollTrigger: { trigger: panel, start: "top 82%", once: true },
-          clearProps: "transform,opacity",
-        });
+        gsap.fromTo(
+          panel,
+          { y: 40, opacity: 0, scale: 0.98 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.5,
+            ease,
+            scrollTrigger: { trigger: panel, start: "top 82%", once: true },
+            clearProps: "transform,opacity",
+          }
+        );
 
         const stats = panel.querySelectorAll<HTMLElement>("[data-animate='selfhosted-stat']");
         if (stats.length > 0) {
-          gsap.fromTo(stats, { y: 16, opacity: 0 }, {
-            y: 0, opacity: 1, duration: 0.35, ease, stagger: 0.04,
-            scrollTrigger: { trigger: panel, start: "top 80%", once: true },
-            clearProps: "transform,opacity",
-          });
+          gsap.fromTo(
+            stats,
+            { y: 16, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.35,
+              ease,
+              stagger: 0.04,
+              scrollTrigger: { trigger: panel, start: "top 80%", once: true },
+              clearProps: "transform,opacity",
+            }
+          );
         }
 
         const cards = panel.querySelectorAll<HTMLElement>("[data-animate='selfhosted-card']");
         if (cards.length > 0) {
-          gsap.fromTo(cards, { y: 20, opacity: 0 }, {
-            y: 0, opacity: 1, duration: 0.4, ease, stagger: 0.04,
-            scrollTrigger: { trigger: panel, start: "top 78%", once: true },
-            clearProps: "transform,opacity",
-          });
+          gsap.fromTo(
+            cards,
+            { y: 20, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.4,
+              ease,
+              stagger: 0.04,
+              scrollTrigger: { trigger: panel, start: "top 78%", once: true },
+              clearProps: "transform,opacity",
+            }
+          );
         }
       });
     },
-    [jellyfinOverviewKey, jellyfinSessionsSignature, pelicanSignature],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- signatures re-run the animation when new items render
+    [jellyfinOverviewKey, jellyfinSessionsSignature, pelicanSignature]
   );
 
   const sectionRef = useGsapSection<HTMLDivElement>(selfhostedAnimation);
@@ -688,13 +735,22 @@ export function Selfhosted() {
             {t("title")}
           </h2>
           <div className="max-w-3xl space-y-2">
-            <p data-animate="section-copy" className="text-base leading-relaxed text-[#8B8D92] sm:text-lg">
+            <p
+              data-animate="section-copy"
+              className="text-base leading-relaxed text-[#8B8D92] sm:text-lg"
+            >
               {t("intro.title")}
             </p>
-            <p data-animate="section-copy" className="text-base leading-relaxed text-[#8B8D92] sm:text-lg">
+            <p
+              data-animate="section-copy"
+              className="text-base leading-relaxed text-[#8B8D92] sm:text-lg"
+            >
               {t("intro.bodyOne")}
             </p>
-            <p data-animate="section-copy" className="text-base leading-relaxed text-[#8B8D92] sm:text-lg">
+            <p
+              data-animate="section-copy"
+              className="text-base leading-relaxed text-[#8B8D92] sm:text-lg"
+            >
               {t("intro.bodyTwo")}
             </p>
           </div>
@@ -732,17 +788,13 @@ export function Selfhosted() {
                 <StatCard
                   tone="plum"
                   label={t("sections.pelican.metrics.active")}
-                  value={
-                    isPelicanLoading ? tCommon("loading") : String(pelicanServers.length)
-                  }
+                  value={isPelicanLoading ? tCommon("loading") : String(pelicanServers.length)}
                 />
                 <StatCard
                   tone="plum"
                   label={t("sections.pelican.metrics.resources")}
                   value={
-                    isPelicanResourcesLoading
-                      ? tCommon("loading")
-                      : formatBytes(pelicanMemoryTotal)
+                    isPelicanResourcesLoading ? tCommon("loading") : formatBytes(pelicanMemoryTotal)
                   }
                 />
                 <StatCard
@@ -835,12 +887,12 @@ export function Selfhosted() {
                           ? `${server.limits.cpu}%`
                           : t("sections.pelican.cards.limits.unlimited");
 
-                    return (
-                      <div
-                        data-animate="selfhosted-card"
-                        key={server.identifier}
-                        className="group/srv relative flex w-full min-w-0 flex-col gap-5 overflow-hidden rounded-2xl border border-fuchsia-200/30 bg-white/50 p-5 backdrop-blur-xl transition duration-300 hover:border-fuchsia-300/50 hover:shadow-lg dark:border-fuchsia-500/10 dark:bg-neutral-900/40 dark:hover:border-fuchsia-500/25 md:flex-row md:items-start md:p-6"
-                      >
+                      return (
+                        <div
+                          data-animate="selfhosted-card"
+                          key={server.identifier}
+                          className="group/srv relative flex w-full min-w-0 flex-col gap-5 overflow-hidden rounded-2xl border border-fuchsia-200/30 bg-white/50 p-5 backdrop-blur-xl transition duration-300 hover:border-fuchsia-300/50 hover:shadow-lg dark:border-fuchsia-500/10 dark:bg-neutral-900/40 dark:hover:border-fuchsia-500/25 md:flex-row md:items-start md:p-6"
+                        >
                           <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-fuchsia-500/5 to-transparent opacity-0 transition-opacity duration-300 group-hover/srv:opacity-100 dark:from-fuchsia-500/4" />
                           <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-fuchsia-500/10 text-fuchsia-600 ring-1 ring-fuchsia-500/20 dark:bg-fuchsia-500/10 dark:text-fuchsia-300 dark:ring-fuchsia-500/15">
                             <HardDrives size={24} weight="fill" />
@@ -866,20 +918,44 @@ export function Selfhosted() {
                             </div>
                             <div className="grid gap-2.5 text-[0.8rem] text-neutral-600 dark:text-neutral-400 md:grid-cols-2 xl:grid-cols-3">
                               <div className="flex items-center gap-2">
-                                <Cpu size={15} weight="bold" className="shrink-0 text-fuchsia-500/70" />
-                                <span>{t("sections.pelican.cards.limits.cpu")}: {cpuLimitLabel}</span>
+                                <Cpu
+                                  size={15}
+                                  weight="bold"
+                                  className="shrink-0 text-fuchsia-500/70"
+                                />
+                                <span>
+                                  {t("sections.pelican.cards.limits.cpu")}: {cpuLimitLabel}
+                                </span>
                               </div>
                               <div className="flex items-center gap-2">
-                                <StackSimple size={15} weight="bold" className="shrink-0 text-fuchsia-500/70" />
-                                <span>{t("sections.pelican.cards.limits.memory")}: {memoryLabel}</span>
+                                <StackSimple
+                                  size={15}
+                                  weight="bold"
+                                  className="shrink-0 text-fuchsia-500/70"
+                                />
+                                <span>
+                                  {t("sections.pelican.cards.limits.memory")}: {memoryLabel}
+                                </span>
                               </div>
                               <div className="flex items-center gap-2">
-                                <Clock size={15} weight="bold" className="shrink-0 text-fuchsia-500/70" />
-                                <span>{t("sections.pelican.cards.uptime")}: {uptimeLabel}</span>
+                                <Clock
+                                  size={15}
+                                  weight="bold"
+                                  className="shrink-0 text-fuchsia-500/70"
+                                />
+                                <span>
+                                  {t("sections.pelican.cards.uptime")}: {uptimeLabel}
+                                </span>
                               </div>
                               <div className="flex items-center gap-2 md:col-span-2 xl:col-span-3">
-                                <HardDrive size={15} weight="bold" className="shrink-0 text-fuchsia-500/70" />
-                                <span>{t("sections.pelican.cards.limits.disk")}: {diskLabel}</span>
+                                <HardDrive
+                                  size={15}
+                                  weight="bold"
+                                  className="shrink-0 text-fuchsia-500/70"
+                                />
+                                <span>
+                                  {t("sections.pelican.cards.limits.disk")}: {diskLabel}
+                                </span>
                               </div>
                             </div>
                           </div>
@@ -910,29 +986,19 @@ export function Selfhosted() {
                 <StatCard
                   tone="sky"
                   label={t("sections.jellyfin.metrics.active")}
-                  value={
-                    isJellyfinLoading
-                      ? tCommon("loading")
-                      : String(jellyfinActiveSessions)
-                  }
+                  value={isJellyfinLoading ? tCommon("loading") : String(jellyfinActiveSessions)}
                 />
                 <StatCard
                   tone="sky"
                   label={t("sections.jellyfin.metrics.transcoding")}
                   value={
-                    isJellyfinLoading
-                      ? tCommon("loading")
-                      : String(jellyfinTranscodingSessions)
+                    isJellyfinLoading ? tCommon("loading") : String(jellyfinTranscodingSessions)
                   }
                 />
                 <StatCard
                   tone="sky"
                   label={t("sections.jellyfin.metrics.users")}
-                  value={
-                    isJellyfinLoading
-                      ? tCommon("loading")
-                      : String(jellyfinUsersCount)
-                  }
+                  value={isJellyfinLoading ? tCommon("loading") : String(jellyfinUsersCount)}
                 />
                 <StatCard
                   tone="sky"
@@ -996,7 +1062,9 @@ export function Selfhosted() {
                       <p className="text-[0.6rem] font-semibold uppercase tracking-[0.3em] text-neutral-400 dark:text-neutral-500">
                         {t("sections.jellyfin.server.os")}
                       </p>
-                      <p className="text-neutral-700 dark:text-neutral-300">{jellyfinOverview.server.operatingSystem ?? t("common.placeholder")}</p>
+                      <p className="text-neutral-700 dark:text-neutral-300">
+                        {jellyfinOverview.server.operatingSystem ?? t("common.placeholder")}
+                      </p>
                     </div>
                     <div>
                       <p className="text-[0.6rem] font-semibold uppercase tracking-[0.3em] text-neutral-400 dark:text-neutral-500">
@@ -1028,11 +1096,15 @@ export function Selfhosted() {
                                       {session.userName ?? t("common.placeholder")}
                                     </p>
                                     <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                                      {session.client ?? session.deviceName ?? t("common.placeholder")}
+                                      {session.client ??
+                                        session.deviceName ??
+                                        t("common.placeholder")}
                                     </p>
                                   </div>
                                   <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/10 px-2.5 py-0.5 text-[0.6rem] font-bold uppercase tracking-[0.25em] text-sky-600 dark:bg-sky-500/15 dark:text-sky-300">
-                                    <span className={`h-1.5 w-1.5 rounded-full ${stateKey === "nowPlaying" ? "bg-sky-500 dark:bg-sky-400" : stateKey === "paused" ? "bg-amber-500 dark:bg-amber-400" : "bg-neutral-400 dark:bg-neutral-500"}`} />
+                                    <span
+                                      className={`h-1.5 w-1.5 rounded-full ${stateKey === "nowPlaying" ? "bg-sky-500 dark:bg-sky-400" : stateKey === "paused" ? "bg-amber-500 dark:bg-amber-400" : "bg-neutral-400 dark:bg-neutral-500"}`}
+                                    />
                                     {stateLabel}
                                   </span>
                                 </div>
@@ -1042,7 +1114,11 @@ export function Selfhosted() {
                                       {session.nowPlaying.title ?? t("common.placeholder")}
                                     </p>
                                   ) : null}
-                                  {subtitle ? <p className="text-xs text-neutral-500 dark:text-neutral-400">{subtitle}</p> : null}
+                                  {subtitle ? (
+                                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                                      {subtitle}
+                                    </p>
+                                  ) : null}
                                 </div>
                                 {progress !== null ? (
                                   <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-neutral-200/50 dark:bg-neutral-800/60">
@@ -1068,31 +1144,43 @@ export function Selfhosted() {
                         <p className="text-[0.6rem] font-semibold uppercase tracking-[0.3em] text-neutral-400 dark:text-neutral-500">
                           {t("sections.jellyfin.metrics.users")}
                         </p>
-                        <p className={`${geist.className} text-xl font-bold text-neutral-900 dark:text-neutral-50`}>
+                        <p
+                          className={`${geist.className} text-xl font-bold text-neutral-900 dark:text-neutral-50`}
+                        >
                           {jellyfinUsersCount}
                         </p>
                       </div>
                     </div>
                     <div className="rounded-xl border border-sky-200/25 bg-white/40 p-4 dark:border-sky-500/8 dark:bg-neutral-900/30">
-                      <p className={`${geist.className} text-sm font-bold text-neutral-900 dark:text-neutral-100`}>
+                      <p
+                        className={`${geist.className} text-sm font-bold text-neutral-900 dark:text-neutral-100`}
+                      >
                         {t("sections.jellyfin.metrics.media")}
                       </p>
                       <ul className="mt-3 space-y-1.5 text-sm text-neutral-600 dark:text-neutral-400">
                         <li className="flex items-center justify-between">
                           <span>{t("sections.jellyfin.library.movies")}</span>
-                          <span className="font-medium tabular-nums text-neutral-800 dark:text-neutral-200">{jellyfinOverview.counts.libraries.movies}</span>
+                          <span className="font-medium tabular-nums text-neutral-800 dark:text-neutral-200">
+                            {jellyfinOverview.counts.libraries.movies}
+                          </span>
                         </li>
                         <li className="flex items-center justify-between">
                           <span>{t("sections.jellyfin.library.series")}</span>
-                          <span className="font-medium tabular-nums text-neutral-800 dark:text-neutral-200">{jellyfinOverview.counts.libraries.series}</span>
+                          <span className="font-medium tabular-nums text-neutral-800 dark:text-neutral-200">
+                            {jellyfinOverview.counts.libraries.series}
+                          </span>
                         </li>
                         <li className="flex items-center justify-between">
                           <span>{t("sections.jellyfin.library.episodes")}</span>
-                          <span className="font-medium tabular-nums text-neutral-800 dark:text-neutral-200">{jellyfinOverview.counts.libraries.episodes}</span>
+                          <span className="font-medium tabular-nums text-neutral-800 dark:text-neutral-200">
+                            {jellyfinOverview.counts.libraries.episodes}
+                          </span>
                         </li>
                         <li className="flex items-center justify-between">
                           <span>{t("sections.jellyfin.library.songs")}</span>
-                          <span className="font-medium tabular-nums text-neutral-800 dark:text-neutral-200">{jellyfinOverview.counts.libraries.songs}</span>
+                          <span className="font-medium tabular-nums text-neutral-800 dark:text-neutral-200">
+                            {jellyfinOverview.counts.libraries.songs}
+                          </span>
                         </li>
                       </ul>
                     </div>

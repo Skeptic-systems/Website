@@ -51,7 +51,7 @@ export function useNavLinkClick(onAfterClick?: () => void) {
         scrollToSectionHash(hash, "smooth");
       }, 150);
     },
-    [onAfterClick, pathname, router],
+    [onAfterClick, pathname, router]
   );
 }
 

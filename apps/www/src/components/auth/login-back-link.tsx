@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { CaretLeft } from "phosphor-react";
 import { useTranslations } from "next-intl";
+import { CaretLeft } from "phosphor-react";
 
 export function LoginBackLink() {
   const t = useTranslations("auth.login.actions");
@@ -17,10 +17,3 @@ export function LoginBackLink() {
     </Link>
   );
 }
-
-
-
-
-
-
-

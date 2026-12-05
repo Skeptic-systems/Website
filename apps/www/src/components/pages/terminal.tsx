@@ -1,18 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { Flag } from "phosphor-react";
-
-import {
-  type GsapSectionSetup,
-  useGsapSection,
-} from "@/lib/gsap-animations";
-import { cn } from "@/lib/utils";
-import { requestJson } from "@/lib/request";
+import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { sectionHeadingClass } from "@/components/common/section-heading";
+import { type GsapSectionSetup, useGsapSection } from "@/lib/gsap-animations";
+import { requestJson } from "@/lib/request";
 import { useSectionIntersection } from "@/lib/use-section-intersection";
+import { cn } from "@/lib/utils";
 
 type TerminalEntryStatus = "pending" | "published" | "error";
 
@@ -110,12 +106,17 @@ export function Terminal() {
   const [publishedMessages, setPublishedMessages] = useState<TerminalMessage[]>([]);
   const [sessionInfo, setSessionInfo] = useState<TerminalSessionResponse | null>(null);
   const [inputValue, setInputValue] = useState<string>("");
-  const [feedback, setFeedback] = useState<{ tone: "error" | "success"; text: string } | null>(null);
+  const [feedback, setFeedback] = useState<{ tone: "error" | "success"; text: string } | null>(
+    null
+  );
   const [feedLanguage, setFeedLanguage] = useState<LanguageKey>("default");
   const [reportTarget, setReportTarget] = useState<{ id: string; preview: string } | null>(null);
   const [reportReason, setReportReason] = useState<ReportReason>("personal_information");
   const [reportDescription, setReportDescription] = useState("");
-  const [reportFeedback, setReportFeedback] = useState<{ tone: "success" | "error"; text: string } | null>(null);
+  const [reportFeedback, setReportFeedback] = useState<{
+    tone: "success" | "error";
+    text: string;
+  } | null>(null);
   const [reportError, setReportError] = useState<string | null>(null);
   const [isSubmittingReport, setIsSubmittingReport] = useState(false);
   const logRef = useRef<HTMLDivElement | null>(null);
@@ -146,7 +147,7 @@ export function Terminal() {
 
       return sanitized;
     },
-    [feedLanguage],
+    [feedLanguage]
   );
 
   const reportReasonLabels = useMemo(() => {
@@ -253,10 +254,13 @@ export function Terminal() {
     const abortController = new AbortController();
 
     void (async () => {
-      const feed = await requestJson<{ items: TerminalMessage[] }>(`${apiBase}/terminal/messages?limit=50`, {
-        credentials: "include",
-        signal: abortController.signal,
-      });
+      const feed = await requestJson<{ items: TerminalMessage[] }>(
+        `${apiBase}/terminal/messages?limit=50`,
+        {
+          credentials: "include",
+          signal: abortController.signal,
+        }
+      );
 
       if (feed?.items) {
         const ordered = [...feed.items].reverse();
@@ -312,7 +316,7 @@ export function Terminal() {
 
   const updateEntryStatus = useCallback((entryId: string, status: TerminalEntryStatus) => {
     setEntries((previous) =>
-      previous.map((item) => (item.id === entryId ? { ...item, status } : item)),
+      previous.map((item) => (item.id === entryId ? { ...item, status } : item))
     );
   }, []);
 
@@ -331,7 +335,7 @@ export function Terminal() {
       setReportFeedback(null);
       setReportError(null);
     },
-    [selectFeedText],
+    [selectFeedText]
   );
 
   const handleReportCancel = useCallback(() => {
@@ -383,7 +387,10 @@ export function Terminal() {
           }),
         });
 
-        const payload = (await response.json().catch(() => null)) as { reportCount?: number } | { error?: string } | null;
+        const payload = (await response.json().catch(() => null)) as
+          | { reportCount?: number }
+          | { error?: string }
+          | null;
 
         if (response.status === 401) {
           setReportError(t("report.feedback.sessionMissing"));
@@ -409,8 +416,8 @@ export function Terminal() {
 
         setPublishedMessages((previous) =>
           previous.map((message) =>
-            message.id === reportTarget.id ? { ...message, reportCount } : message,
-          ),
+            message.id === reportTarget.id ? { ...message, reportCount } : message
+          )
         );
         setReportFeedback({ tone: "success", text: t("report.feedback.success") });
         setReportTarget(null);
@@ -425,7 +432,7 @@ export function Terminal() {
         setIsSubmittingReport(false);
       }
     },
-    [reportDescription, reportReason, reportTarget, setPublishedMessages, t],
+    [reportDescription, reportReason, reportTarget, t]
   );
 
   const queueSubmission = useCallback(
@@ -478,7 +485,7 @@ export function Terminal() {
           const reachedLimit = payload.session.textCount >= payload.session.textLimit;
 
           if (payload.status === "processed") {
-          removeEntry(entry.id);
+            removeEntry(entry.id);
             setPublishedMessages((previous) => {
               const filtered = previous.filter((item) => item.id !== payload.message.id);
               return [...filtered, payload.message];
@@ -486,17 +493,17 @@ export function Terminal() {
             setFeedback(
               reachedLimit
                 ? { tone: "error", text: t("messages.rateLimited") }
-                : { tone: "success", text: t("messages.approved", { reason: payload.reason }) },
+                : { tone: "success", text: t("messages.approved", { reason: payload.reason }) }
             );
             return;
           }
 
           if (payload.status === "rejected") {
-          removeEntry(entry.id);
+            removeEntry(entry.id);
             setFeedback(
               reachedLimit
                 ? { tone: "error", text: t("messages.rateLimited") }
-                : { tone: "error", text: t("messages.rejected", { reason: payload.reason }) },
+                : { tone: "error", text: t("messages.rejected", { reason: payload.reason }) }
             );
             return;
           }
@@ -528,7 +535,7 @@ export function Terminal() {
         setFeedback({ tone: "error", text: t("messages.submitFailed") });
       }
     },
-    [removeEntry, sessionInfo, t, updateEntryStatus],
+    [removeEntry, sessionInfo, t, updateEntryStatus]
   );
 
   const handleSubmit = useCallback(
@@ -558,7 +565,7 @@ export function Terminal() {
 
       await queueSubmission(nextEntry);
     },
-    [entryCount, inputValue, isRateLimited, queueSubmission, t],
+    [entryCount, inputValue, isRateLimited, queueSubmission, t]
   );
 
   const promptLabel = t("prompt");
@@ -575,10 +582,7 @@ export function Terminal() {
   const reportCancelLabel = t("report.actions.cancel");
   const reportSubmittingLabel = t("report.actions.submitting");
   const reportDescriptionPlaceholder = t("report.descriptionPlaceholder");
-  const getReportFlagAria = useCallback(
-    (count: number) => t("report.flagAria", { count }),
-    [t],
-  );
+  const getReportFlagAria = useCallback((count: number) => t("report.flagAria", { count }), [t]);
   const sessionUsageText = sessionInfo
     ? t("sessionUsage", { used: sessionInfo.textCount, limit: sessionInfo.textLimit })
     : null;
@@ -636,29 +640,51 @@ export function Terminal() {
 
     const heading = node.querySelector<HTMLElement>("[data-animate='section-heading']");
     if (heading) {
-      gsap.fromTo(heading, { y: 20, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.45, ease,
-        scrollTrigger: { trigger: heading, start: "top 88%", once: true },
-        clearProps: "all",
-      });
+      gsap.fromTo(
+        heading,
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.45,
+          ease,
+          scrollTrigger: { trigger: heading, start: "top 88%", once: true },
+          clearProps: "all",
+        }
+      );
     }
 
     const copies = node.querySelectorAll<HTMLElement>("[data-animate='section-copy']");
     copies.forEach((copy) => {
-      gsap.fromTo(copy, { y: 12, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.3, ease,
-        scrollTrigger: { trigger: copy, start: "top 88%", once: true },
-        clearProps: "all",
-      });
+      gsap.fromTo(
+        copy,
+        { y: 12, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.3,
+          ease,
+          scrollTrigger: { trigger: copy, start: "top 88%", once: true },
+          clearProps: "all",
+        }
+      );
     });
 
     const shell = node.querySelector<HTMLElement>("[data-animate='terminal-shell']");
     if (shell) {
-      gsap.fromTo(shell, { y: 40, opacity: 0, scale: 0.96 }, {
-        y: 0, opacity: 1, scale: 1, duration: 0.55, ease,
-        scrollTrigger: { trigger: shell, start: "top 82%", once: true },
-        clearProps: "transform,opacity",
-      });
+      gsap.fromTo(
+        shell,
+        { y: 40, opacity: 0, scale: 0.96 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.55,
+          ease,
+          scrollTrigger: { trigger: shell, start: "top 82%", once: true },
+          clearProps: "transform,opacity",
+        }
+      );
     }
   }, []);
   const sectionRef = useGsapSection<HTMLDivElement>(terminalAnimation);
@@ -676,10 +702,7 @@ export function Terminal() {
 
       <div className="relative z-10 flex min-h-[34vh] flex-col items-center justify-center px-6 pt-16 sm:pt-20 md:pt-24">
         <div className="mx-auto flex w-full max-w-4xl flex-col items-center text-center">
-          <h2
-            data-animate="section-heading"
-            className={sectionHeadingClass()}
-          >
+          <h2 data-animate="section-heading" className={sectionHeadingClass()}>
             {t("title")}
           </h2>
           <p
@@ -769,70 +792,78 @@ export function Terminal() {
                     {reportPanelTitle}
                   </span>
                   <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                    {reportTarget ? t("report.selected", { id: reportTarget.id }) : reportPlaceholder}
+                    {reportTarget
+                      ? t("report.selected", { id: reportTarget.id })
+                      : reportPlaceholder}
                   </p>
                 </div>
                 {reportTarget ? (
                   <>
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400">{t("report.notice")}</p>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                      {t("report.notice")}
+                    </p>
                     <form className="space-y-3" onSubmit={handleReportSubmit}>
-                    <div className="rounded-2xl border border-neutral-200/70 bg-white/80 p-3 text-neutral-700 dark:border-neutral-800/70 dark:bg-neutral-900/70 dark:text-neutral-200">
-                      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
-                        {reportPreviewLabel}
-                      </span>
-                      <p className="mt-2 text-sm text-neutral-900 dark:text-neutral-100">{reportTarget.preview}</p>
-                    </div>
-                    <label className="flex flex-col gap-2 text-left">
-                      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
-                        {reportReasonLabel}
-                      </span>
-                      <select
-                        value={reportReason}
-                        onChange={(event) => setReportReason(event.target.value as ReportReason)}
-                        className="rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs font-medium text-neutral-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:focus-visible:ring-offset-neutral-900"
-                      >
-                        {reportReasonOrder.map((reasonKey) => (
-                          <option key={reasonKey} value={reasonKey}>
-                            {reportReasonLabels[reasonKey]}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="flex flex-col gap-2 text-left">
-                      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
-                        {reportDescriptionLabel}
-                      </span>
-                      <textarea
-                        value={reportDescription}
-                        onChange={(event) => setReportDescription(event.target.value)}
-                        rows={3}
-                        placeholder={reportDescriptionPlaceholder}
-                        className="w-full rounded-2xl border border-neutral-200/70 bg-white/80 px-4 py-3 text-sm text-neutral-900 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-200 dark:border-neutral-700/80 dark:bg-neutral-900/70 dark:text-neutral-50 dark:focus:border-sky-400 dark:focus:ring-sky-500/30"
-                      />
-                    </label>
-                    {reportError ? (
-                      <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">{reportError}</p>
-                    ) : null}
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        type="submit"
-                        className={cn(
-                          "rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-700 transition dark:border-sky-500/60 dark:bg-sky-500/10 dark:text-sky-200",
-                          isSubmittingReport ? "opacity-60" : undefined,
-                        )}
-                        disabled={isSubmittingReport}
-                      >
-                        {isSubmittingReport ? reportSubmittingLabel : reportSubmitLabel}
-                      </button>
-                      <button
-                        type="button"
-                        className="rounded-xl border border-neutral-300 px-3 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-600 transition hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800/60"
-                        onClick={handleReportCancel}
-                        disabled={isSubmittingReport}
-                      >
-                        {reportCancelLabel}
-                      </button>
-                    </div>
+                      <div className="rounded-2xl border border-neutral-200/70 bg-white/80 p-3 text-neutral-700 dark:border-neutral-800/70 dark:bg-neutral-900/70 dark:text-neutral-200">
+                        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
+                          {reportPreviewLabel}
+                        </span>
+                        <p className="mt-2 text-sm text-neutral-900 dark:text-neutral-100">
+                          {reportTarget.preview}
+                        </p>
+                      </div>
+                      <label className="flex flex-col gap-2 text-left">
+                        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
+                          {reportReasonLabel}
+                        </span>
+                        <select
+                          value={reportReason}
+                          onChange={(event) => setReportReason(event.target.value as ReportReason)}
+                          className="rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs font-medium text-neutral-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:focus-visible:ring-offset-neutral-900"
+                        >
+                          {reportReasonOrder.map((reasonKey) => (
+                            <option key={reasonKey} value={reasonKey}>
+                              {reportReasonLabels[reasonKey]}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label className="flex flex-col gap-2 text-left">
+                        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
+                          {reportDescriptionLabel}
+                        </span>
+                        <textarea
+                          value={reportDescription}
+                          onChange={(event) => setReportDescription(event.target.value)}
+                          rows={3}
+                          placeholder={reportDescriptionPlaceholder}
+                          className="w-full rounded-2xl border border-neutral-200/70 bg-white/80 px-4 py-3 text-sm text-neutral-900 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-200 dark:border-neutral-700/80 dark:bg-neutral-900/70 dark:text-neutral-50 dark:focus:border-sky-400 dark:focus:ring-sky-500/30"
+                        />
+                      </label>
+                      {reportError ? (
+                        <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">
+                          {reportError}
+                        </p>
+                      ) : null}
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="submit"
+                          className={cn(
+                            "rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-700 transition dark:border-sky-500/60 dark:bg-sky-500/10 dark:text-sky-200",
+                            isSubmittingReport ? "opacity-60" : undefined
+                          )}
+                          disabled={isSubmittingReport}
+                        >
+                          {isSubmittingReport ? reportSubmittingLabel : reportSubmitLabel}
+                        </button>
+                        <button
+                          type="button"
+                          className="rounded-xl border border-neutral-300 px-3 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-600 transition hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800/60"
+                          onClick={handleReportCancel}
+                          disabled={isSubmittingReport}
+                        >
+                          {reportCancelLabel}
+                        </button>
+                      </div>
                     </form>
                   </>
                 ) : null}
@@ -840,7 +871,7 @@ export function Terminal() {
                   <p
                     className={cn(
                       "text-xs font-semibold",
-                      reportFeedback.tone === "success" ? "text-emerald-500" : "text-rose-500",
+                      reportFeedback.tone === "success" ? "text-emerald-500" : "text-rose-500"
                     )}
                   >
                     {reportFeedback.text}
@@ -870,7 +901,9 @@ export function Terminal() {
                 className={cn(
                   "w-full rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-700 transition sm:w-auto sm:py-2",
                   "hover:bg-sky-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:border-sky-500/60 dark:bg-sky-500/10 dark:text-sky-200 dark:hover:bg-sky-500/20 dark:focus-visible:ring-offset-neutral-900",
-                  isRateLimited ? "cursor-not-allowed opacity-60 hover:bg-sky-500/15 dark:hover:bg-sky-500/10" : undefined,
+                  isRateLimited
+                    ? "cursor-not-allowed opacity-60 hover:bg-sky-500/15 dark:hover:bg-sky-500/10"
+                    : undefined
                 )}
                 disabled={isRateLimited}
               >
@@ -880,7 +913,10 @@ export function Terminal() {
           </div>
           {feedback ? (
             <p
-              className={cn("mt-3 text-center text-sm", feedback.tone === "success" ? "text-emerald-500" : "text-rose-500")}
+              className={cn(
+                "mt-3 text-center text-sm",
+                feedback.tone === "success" ? "text-emerald-500" : "text-rose-500"
+              )}
             >
               {feedback.text}
             </p>
@@ -908,7 +944,14 @@ type TerminalLineProps = {
   };
 };
 
-function TerminalLine({ prompt, content, status, statusLabels, withPrompt, reportMeta }: TerminalLineProps) {
+function TerminalLine({
+  prompt,
+  content,
+  status,
+  statusLabels,
+  withPrompt,
+  reportMeta,
+}: TerminalLineProps) {
   const showPrompt = withPrompt ? "opacity-100" : "opacity-0";
   const statusBadge =
     status !== "published" ? (
@@ -917,7 +960,7 @@ function TerminalLine({ prompt, content, status, statusLabels, withPrompt, repor
           "rounded-full px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.2em]",
           status === "pending"
             ? "bg-amber-500/10 text-amber-600 dark:text-amber-300"
-            : "bg-rose-500/10 text-rose-600 dark:text-rose-300",
+            : "bg-rose-500/10 text-rose-600 dark:text-rose-300"
         )}
       >
         {statusLabels[status]}
@@ -946,7 +989,7 @@ function TerminalLine({ prompt, content, status, statusLabels, withPrompt, repor
       <span
         className={cn(
           "whitespace-pre-wrap break-words text-xs text-sky-700 transition-opacity sm:text-sm sm:whitespace-nowrap dark:text-sky-300",
-          showPrompt,
+          showPrompt
         )}
         aria-hidden={!withPrompt}
       >

@@ -21,4 +21,3 @@ export function DashboardFeedback({ feedback }: DashboardFeedbackProps) {
     </p>
   );
 }
-

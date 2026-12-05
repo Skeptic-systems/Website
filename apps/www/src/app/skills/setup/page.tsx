@@ -12,12 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function SkillsSetupRoute() {
-  const scriptPath = path.join(
-    process.cwd(),
-    "public",
-    "downloads",
-    SKILLS_SETUP_FILENAME,
-  );
+  const scriptPath = path.join(process.cwd(), "public", "downloads", SKILLS_SETUP_FILENAME);
   const script = await readFile(scriptPath, "utf8");
 
   return <SkillsSetupPage script={script} />;

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, type ReactNode } from "react";
+import { type ReactNode, useMemo } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
@@ -68,7 +68,7 @@ const isBadgeUrl = (url: string): boolean => {
       (host) =>
         parsed.hostname === host ||
         parsed.hostname.endsWith(`.${host}`) ||
-        parsed.pathname.includes(host),
+        parsed.pathname.includes(host)
     );
   } catch {
     return false;
@@ -78,14 +78,14 @@ const isBadgeUrl = (url: string): boolean => {
 type ResolveHeadingId = (text: string, level: 2 | 3) => string | undefined;
 
 export const createHeadingIdResolver = (
-  headingIds: readonly MarkdownHeadingId[],
+  headingIds: readonly MarkdownHeadingId[]
 ): ResolveHeadingId => {
   const duplicateOccurrences = new Map<string, number>();
 
   return (text: string, level: 2 | 3): string | undefined => {
     const normalized = text.trim();
     const matches = headingIds.filter(
-      (heading) => heading.level === level && heading.text === normalized,
+      (heading) => heading.level === level && heading.text === normalized
     );
 
     if (matches.length === 0) {
@@ -140,7 +140,9 @@ export const createMarkdownComponents = ({
     ),
     h2: ({ node: _node, children, ...props }) => {
       const text = flattenText(children);
-      const id = resolvePresetHeadingId(text, 2) ?? (enableHeadingIds ? nextHeadingIdFromText(text) : undefined);
+      const id =
+        resolvePresetHeadingId(text, 2) ??
+        (enableHeadingIds ? nextHeadingIdFromText(text) : undefined);
       return (
         <h2
           {...props}
@@ -153,7 +155,9 @@ export const createMarkdownComponents = ({
     },
     h3: ({ node: _node, children, ...props }) => {
       const text = flattenText(children);
-      const id = resolvePresetHeadingId(text, 3) ?? (enableHeadingIds ? nextHeadingIdFromText(text) : undefined);
+      const id =
+        resolvePresetHeadingId(text, 3) ??
+        (enableHeadingIds ? nextHeadingIdFromText(text) : undefined);
       return (
         <h3
           {...props}
@@ -165,7 +169,10 @@ export const createMarkdownComponents = ({
       );
     },
     h4: ({ node: _node, ...props }) => (
-      <h4 className="mt-6 text-base font-semibold text-neutral-900 dark:text-neutral-50" {...props} />
+      <h4
+        className="mt-6 text-base font-semibold text-neutral-900 dark:text-neutral-50"
+        {...props}
+      />
     ),
     p: ({ node: _node, ...props }) => (
       <p className="mt-4 text-sm leading-7 text-neutral-700 dark:text-neutral-200" {...props} />
@@ -220,10 +227,16 @@ export const createMarkdownComponents = ({
       />
     ),
     ul: ({ node: _node, ...props }) => (
-      <ul className="mt-4 list-disc space-y-1 pl-6 text-sm text-neutral-700 dark:text-neutral-200" {...props} />
+      <ul
+        className="mt-4 list-disc space-y-1 pl-6 text-sm text-neutral-700 dark:text-neutral-200"
+        {...props}
+      />
     ),
     ol: ({ node: _node, ...props }) => (
-      <ol className="mt-4 list-decimal space-y-1 pl-6 text-sm text-neutral-700 dark:text-neutral-200" {...props} />
+      <ol
+        className="mt-4 list-decimal space-y-1 pl-6 text-sm text-neutral-700 dark:text-neutral-200"
+        {...props}
+      />
     ),
     li: ({ node: _node, ...props }) => <li className="leading-7" {...props} />,
     blockquote: ({ node: _node, ...props }) => (
@@ -245,7 +258,8 @@ export const createMarkdownComponents = ({
 
       if (isBadgeUrl(resolved)) {
         return (
-          <img
+          // biome-ignore lint/performance/noImgElement: markdown images point at arbitrary external hosts
+          <img // eslint-disable-line @next/next/no-img-element -- markdown images point at arbitrary external hosts
             src={resolved}
             alt={alt ?? ""}
             loading="lazy"
@@ -257,7 +271,8 @@ export const createMarkdownComponents = ({
       }
 
       return (
-        <img
+        // biome-ignore lint/performance/noImgElement: markdown images point at arbitrary external hosts
+        <img // eslint-disable-line @next/next/no-img-element -- markdown images point at arbitrary external hosts
           src={resolved}
           alt={alt ?? ""}
           loading="lazy"
@@ -269,7 +284,10 @@ export const createMarkdownComponents = ({
     },
     table: ({ node: _node, ...props }) => (
       <div className="mt-4 overflow-x-auto rounded-lg border border-neutral-200/70 dark:border-neutral-700/60">
-        <table className="min-w-full divide-y divide-neutral-200 text-sm dark:divide-neutral-700" {...props} />
+        <table
+          className="min-w-full divide-y divide-neutral-200 text-sm dark:divide-neutral-700"
+          {...props}
+        />
       </div>
     ),
     thead: ({ node: _node, ...props }) => (
@@ -279,7 +297,10 @@ export const createMarkdownComponents = ({
       <tbody className="divide-y divide-neutral-200 dark:divide-neutral-700" {...props} />
     ),
     th: ({ node: _node, ...props }) => (
-      <th className="px-3 py-2 text-left text-xs font-semibold text-neutral-700 dark:text-neutral-200" {...props} />
+      <th
+        className="px-3 py-2 text-left text-xs font-semibold text-neutral-700 dark:text-neutral-200"
+        {...props}
+      />
     ),
     td: ({ node: _node, ...props }) => (
       <td className="px-3 py-2 text-sm text-neutral-600 dark:text-neutral-300" {...props} />
@@ -302,6 +323,7 @@ export function MarkdownContent({ content, className, options }: MarkdownContent
       ? headingIds.map((heading) => `${heading.level}:${heading.id}:${heading.text}`).join("\u241f")
       : "";
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: headingKey tracks headingIds by content so a new array with equal headings does not rebuild the components
   const components = useMemo(
     () =>
       createMarkdownComponents({
@@ -312,7 +334,8 @@ export function MarkdownContent({ content, className, options }: MarkdownContent
             ? createHeadingIdResolver(headingIds)
             : undefined,
       }),
-    [linkBase, enableHeadingIds, headingKey],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- headingKey tracks headingIds by content
+    [linkBase, enableHeadingIds, headingKey]
   );
 
   return (
@@ -334,6 +357,6 @@ export function useMarkdownComponents(options?: MarkdownContentOptions): Compone
 
   return useMemo(
     () => createMarkdownComponents({ linkBase, enableHeadingIds }),
-    [enableHeadingIds, linkBase],
+    [enableHeadingIds, linkBase]
   );
 }

@@ -75,10 +75,7 @@ type JellyfinRequestOptions = {
   search?: Record<string, string | number>;
 };
 
-const requestJellyfin = async <T>(
-  path: string,
-  options?: JellyfinRequestOptions
-): Promise<T> => {
+const requestJellyfin = async <T>(path: string, options?: JellyfinRequestOptions): Promise<T> => {
   const url = createJellyfinUrl(path);
 
   if (options?.search) {
@@ -259,7 +256,10 @@ const fetchJellyfinItemCounts = async (): Promise<JellyfinLibraryCounts> => {
   };
 };
 
-const mapNowPlaying = (value: unknown, playState: Record<string, unknown> | null): JellyfinNowPlaying | null => {
+const mapNowPlaying = (
+  value: unknown,
+  playState: Record<string, unknown> | null
+): JellyfinNowPlaying | null => {
   if (typeof value !== "object" || value === null) {
     return null;
   }
@@ -267,43 +267,43 @@ const mapNowPlaying = (value: unknown, playState: Record<string, unknown> | null
   const payload = value as Record<string, unknown>;
 
   return {
-    title: readOptionalString(payload["Name"]),
-    mediaType: readOptionalString(payload["MediaType"]),
-    type: readOptionalString(payload["Type"]),
-    seriesName: readOptionalString(payload["SeriesName"]),
-    seasonName: readOptionalString(payload["SeasonName"]),
-    productionYear: readOptionalNumber(payload["ProductionYear"]),
-    runTimeTicks: readOptionalNumber(payload["RunTimeTicks"]),
-    positionTicks: playState ? readOptionalNumber(playState["PositionTicks"]) : null,
-    isPaused: playState ? readBooleanOrNull(playState["IsPaused"]) : null,
+    title: readOptionalString(payload.Name),
+    mediaType: readOptionalString(payload.MediaType),
+    type: readOptionalString(payload.Type),
+    seriesName: readOptionalString(payload.SeriesName),
+    seasonName: readOptionalString(payload.SeasonName),
+    productionYear: readOptionalNumber(payload.ProductionYear),
+    runTimeTicks: readOptionalNumber(payload.RunTimeTicks),
+    positionTicks: playState ? readOptionalNumber(playState.PositionTicks) : null,
+    isPaused: playState ? readBooleanOrNull(playState.IsPaused) : null,
   };
 };
 
 const mapSession = (value: unknown): JellyfinActiveSession => {
   const payload = ensureObject(value, "Jellyfin session");
 
-  const idRaw = payload["Id"];
+  const idRaw = payload.Id;
 
   if (typeof idRaw !== "string" || idRaw.length === 0) {
     throw new Error("Jellyfin session is missing an Id");
   }
 
-  const playState = payload["PlayState"]
-    ? ensureObject(payload["PlayState"], "Jellyfin session play state")
+  const playState = payload.PlayState
+    ? ensureObject(payload.PlayState, "Jellyfin session play state")
     : null;
 
-  const transcodingInfo = payload["TranscodingInfo"];
+  const transcodingInfo = payload.TranscodingInfo;
   const isTranscoding = typeof transcodingInfo === "object" && transcodingInfo !== null;
 
   return {
     id: idRaw,
-    userId: readOptionalString(payload["UserId"]),
-    userName: readOptionalString(payload["UserName"]),
-    client: readOptionalString(payload["Client"]),
-    deviceName: readOptionalString(payload["DeviceName"]),
-    deviceId: readOptionalString(payload["DeviceId"]),
+    userId: readOptionalString(payload.UserId),
+    userName: readOptionalString(payload.UserName),
+    client: readOptionalString(payload.Client),
+    deviceName: readOptionalString(payload.DeviceName),
+    deviceId: readOptionalString(payload.DeviceId),
     isTranscoding,
-    nowPlaying: mapNowPlaying(payload["NowPlayingItem"], playState),
+    nowPlaying: mapNowPlaying(payload.NowPlayingItem, playState),
   };
 };
 
@@ -321,11 +321,11 @@ const fetchJellyfinSystemInfo = async (): Promise<JellyfinServerInfo> => {
   const payload = await requestJellyfin<Record<string, unknown>>("/System/Info");
 
   return {
-    id: readOptionalString(payload["Id"]),
-    name: readOptionalString(payload["ServerName"]) ?? readOptionalString(payload["LocalAddress"]),
-    version: readOptionalString(payload["Version"]),
-    operatingSystem: readOptionalString(payload["OperatingSystem"]),
-    productName: readOptionalString(payload["ProductName"]),
+    id: readOptionalString(payload.Id),
+    name: readOptionalString(payload.ServerName) ?? readOptionalString(payload.LocalAddress),
+    version: readOptionalString(payload.Version),
+    operatingSystem: readOptionalString(payload.OperatingSystem),
+    productName: readOptionalString(payload.ProductName),
   };
 };
 
@@ -372,5 +372,3 @@ export const fetchJellyfinOverview = async (): Promise<JellyfinOverview> =>
 export const verifyJellyfinConnection = async (): Promise<void> => {
   await fetchJellyfinSystemInfo();
 };
-
-

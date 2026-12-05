@@ -144,8 +144,7 @@ export function ScriptTerminal({
     }, 1800);
   }, [content]);
 
-  const tokens =
-    language === "powershell" ? tokenizePowerShell(content) : tokenizeShell(content);
+  const tokens = language === "powershell" ? tokenizePowerShell(content) : tokenizeShell(content);
 
   return (
     <div className="overflow-hidden rounded-2xl border border-neutral-200/60 bg-neutral-950 shadow-2xl dark:border-neutral-800/60">
@@ -156,7 +155,9 @@ export function ScriptTerminal({
             <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
           </div>
-          <h3 className={`${geist.className} truncate text-xs font-semibold uppercase tracking-[0.22em] text-neutral-300`}>
+          <h3
+            className={`${geist.className} truncate text-xs font-semibold uppercase tracking-[0.22em] text-neutral-300`}
+          >
             {title}
           </h3>
         </div>

@@ -28,7 +28,7 @@ const userCreationSchema = z.object({
   role: z.enum(manageableRoles),
 });
 
-type UserRole = typeof users.$inferSelect["role"];
+type UserRole = (typeof users.$inferSelect)["role"];
 
 const privilegedRoles: ReadonlyArray<UserRole> = ["owner", "admin"];
 
@@ -68,7 +68,10 @@ const extractSignUpUser = (payload: unknown): SignUpResponsePayload["user"] | nu
   return castPayload.user ?? null;
 };
 
-const resolveStatusCode = (status: unknown, fallback: ContentfulStatusCode): ContentfulStatusCode => {
+const resolveStatusCode = (
+  status: unknown,
+  fallback: ContentfulStatusCode
+): ContentfulStatusCode => {
   if (typeof status === "number") {
     return status as ContentfulStatusCode;
   }
@@ -195,7 +198,7 @@ authRoutes.post("/users", async (c) => {
 
     const createdUser = extractSignUpUser(signUpResult.response);
 
-    if (!createdUser || !createdUser.id) {
+    if (!createdUser?.id) {
       throw new Error("Failed to resolve created user");
     }
 
@@ -280,7 +283,7 @@ authRoutes.post("/bootstrap-owner", async (c) => {
 
       const ownerUser = extractSignUpUser(signUpResult.response);
 
-      if (!ownerUser || !ownerUser.id) {
+      if (!ownerUser?.id) {
         throw new Error("Failed to resolve created owner user");
       }
 
@@ -289,7 +292,11 @@ authRoutes.post("/bootstrap-owner", async (c) => {
       didCreateAuthUser = true;
     } catch (error) {
       if (error instanceof APIError && error.status === 409) {
-        const [existing] = await db.select().from(users).where(eq(users.email, normalizedEmail)).limit(1);
+        const [existing] = await db
+          .select()
+          .from(users)
+          .where(eq(users.email, normalizedEmail))
+          .limit(1);
 
         if (!existing) {
           return c.json({ error: "User already exists" }, 409);
@@ -359,4 +366,3 @@ authRoutes.all("/*", async (c) => {
 });
 
 export { authRoutes };
-

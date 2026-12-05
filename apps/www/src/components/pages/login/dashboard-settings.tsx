@@ -1,12 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-
-import { Button } from "@/components/ui/button";
-
-import { DashboardFeedback } from "./dashboard-feedback";
-import type { AuthenticatedProfile } from "@/lib/auth/types";
 import type { CreateUserInput, FeedbackState } from "@/components/login/dashboard-types";
+import { Button } from "@/components/ui/button";
+import type { AuthenticatedProfile } from "@/lib/auth/types";
+import { DashboardFeedback } from "./dashboard-feedback";
 
 type UsersState = {
   isLoading: boolean;
@@ -94,7 +92,9 @@ export function DashboardSettingsSection({
               <tr key={user.id}>
                 <td className="px-4 py-3 text-sm">{user.name}</td>
                 <td className="px-4 py-3 text-sm">{user.email}</td>
-                <td className="px-4 py-3 text-sm capitalize">{t(`users.form.roles.${user.role}`)}</td>
+                <td className="px-4 py-3 text-sm capitalize">
+                  {t(`users.form.roles.${user.role}`)}
+                </td>
                 <td className="px-4 py-3 text-sm">{formatTimestamp(user.createdAt)}</td>
               </tr>
             ))}
@@ -112,7 +112,9 @@ export function DashboardSettingsSection({
             {t("users.accent")}
           </p>
           <h2 className="mt-2 text-2xl font-semibold">{t("users.title")}</h2>
-          <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">{t("users.description")}</p>
+          <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">
+            {t("users.description")}
+          </p>
         </div>
         {canAdministrate ? (
           <>
@@ -122,7 +124,10 @@ export function DashboardSettingsSection({
               onSubmit={handleSubmit}
             >
               {(["firstName", "lastName", "email", "password"] as const).map((field, index) => (
-                <label key={field} className={`flex flex-col gap-2 text-left ${index < 2 ? "" : "md:col-span-2"}`}>
+                <label
+                  key={field}
+                  className={`flex flex-col gap-2 text-left ${index < 2 ? "" : "md:col-span-2"}`}
+                >
                   <span className="text-xs font-semibold uppercase tracking-[0.3em] text-neutral-500 dark:text-neutral-400">
                     {t(`users.form.${field}`)}
                   </span>
@@ -168,4 +173,3 @@ export function DashboardSettingsSection({
     </section>
   );
 }
-

@@ -12,8 +12,3 @@ export type AuthenticatedProfile = {
   lastName: string;
   role: UserRole;
 };
-
-
-
-
-

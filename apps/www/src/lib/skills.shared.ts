@@ -112,7 +112,7 @@ const parseFrontmatterBlock = (block: string): SkillFrontmatter => {
 };
 
 export const splitSkillMarkdown = (
-  raw: string,
+  raw: string
 ): { frontmatter: SkillFrontmatter; body: string } => {
   if (!raw.startsWith("---")) {
     return {
@@ -187,5 +187,4 @@ export const resolveWikiLinks = (body: string, knownSlugs: ReadonlySet<string>):
 export const buildSkillDownloadHref = (slug: string): string =>
   `/skills/${encodeURIComponent(slug)}.md`;
 
-export const buildSkillPageHref = (slug: string): string =>
-  `/skills/${encodeURIComponent(slug)}`;
+export const buildSkillPageHref = (slug: string): string => `/skills/${encodeURIComponent(slug)}`;

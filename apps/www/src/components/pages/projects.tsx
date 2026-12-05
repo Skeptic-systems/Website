@@ -1,26 +1,23 @@
 "use client";
 
-import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
+import { motion } from "motion/react";
+import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowUpRight, CaretRight, GitFork, Star } from "phosphor-react";
 import { useCallback } from "react";
-import { motion } from "motion/react";
 
 import { geist } from "@/app/fonts";
 import { sectionHeadingClass } from "@/components/common/section-heading";
 import {
-  type GsapSectionSetup,
-  useGsapSection,
-} from "@/lib/gsap-animations";
-import {
-  type GitHubPinnedRepository,
   buildRepositorySlug,
-  type PinnedResponse,
   formatUpdatedDate,
+  type GitHubPinnedRepository,
   getAccentColor,
   hexToRgba,
+  type PinnedResponse,
 } from "@/lib/github";
+import { type GsapSectionSetup, useGsapSection } from "@/lib/gsap-animations";
 import { requestJson } from "@/lib/request";
 import { useSectionIntersection } from "@/lib/use-section-intersection";
 
@@ -66,31 +63,48 @@ export function Projects() {
   const isLoading = shouldLoadProjects && repositoriesQuery.isPending;
   const repositoriesSignature = repositories.map((repository) => repository.id).join("|");
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the signatures re-run the animation when new items render
   const projectsAnimation = useCallback<GsapSectionSetup<HTMLDivElement>>(
     ({ node, gsap }) => {
       const ease = "power2.out";
 
       const heading = node.querySelector<HTMLElement>("[data-animate='section-heading']");
       if (heading) {
-        gsap.fromTo(heading, { y: 24, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 0.5, ease,
-          scrollTrigger: { trigger: heading, start: "top 85%", once: true },
-          clearProps: "all",
-        });
+        gsap.fromTo(
+          heading,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            ease,
+            scrollTrigger: { trigger: heading, start: "top 85%", once: true },
+            clearProps: "all",
+          }
+        );
       }
 
       const cards = node.querySelectorAll<HTMLElement>("[data-animate='project-card']");
       const grid = node.querySelector<HTMLElement>("[data-animate='projects-grid']");
       if (cards.length > 0) {
-        gsap.fromTo(cards, { y: 30, opacity: 0, scale: 0.97 }, {
-          y: 0, opacity: 1, scale: 1, duration: 0.45, ease,
-          stagger: 0.06,
-          scrollTrigger: { trigger: grid ?? node, start: "top 82%", once: true },
-          clearProps: "transform,opacity",
-        });
+        gsap.fromTo(
+          cards,
+          { y: 30, opacity: 0, scale: 0.97 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.45,
+            ease,
+            stagger: 0.06,
+            scrollTrigger: { trigger: grid ?? node, start: "top 82%", once: true },
+            clearProps: "transform,opacity",
+          }
+        );
       }
     },
-    [repositoriesSignature],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- signatures re-run the animation when new items render
+    [repositoriesSignature]
   );
 
   const sectionRef = useGsapSection<HTMLDivElement>(projectsAnimation);
@@ -125,40 +139,39 @@ export function Projects() {
 
       <div className="relative z-10 px-6 -mt-4 sm:-mt-8 md:-mt-12 pb-24">
         <div className="mx-auto w-full max-w-7xl">
-
           <div data-animate="projects-grid" className="grid gap-6 md:grid-cols-2">
-            {isLoading ? (
-              <>
-                {Array.from({ length: 4 }).map((_, index) => (
-                  <div
-                    key={`project-skeleton-${index}`}
-                    className="relative flex h-[280px] w-full flex-col overflow-hidden rounded-2xl border border-neutral-200/50 bg-neutral-50/80 backdrop-blur-md dark:border-neutral-800/60 dark:bg-neutral-900/50"
-                  >
-                    <div className="flex flex-1 flex-col gap-4 p-6">
-                      <div className="flex items-center justify-between">
-                        <div className="h-3 w-24 rounded-full bg-neutral-200/60 dark:bg-neutral-700/40" />
-                        <div className="h-7 w-7 rounded-full bg-neutral-200/50 dark:bg-neutral-700/30" />
-                      </div>
-                      <div className="space-y-2">
-                        <div className="h-6 w-2/3 rounded-lg bg-neutral-200/70 dark:bg-neutral-700/50" />
-                        <div className="h-3 w-full rounded-full bg-neutral-200/50 dark:bg-neutral-700/30" />
-                        <div className="h-3 w-4/5 rounded-full bg-neutral-200/40 dark:bg-neutral-700/20" />
-                      </div>
-                      <div className="mt-auto flex items-center gap-2">
-                        <div className="h-2.5 w-2.5 rounded-full bg-emerald-300/40 dark:bg-emerald-500/20" />
-                        <div className="h-2.5 w-2.5 rounded-full bg-sky-300/40 dark:bg-sky-500/20" />
-                        <div className="h-2.5 w-2.5 rounded-full bg-amber-300/40 dark:bg-amber-500/20" />
-                        <div className="ml-auto flex gap-3">
-                          <div className="h-3 w-12 rounded-full bg-neutral-200/50 dark:bg-neutral-700/30" />
-                          <div className="h-3 w-12 rounded-full bg-neutral-200/50 dark:bg-neutral-700/30" />
+            {isLoading
+              ? Array.from({ length: 4 }, (_, index) => `project-skeleton-${index}`).map(
+                  (skeletonKey) => (
+                    <div
+                      key={skeletonKey}
+                      className="relative flex h-[280px] w-full flex-col overflow-hidden rounded-2xl border border-neutral-200/50 bg-neutral-50/80 backdrop-blur-md dark:border-neutral-800/60 dark:bg-neutral-900/50"
+                    >
+                      <div className="flex flex-1 flex-col gap-4 p-6">
+                        <div className="flex items-center justify-between">
+                          <div className="h-3 w-24 rounded-full bg-neutral-200/60 dark:bg-neutral-700/40" />
+                          <div className="h-7 w-7 rounded-full bg-neutral-200/50 dark:bg-neutral-700/30" />
+                        </div>
+                        <div className="space-y-2">
+                          <div className="h-6 w-2/3 rounded-lg bg-neutral-200/70 dark:bg-neutral-700/50" />
+                          <div className="h-3 w-full rounded-full bg-neutral-200/50 dark:bg-neutral-700/30" />
+                          <div className="h-3 w-4/5 rounded-full bg-neutral-200/40 dark:bg-neutral-700/20" />
+                        </div>
+                        <div className="mt-auto flex items-center gap-2">
+                          <div className="h-2.5 w-2.5 rounded-full bg-emerald-300/40 dark:bg-emerald-500/20" />
+                          <div className="h-2.5 w-2.5 rounded-full bg-sky-300/40 dark:bg-sky-500/20" />
+                          <div className="h-2.5 w-2.5 rounded-full bg-amber-300/40 dark:bg-amber-500/20" />
+                          <div className="ml-auto flex gap-3">
+                            <div className="h-3 w-12 rounded-full bg-neutral-200/50 dark:bg-neutral-700/30" />
+                            <div className="h-3 w-12 rounded-full bg-neutral-200/50 dark:bg-neutral-700/30" />
+                          </div>
                         </div>
                       </div>
+                      <div className="animate-shimmer absolute inset-0" />
                     </div>
-                    <div className="animate-shimmer absolute inset-0" />
-                  </div>
-                ))}
-              </>
-            ) : null}
+                  )
+                )
+              : null}
 
             {hasError ? (
               <div className="col-span-full rounded-2xl border border-red-300/60 bg-red-50/70 p-6 text-red-700 backdrop-blur dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-200">
@@ -173,7 +186,13 @@ export function Projects() {
             ) : null}
 
             {repositories.map((repository, index) => (
-              <ProjectCard key={repository.id} repository={repository} locale={locale} t={t} index={index} />
+              <ProjectCard
+                key={repository.id}
+                repository={repository}
+                locale={locale}
+                t={t}
+                index={index}
+              />
             ))}
           </div>
         </div>
@@ -182,7 +201,10 @@ export function Projects() {
   );
 }
 
-async function fetchPinnedRepositories(apiBase: string, signal?: AbortSignal): Promise<GitHubPinnedRepository[]> {
+async function fetchPinnedRepositories(
+  apiBase: string,
+  signal?: AbortSignal
+): Promise<GitHubPinnedRepository[]> {
   const response = await requestJson<PinnedResponse>(`${apiBase}/github/pinned`, { signal });
 
   if (!response || !Array.isArray(response.repositories)) {
@@ -223,10 +245,14 @@ function ProjectCard({ repository, locale, t, index }: ProjectCardProps) {
       <div className="relative flex flex-1 flex-col gap-5 p-6">
         <header className="flex items-start justify-between gap-3">
           <div className="min-w-0 space-y-1.5">
-            <p className={`${geist.className} text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-neutral-400 dark:text-neutral-500`}>
+            <p
+              className={`${geist.className} text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-neutral-400 dark:text-neutral-500`}
+            >
               {repository.owner} / {t("card.updated", { date: updatedAt })}
             </p>
-            <h4 className={`${geist.className} truncate text-xl font-bold text-neutral-900 dark:text-neutral-50 sm:text-2xl`}>
+            <h4
+              className={`${geist.className} truncate text-xl font-bold text-neutral-900 dark:text-neutral-50 sm:text-2xl`}
+            >
               {repository.name}
             </h4>
           </div>
@@ -257,10 +283,7 @@ function ProjectCard({ repository, locale, t, index }: ProjectCardProps) {
                   className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[0.65rem] font-medium text-neutral-600 dark:text-neutral-300"
                   style={{ backgroundColor: hexToRgba(color, 0.1) }}
                 >
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: color }}
-                  />
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
                   {language.name}
                 </span>
               );
@@ -314,4 +337,3 @@ function ProjectCard({ repository, locale, t, index }: ProjectCardProps) {
     </motion.article>
   );
 }
-

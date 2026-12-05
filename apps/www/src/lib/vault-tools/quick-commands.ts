@@ -42,6 +42,7 @@ export const QUICK_COMMANDS: readonly QuickCommand[] = [
     language: "shell",
     tags: ["Jellyfin", "FFmpeg", "Media"],
     command:
+      // biome-ignore lint/suspicious/noTemplateCurlyInString: shell parameter expansion, not a JS template
       'find /var/docker/jellyfin/movies -type f -name \'*.ts\' -exec bash -c \'for f in "$@"; do mp4="${f%.ts}.mp4"; ffmpeg -i "$f" -c:v copy -c:a aac -b:a 192k -bsf:a aac_adtstoasc "$mp4" && [ -f "$mp4" ] && rm -v "$f"; done\' _ {} +',
   },
   {

@@ -1,13 +1,8 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import { useTranslations } from "next-intl";
-import { motion } from "motion/react";
-import { useCallback, type ComponentType } from "react";
 import {
-  IconAppWindow,
   IconApps,
+  IconAppWindow,
   IconBrandDocker,
   IconBrandFigma,
   IconBrandGit,
@@ -32,13 +27,15 @@ import {
   IconServer,
   IconTerminal2,
 } from "@tabler/icons-react";
+import { motion } from "motion/react";
+import Image from "next/image";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { type ComponentType, useCallback } from "react";
 
 import { geist } from "@/app/fonts";
 import { sectionHeadingClass } from "@/components/common/section-heading";
-import {
-  type GsapSectionSetup,
-  useGsapSection,
-} from "@/lib/gsap-animations";
+import { type GsapSectionSetup, useGsapSection } from "@/lib/gsap-animations";
 import { cn } from "@/lib/utils";
 
 type IconComponent = ComponentType<{ className?: string; stroke?: number }>;
@@ -72,19 +69,28 @@ const ICON_COMPONENTS = {
 } as const satisfies Record<string, IconComponent>;
 
 const HOVER_GRADIENTS = {
-  amber: "from-amber-500/35 via-amber-500/18 to-amber-500/6 dark:from-amber-400/28 dark:via-amber-400/14 dark:to-amber-400/7",
+  amber:
+    "from-amber-500/35 via-amber-500/18 to-amber-500/6 dark:from-amber-400/28 dark:via-amber-400/14 dark:to-amber-400/7",
   blue: "from-blue-500/35 via-blue-500/18 to-blue-500/7 dark:from-blue-400/28 dark:via-blue-400/14 dark:to-blue-400/7",
-  emerald: "from-emerald-500/35 via-emerald-500/18 to-emerald-500/6 dark:from-emerald-400/28 dark:via-emerald-400/14 dark:to-emerald-400/6",
-  fuchsia: "from-fuchsia-500/35 via-fuchsia-500/18 to-fuchsia-500/7 dark:from-fuchsia-400/28 dark:via-fuchsia-400/14 dark:to-fuchsia-400/7",
-  indigo: "from-indigo-500/35 via-indigo-500/18 to-indigo-500/7 dark:from-indigo-400/28 dark:via-indigo-400/14 dark:to-indigo-400/7",
+  emerald:
+    "from-emerald-500/35 via-emerald-500/18 to-emerald-500/6 dark:from-emerald-400/28 dark:via-emerald-400/14 dark:to-emerald-400/6",
+  fuchsia:
+    "from-fuchsia-500/35 via-fuchsia-500/18 to-fuchsia-500/7 dark:from-fuchsia-400/28 dark:via-fuchsia-400/14 dark:to-fuchsia-400/7",
+  indigo:
+    "from-indigo-500/35 via-indigo-500/18 to-indigo-500/7 dark:from-indigo-400/28 dark:via-indigo-400/14 dark:to-indigo-400/7",
   lime: "from-lime-500/35 via-lime-500/18 to-lime-500/6 dark:from-lime-400/26 dark:via-lime-400/13 dark:to-lime-400/6",
-  neutral: "from-neutral-500/30 via-neutral-500/15 to-neutral-500/6 dark:from-neutral-400/22 dark:via-neutral-400/12 dark:to-neutral-400/6",
-  orange: "from-orange-500/40 via-orange-500/20 to-orange-500/8 dark:from-orange-400/30 dark:via-orange-400/16 dark:to-orange-400/8",
-  purple: "from-purple-500/35 via-purple-500/18 to-purple-500/7 dark:from-purple-400/26 dark:via-purple-400/13 dark:to-purple-400/6",
+  neutral:
+    "from-neutral-500/30 via-neutral-500/15 to-neutral-500/6 dark:from-neutral-400/22 dark:via-neutral-400/12 dark:to-neutral-400/6",
+  orange:
+    "from-orange-500/40 via-orange-500/20 to-orange-500/8 dark:from-orange-400/30 dark:via-orange-400/16 dark:to-orange-400/8",
+  purple:
+    "from-purple-500/35 via-purple-500/18 to-purple-500/7 dark:from-purple-400/26 dark:via-purple-400/13 dark:to-purple-400/6",
   rose: "from-rose-500/35 via-rose-500/18 to-rose-500/6 dark:from-rose-400/28 dark:via-rose-400/14 dark:to-rose-400/6",
   sky: "from-sky-500/35 via-sky-500/18 to-sky-500/6 dark:from-sky-400/28 dark:via-sky-400/14 dark:to-sky-400/6",
-  slate: "from-slate-500/30 via-slate-500/15 to-slate-500/6 dark:from-slate-400/24 dark:via-slate-400/12 dark:to-slate-400/6",
-  violet: "from-violet-500/35 via-violet-500/18 to-violet-500/7 dark:from-violet-400/28 dark:via-violet-400/14 dark:to-violet-400/7",
+  slate:
+    "from-slate-500/30 via-slate-500/15 to-slate-500/6 dark:from-slate-400/24 dark:via-slate-400/12 dark:to-slate-400/6",
+  violet:
+    "from-violet-500/35 via-violet-500/18 to-violet-500/7 dark:from-violet-400/28 dark:via-violet-400/14 dark:to-violet-400/7",
 } as const satisfies Record<string, string>;
 
 type IconRegistryKey = keyof typeof ICON_COMPONENTS;
@@ -128,7 +134,7 @@ const TOOL_SECTIONS = [
           alt: "TypeScript",
         },
         href: "https://www.typescriptlang.org/",
-            accentClass: HOVER_GRADIENTS.sky,
+        accentClass: HOVER_GRADIENTS.sky,
       },
       {
         key: "javascript",
@@ -137,7 +143,7 @@ const TOOL_SECTIONS = [
           alt: "JavaScript",
         },
         href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-            accentClass: HOVER_GRADIENTS.amber,
+        accentClass: HOVER_GRADIENTS.amber,
       },
       {
         key: "rust",
@@ -146,7 +152,7 @@ const TOOL_SECTIONS = [
           alt: "Rust",
         },
         href: "https://www.rust-lang.org/",
-            accentClass: HOVER_GRADIENTS.orange,
+        accentClass: HOVER_GRADIENTS.orange,
       },
       {
         key: "python",
@@ -155,7 +161,7 @@ const TOOL_SECTIONS = [
           alt: "Python",
         },
         href: "https://www.python.org/",
-            accentClass: HOVER_GRADIENTS.indigo,
+        accentClass: HOVER_GRADIENTS.indigo,
       },
       {
         key: "sql",
@@ -164,7 +170,7 @@ const TOOL_SECTIONS = [
           alt: "SQL",
         },
         href: "https://www.postgresql.org/",
-            accentClass: HOVER_GRADIENTS.emerald,
+        accentClass: HOVER_GRADIENTS.emerald,
       },
       {
         key: "shell",
@@ -173,7 +179,7 @@ const TOOL_SECTIONS = [
           alt: "Shell & PowerShell",
         },
         href: "https://learn.microsoft.com/powershell/",
-            accentClass: HOVER_GRADIENTS.slate,
+        accentClass: HOVER_GRADIENTS.slate,
       },
     ],
   },
@@ -191,7 +197,7 @@ const TOOL_SECTIONS = [
           alt: "Next.js",
         },
         href: "https://nextjs.org/",
-            accentClass: HOVER_GRADIENTS.neutral,
+        accentClass: HOVER_GRADIENTS.neutral,
       },
       {
         key: "react",
@@ -200,7 +206,7 @@ const TOOL_SECTIONS = [
           alt: "React",
         },
         href: "https://react.dev/",
-            accentClass: HOVER_GRADIENTS.sky,
+        accentClass: HOVER_GRADIENTS.sky,
       },
       {
         key: "node",
@@ -209,7 +215,7 @@ const TOOL_SECTIONS = [
           alt: "Node.js",
         },
         href: "https://nodejs.org/",
-            accentClass: HOVER_GRADIENTS.lime,
+        accentClass: HOVER_GRADIENTS.lime,
       },
       {
         key: "tauri",
@@ -218,7 +224,7 @@ const TOOL_SECTIONS = [
           alt: "Tauri",
         },
         href: "https://tauri.app/",
-            accentClass: HOVER_GRADIENTS.amber,
+        accentClass: HOVER_GRADIENTS.amber,
       },
       {
         key: "drizzle",
@@ -227,7 +233,7 @@ const TOOL_SECTIONS = [
           alt: "Drizzle ORM",
         },
         href: "https://orm.drizzle.team/",
-            accentClass: HOVER_GRADIENTS.emerald,
+        accentClass: HOVER_GRADIENTS.emerald,
       },
       {
         key: "hono",
@@ -236,7 +242,7 @@ const TOOL_SECTIONS = [
           alt: "Hono",
         },
         href: "https://hono.dev/",
-            accentClass: HOVER_GRADIENTS.orange,
+        accentClass: HOVER_GRADIENTS.orange,
       },
     ],
   },
@@ -254,37 +260,37 @@ const TOOL_SECTIONS = [
           alt: "Visual Studio Code",
         },
         href: "https://code.visualstudio.com/",
-            accentClass: HOVER_GRADIENTS.sky,
+        accentClass: HOVER_GRADIENTS.sky,
       },
       {
         key: "cursor",
         image: { src: "/asstes/tools/cursor.png", alt: "Cursor" },
         href: "https://www.cursor.com/",
-            accentClass: HOVER_GRADIENTS.violet,
+        accentClass: HOVER_GRADIENTS.violet,
       },
       {
         key: "tabby",
         image: { src: "/asstes/tools/tabby.png", alt: "Tabby" },
         href: "https://tabby.sh/",
-            accentClass: HOVER_GRADIENTS.emerald,
+        accentClass: HOVER_GRADIENTS.emerald,
       },
       {
         key: "podmanDesktop",
         image: { src: "/asstes/tools/podmandesktop.png", alt: "Podman Desktop" },
         href: "https://podman-desktop.io/",
-            accentClass: HOVER_GRADIENTS.blue,
+        accentClass: HOVER_GRADIENTS.blue,
       },
       {
         key: "lmStudio",
         image: { src: "/asstes/tools/lmstudio.png", alt: "LM Studio" },
         href: "https://lmstudio.ai/",
-            accentClass: HOVER_GRADIENTS.purple,
+        accentClass: HOVER_GRADIENTS.purple,
       },
       {
         key: "beekeeperStudio",
         image: { src: "/asstes/tools/beekeeperstudio.png", alt: "Beekeeper Studio" },
         href: "https://www.beekeeperstudio.io/",
-            accentClass: HOVER_GRADIENTS.amber,
+        accentClass: HOVER_GRADIENTS.amber,
       },
       {
         key: "git",
@@ -293,7 +299,7 @@ const TOOL_SECTIONS = [
           alt: "Git",
         },
         href: "https://git-scm.com/",
-            accentClass: HOVER_GRADIENTS.orange,
+        accentClass: HOVER_GRADIENTS.orange,
       },
       {
         key: "docker",
@@ -302,7 +308,7 @@ const TOOL_SECTIONS = [
           alt: "Docker",
         },
         href: "https://www.docker.com/",
-            accentClass: HOVER_GRADIENTS.blue,
+        accentClass: HOVER_GRADIENTS.blue,
       },
       {
         key: "figma",
@@ -311,16 +317,16 @@ const TOOL_SECTIONS = [
           alt: "Figma",
         },
         href: "https://www.figma.com/",
-            accentClass: HOVER_GRADIENTS.fuchsia,
+        accentClass: HOVER_GRADIENTS.fuchsia,
       },
       {
         key: "cloudflare",
         image: {
-              src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg",
+          src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg",
           alt: "Cloudflare",
         },
         href: "https://www.cloudflare.com/",
-            accentClass: HOVER_GRADIENTS.orange,
+        accentClass: HOVER_GRADIENTS.orange,
       },
       {
         key: "github",
@@ -329,7 +335,7 @@ const TOOL_SECTIONS = [
           alt: "GitHub",
         },
         href: "https://github.com/",
-            accentClass: HOVER_GRADIENTS.neutral,
+        accentClass: HOVER_GRADIENTS.neutral,
       },
     ],
   },
@@ -347,7 +353,7 @@ const TOOL_SECTIONS = [
           alt: "Windows",
         },
         href: "https://www.microsoft.com/windows",
-            accentClass: HOVER_GRADIENTS.blue,
+        accentClass: HOVER_GRADIENTS.blue,
       },
       {
         key: "debian",
@@ -356,7 +362,7 @@ const TOOL_SECTIONS = [
           alt: "Debian",
         },
         href: "https://www.debian.org/",
-            accentClass: HOVER_GRADIENTS.rose,
+        accentClass: HOVER_GRADIENTS.rose,
       },
       {
         key: "kubernetes",
@@ -365,7 +371,7 @@ const TOOL_SECTIONS = [
           alt: "Kubernetes",
         },
         href: "https://kubernetes.io/",
-            accentClass: HOVER_GRADIENTS.sky,
+        accentClass: HOVER_GRADIENTS.sky,
       },
       {
         key: "proxmox",
@@ -374,7 +380,7 @@ const TOOL_SECTIONS = [
           alt: "Proxmox VE",
         },
         href: "https://www.proxmox.com/",
-            accentClass: HOVER_GRADIENTS.orange,
+        accentClass: HOVER_GRADIENTS.orange,
       },
       {
         key: "hyperv",
@@ -383,7 +389,7 @@ const TOOL_SECTIONS = [
           alt: "Hyper-V",
         },
         href: "https://learn.microsoft.com/windows-server/virtualization/hyper-v/hyper-v-technology-overview",
-            accentClass: HOVER_GRADIENTS.indigo,
+        accentClass: HOVER_GRADIENTS.indigo,
       },
       {
         key: "vmware",
@@ -392,7 +398,7 @@ const TOOL_SECTIONS = [
           alt: "VMware ESXi",
         },
         href: "https://www.vmware.com/products/esxi-and-esx.html",
-            accentClass: HOVER_GRADIENTS.blue,
+        accentClass: HOVER_GRADIENTS.blue,
       },
     ],
   },
@@ -405,38 +411,69 @@ export function Tools() {
 
     const heading = node.querySelector<HTMLElement>("[data-animate='section-heading']");
     if (heading) {
-      gsap.fromTo(heading, { y: 20, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.45, ease,
-        scrollTrigger: { trigger: heading, start: "top 88%", once: true },
-        clearProps: "all",
-      });
+      gsap.fromTo(
+        heading,
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.45,
+          ease,
+          scrollTrigger: { trigger: heading, start: "top 88%", once: true },
+          clearProps: "all",
+        }
+      );
     }
 
     const copies = node.querySelectorAll<HTMLElement>("[data-animate='section-copy']");
     copies.forEach((copy, index) => {
-      gsap.fromTo(copy, { y: 12, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.3, ease, delay: index * 0.04,
-        scrollTrigger: { trigger: copy, start: "top 88%", once: true },
-        clearProps: "all",
-      });
+      gsap.fromTo(
+        copy,
+        { y: 12, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.3,
+          ease,
+          delay: index * 0.04,
+          scrollTrigger: { trigger: copy, start: "top 88%", once: true },
+          clearProps: "all",
+        }
+      );
     });
 
     const sections = node.querySelectorAll<HTMLElement>("[data-animate='tool-section']");
     sections.forEach((block) => {
-      gsap.fromTo(block, { y: 35, opacity: 0, scale: 0.98 }, {
-        y: 0, opacity: 1, scale: 1, duration: 0.5, ease,
-        scrollTrigger: { trigger: block, start: "top 82%", once: true },
-        clearProps: "transform,opacity",
-      });
+      gsap.fromTo(
+        block,
+        { y: 35, opacity: 0, scale: 0.98 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.5,
+          ease,
+          scrollTrigger: { trigger: block, start: "top 82%", once: true },
+          clearProps: "transform,opacity",
+        }
+      );
 
       const cards = block.querySelectorAll<HTMLElement>("[data-animate='tool-card']");
       if (cards.length > 0) {
-        gsap.fromTo(cards, { y: 16, opacity: 0, scale: 0.95 }, {
-          y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)",
-          stagger: 0.03,
-          scrollTrigger: { trigger: block, start: "top 80%", once: true },
-          clearProps: "transform,opacity",
-        });
+        gsap.fromTo(
+          cards,
+          { y: 16, opacity: 0, scale: 0.95 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.3,
+            ease: "back.out(1.4)",
+            stagger: 0.03,
+            scrollTrigger: { trigger: block, start: "top 80%", once: true },
+            clearProps: "transform,opacity",
+          }
+        );
       }
     });
   }, []);
@@ -509,18 +546,23 @@ function ToolSection({ section, t }: ToolSectionProps) {
           className={cn(
             "relative flex flex-col justify-center gap-4 rounded-t-2xl border border-b-0 px-8 py-10 backdrop-blur-xl sm:px-10 sm:py-12 lg:w-[340px] lg:shrink-0 lg:rounded-l-2xl lg:rounded-tr-none lg:border-b lg:border-r-0 xl:w-[380px]",
             "bg-white/70 dark:bg-neutral-950/60",
-            section.borderClass,
+            section.borderClass
           )}
         >
           <div className="pointer-events-none absolute inset-0 rounded-t-2xl lg:rounded-l-2xl lg:rounded-tr-none">
-            <div className={cn("absolute -left-16 -top-16 h-48 w-48 rounded-full blur-[100px] opacity-60", section.haloClass)} />
+            <div
+              className={cn(
+                "absolute -left-16 -top-16 h-48 w-48 rounded-full blur-[100px] opacity-60",
+                section.haloClass
+              )}
+            />
           </div>
           <div className="relative">
             <span
               className={cn(
                 geist.className,
                 "inline-block text-[0.65rem] font-semibold uppercase tracking-[0.35em]",
-                section.accentClass,
+                section.accentClass
               )}
             >
               {label}
@@ -528,12 +570,14 @@ function ToolSection({ section, t }: ToolSectionProps) {
             <h3
               className={cn(
                 geist.className,
-                "mt-3 text-2xl font-bold tracking-tight text-neutral-900 sm:text-[1.75rem] dark:text-neutral-50",
+                "mt-3 text-2xl font-bold tracking-tight text-neutral-900 sm:text-[1.75rem] dark:text-neutral-50"
               )}
             >
               {headline}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">{description}</p>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
+              {description}
+            </p>
           </div>
         </div>
 
@@ -541,7 +585,7 @@ function ToolSection({ section, t }: ToolSectionProps) {
           className={cn(
             "flex-1 rounded-b-2xl border border-t-0 bg-white/50 px-6 py-8 backdrop-blur-xl sm:px-8 sm:py-10 lg:rounded-r-2xl lg:rounded-bl-none lg:border-l-0 lg:border-t",
             "dark:bg-neutral-950/30",
-            section.borderClass,
+            section.borderClass
           )}
         >
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
@@ -585,7 +629,7 @@ function ToolLinkCard({ item, label }: ToolLinkCardProps) {
         <div
           className={cn(
             "pointer-events-none absolute inset-0 rounded-xl opacity-0 transition duration-300 group-hover/card:opacity-100",
-            "bg-neutral-100/70 dark:bg-white/5",
+            "bg-neutral-100/70 dark:bg-white/5"
           )}
         />
         <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-neutral-900/90 shadow-md ring-1 ring-white/10 transition-transform group-hover/card:-translate-y-0.5 dark:bg-white/10 sm:h-12 sm:w-12">
@@ -616,5 +660,3 @@ function renderIcon(iconKey: IconKey | undefined, className: string) {
   const IconComponent = ICON_COMPONENTS[registryKey];
   return <IconComponent className={className} stroke={1.6} />;
 }
-
-

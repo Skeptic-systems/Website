@@ -1,16 +1,13 @@
 "use client";
 
-import { useCallback } from "react";
 import { useTranslations } from "next-intl";
-import { Code, PlugsConnected, Medal } from "phosphor-react";
+import { Code, Medal, PlugsConnected } from "phosphor-react";
+import { useCallback } from "react";
 
 import { geist } from "@/app/fonts";
-import { GlowTile } from "@/components/ui/glow-tile";
 import { sectionHeadingClass } from "@/components/common/section-heading";
-import {
-  type GsapSectionSetup,
-  useGsapSection,
-} from "@/lib/gsap-animations";
+import { GlowTile } from "@/components/ui/glow-tile";
+import { type GsapSectionSetup, useGsapSection } from "@/lib/gsap-animations";
 
 export function AboutMe() {
   const t = useTranslations("about");
@@ -19,22 +16,37 @@ export function AboutMe() {
 
     const heading = node.querySelector<HTMLElement>("[data-animate='section-heading']");
     if (heading) {
-      gsap.fromTo(heading, { y: 20, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.45, ease,
-        scrollTrigger: { trigger: heading, start: "top 88%", once: true },
-        clearProps: "all",
-      });
+      gsap.fromTo(
+        heading,
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.45,
+          ease,
+          scrollTrigger: { trigger: heading, start: "top 88%", once: true },
+          clearProps: "all",
+        }
+      );
     }
 
     const tiles = node.querySelectorAll<HTMLElement>("[data-animate='about-tile']");
     if (tiles.length > 0) {
       const trigger = node.querySelector("[data-animate='about-tiles']") ?? heading ?? node;
-      gsap.fromTo(tiles, { y: 24, opacity: 0, scale: 0.96 }, {
-        y: 0, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.2)",
-        stagger: 0.06,
-        scrollTrigger: { trigger, start: "top 80%", once: true },
-        clearProps: "transform,opacity",
-      });
+      gsap.fromTo(
+        tiles,
+        { y: 24, opacity: 0, scale: 0.96 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.4,
+          ease: "back.out(1.2)",
+          stagger: 0.06,
+          scrollTrigger: { trigger, start: "top 80%", once: true },
+          clearProps: "transform,opacity",
+        }
+      );
     }
   }, []);
   const sectionRef = useGsapSection<HTMLDivElement>(aboutAnimation);
@@ -76,7 +88,9 @@ export function AboutMe() {
               icon={<Code size={28} weight="fill" />}
             >
               <div>
-                <h3 className={`${geist.className} text-2xl sm:text-3xl font-bold mb-3 text-center`}>
+                <h3
+                  className={`${geist.className} text-2xl sm:text-3xl font-bold mb-3 text-center`}
+                >
                   {t("tiles.developer.title")}
                 </h3>
                 <p className="text-sm sm:text-base leading-relaxed text-left text-[#8B8D92]">
@@ -93,7 +107,9 @@ export function AboutMe() {
               icon={<PlugsConnected size={28} weight="fill" />}
             >
               <div>
-                <h3 className={`${geist.className} text-2xl sm:text-3xl font-bold mb-3 text-center`}>
+                <h3
+                  className={`${geist.className} text-2xl sm:text-3xl font-bold mb-3 text-center`}
+                >
                   {t("tiles.integrator.title")}
                 </h3>
                 <p className="text-sm sm:text-base leading-relaxed text-left text-[#8B8D92]">
@@ -110,7 +126,9 @@ export function AboutMe() {
               icon={<Medal size={28} weight="fill" />}
             >
               <div>
-                <h3 className={`${geist.className} text-2xl sm:text-3xl font-bold mb-3 text-center`}>
+                <h3
+                  className={`${geist.className} text-2xl sm:text-3xl font-bold mb-3 text-center`}
+                >
                   {t("tiles.general.title")}
                 </h3>
                 <p className="text-sm sm:text-base leading-relaxed text-left text-[#8B8D92]">
@@ -124,5 +142,3 @@ export function AboutMe() {
     </section>
   );
 }
-
-

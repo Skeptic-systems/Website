@@ -1,7 +1,7 @@
 "use client";
 
+import { type AbstractIntlMessages, NextIntlClientProvider } from "next-intl";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
-import { NextIntlClientProvider, type AbstractIntlMessages } from "next-intl";
 
 type IntlProviderProps = {
   defaultLocale: string;
@@ -27,6 +27,7 @@ export function IntlProvider({ defaultLocale, defaultMessages, children }: IntlP
     };
   }, [defaultLocale]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: resolve the stored locale once on mount
   useEffect(() => {
     const nextLocale = resolvePreferredLocale();
     if (typeof document !== "undefined") {
@@ -43,7 +44,7 @@ export function IntlProvider({ defaultLocale, defaultMessages, children }: IntlP
       import(`../../locals/${nextLocale}.json`).then((mod) => {
         setLocale(nextLocale);
         setMessages(mod.default as AbstractIntlMessages);
-          setMessages(mod.default as AbstractIntlMessages);
+        setMessages(mod.default as AbstractIntlMessages);
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -91,5 +92,3 @@ export function IntlProvider({ defaultLocale, defaultMessages, children }: IntlP
     </NextIntlClientProvider>
   );
 }
-
-

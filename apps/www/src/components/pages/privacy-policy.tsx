@@ -74,16 +74,25 @@ export function PrivacyPolicyPage() {
           </div>
 
           <header className="space-y-5 text-center">
-            <p className={`${geist.className} text-xs uppercase tracking-[0.32em] text-neutral-500 dark:text-neutral-400`}>
+            <p
+              className={`${geist.className} text-xs uppercase tracking-[0.32em] text-neutral-500 dark:text-neutral-400`}
+            >
               {meta.updated}
             </p>
-            <h1 className={`${geist.className} text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50 sm:text-5xl`}>
+            <h1
+              className={`${geist.className} text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50 sm:text-5xl`}
+            >
               {meta.title}
             </h1>
-            <p className="mx-auto max-w-2xl text-base text-neutral-600 dark:text-neutral-300">{meta.tagline}</p>
+            <p className="mx-auto max-w-2xl text-base text-neutral-600 dark:text-neutral-300">
+              {meta.tagline}
+            </p>
             <p className="text-sm text-neutral-500 dark:text-neutral-400">
               {meta.contactLabel}:{" "}
-              <a href={`mailto:${meta.contactEmail}`} className="underline-offset-4 transition hover:underline">
+              <a
+                href={`mailto:${meta.contactEmail}`}
+                className="underline-offset-4 transition hover:underline"
+              >
                 {meta.contactEmail}
               </a>
             </p>
@@ -95,7 +104,9 @@ export function PrivacyPolicyPage() {
               return (
                 <article key={section.title} className={cardClass}>
                   <div className="space-y-5">
-                    <h2 className={`${geist.className} text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50`}>
+                    <h2
+                      className={`${geist.className} text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50`}
+                    >
                       {section.title}
                     </h2>
                     <div className="space-y-4 text-sm leading-relaxed">
@@ -116,7 +127,9 @@ export function PrivacyPolicyPage() {
                       </p>
                     ) : null}
                     {section.footer ? (
-                      <p className="mt-4 text-sm italic text-neutral-500 dark:text-neutral-400">{section.footer}</p>
+                      <p className="mt-4 text-sm italic text-neutral-500 dark:text-neutral-400">
+                        {section.footer}
+                      </p>
                     ) : null}
                   </div>
                 </article>
@@ -132,7 +145,12 @@ export function PrivacyPolicyPage() {
 function renderLink(link: PrivacyLink) {
   if (link.external) {
     return (
-      <a href={link.href} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
+      <a
+        href={link.href}
+        target="_blank"
+        rel="noreferrer"
+        className="underline-offset-4 hover:underline"
+      >
         {link.label}
       </a>
     );

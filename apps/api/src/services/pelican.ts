@@ -218,7 +218,9 @@ const ensureString = (value: unknown, label: string): string => {
   return value;
 };
 
-const ensureServerLimits = (value: unknown): PelicanApplicationServerLimits & {
+const ensureServerLimits = (
+  value: unknown
+): PelicanApplicationServerLimits & {
   swap: number;
   io: number;
   threads: string | null;
@@ -285,11 +287,11 @@ const ensureNodeAttributes = (value: unknown): PelicanNode => {
   const payload = value as Record<string, unknown>;
 
   return {
-    id: ensureNumber(payload["id"], "attributes.id"),
-    fqdn: ensureString(payload["fqdn"], "attributes.fqdn"),
-    scheme: ensureString(payload["scheme"], "attributes.scheme"),
-    daemonListen: ensureNumber(payload["daemon_listen"], "attributes.daemon_listen"),
-    daemonConnect: ensureOptionalNumber(payload["daemon_connect"], "attributes.daemon_connect"),
+    id: ensureNumber(payload.id, "attributes.id"),
+    fqdn: ensureString(payload.fqdn, "attributes.fqdn"),
+    scheme: ensureString(payload.scheme, "attributes.scheme"),
+    daemonListen: ensureNumber(payload.daemon_listen, "attributes.daemon_listen"),
+    daemonConnect: ensureOptionalNumber(payload.daemon_connect, "attributes.daemon_connect"),
   };
 };
 
@@ -312,7 +314,9 @@ const ensureWingsUtilization = (value: unknown): WingsServerDetails => {
   return value as WingsServerDetails;
 };
 
-const ensureWingsUtilizationResources = (value: WingsUtilizationPayload | null | undefined): PelicanUtilizationResources => {
+const ensureWingsUtilizationResources = (
+  value: WingsUtilizationPayload | null | undefined
+): PelicanUtilizationResources => {
   if (!value || typeof value !== "object") {
     throw new Error("Wings utilization resources are missing");
   }
@@ -343,9 +347,15 @@ const nodeAttributesCache = new Map<number, Promise<PelicanNode>>();
 const nodeConnectionCache = new Map<number, Promise<PelicanNodeConnection>>();
 
 const fetchPelicanNode = async (nodeId: number): Promise<PelicanNode> => {
-  const response = await requestPelican<PelicanNodeResponse>(`${APPLICATION_API_PREFIX}/nodes/${nodeId}`);
+  const response = await requestPelican<PelicanNodeResponse>(
+    `${APPLICATION_API_PREFIX}/nodes/${nodeId}`
+  );
 
-  if (typeof response !== "object" || response === null || typeof response.attributes !== "object") {
+  if (
+    typeof response !== "object" ||
+    response === null ||
+    typeof response.attributes !== "object"
+  ) {
     throw new Error(`Pelican node ${nodeId} response is malformed`);
   }
 
@@ -361,25 +371,29 @@ const fetchPelicanNodeConfiguration = async (nodeId: number): Promise<PelicanNod
 };
 
 const resolveNodeConnection = async (nodeId: number): Promise<PelicanNodeConnection> => {
-  if (!nodeConnectionCache.has(nodeId)) {
-    const promise = (async (): Promise<PelicanNodeConnection> => {
-      if (!nodeAttributesCache.has(nodeId)) {
-        nodeAttributesCache.set(nodeId, fetchPelicanNode(nodeId));
-      }
-
-      const node = await nodeAttributesCache.get(nodeId)!;
-      const configuration = await fetchPelicanNodeConfiguration(nodeId);
-
-      return {
-        baseUrl: buildWingsBaseUrl(node),
-        token: configuration.token,
-      };
-    })();
-
-    nodeConnectionCache.set(nodeId, promise);
+  const cachedConnection = nodeConnectionCache.get(nodeId);
+  if (cachedConnection) {
+    return cachedConnection;
   }
 
-  return nodeConnectionCache.get(nodeId)!;
+  const promise = (async (): Promise<PelicanNodeConnection> => {
+    let nodePromise = nodeAttributesCache.get(nodeId);
+    if (!nodePromise) {
+      nodePromise = fetchPelicanNode(nodeId);
+      nodeAttributesCache.set(nodeId, nodePromise);
+    }
+
+    const node = await nodePromise;
+    const configuration = await fetchPelicanNodeConfiguration(nodeId);
+
+    return {
+      baseUrl: buildWingsBaseUrl(node),
+      token: configuration.token,
+    };
+  })();
+
+  nodeConnectionCache.set(nodeId, promise);
+  return promise;
 };
 
 const mapServerMetadata = (
@@ -402,7 +416,7 @@ const fetchApplicationServerListPage = async (
   page: number
 ): Promise<PelicanApplicationServersResponse> => {
   const response = await requestPelican<PelicanApplicationServersResponse>(
-    APPLICATION_API_PREFIX + "/servers",
+    `${APPLICATION_API_PREFIX}/servers`,
     {
       search: { page: String(page) },
     }
@@ -558,19 +572,14 @@ export const fetchPelicanServersOverview = async (): Promise<PelicanServersOverv
   );
 
   const telemetryAvailable = utilizations.some((entry) => entry.resources !== null);
-  const activeServers = utilizations
-    .filter(
-      (entry) =>
-        entry.resources !== null &&
-        entry.resources.state === "running" &&
-        !entry.resources.isSuspended &&
-        !entry.metadata.isSuspended
-    )
-    .map((entry) => ({
-      ...entry.metadata,
-      state: entry.resources!.state,
-      uptime: entry.resources!.uptime,
-    }));
+  const activeServers = utilizations.flatMap(({ metadata, resources }) =>
+    resources !== null &&
+    resources.state === "running" &&
+    !resources.isSuspended &&
+    !metadata.isSuspended
+      ? [{ ...metadata, state: resources.state, uptime: resources.uptime }]
+      : []
+  );
 
   return {
     totalServers: total,
@@ -593,4 +602,3 @@ export const fetchPelicanTotalServers = async (): Promise<number> => {
 export const verifyPelicanConnection = async (): Promise<void> => {
   await fetchApplicationServerListPage(1);
 };
-

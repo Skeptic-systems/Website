@@ -7,15 +7,14 @@ type ProfileResponse = {
 };
 
 const resolveApiBaseCandidates = (): string[] => {
-  return [
-    process.env.NEXT_PUBLIC_API_URL,
-    process.env.NEXT_INTERNAL_API_URL,
-  ].filter((value): value is string => typeof value === "string" && value.length > 0);
+  return [process.env.NEXT_PUBLIC_API_URL, process.env.NEXT_INTERNAL_API_URL].filter(
+    (value): value is string => typeof value === "string" && value.length > 0
+  );
 };
 
 const fetchProfileFromBase = async (
   baseUrl: string,
-  cookieHeader: string,
+  cookieHeader: string
 ): Promise<AuthenticatedProfile | null> => {
   const response = await fetch(`${baseUrl}/auth/me`, {
     headers: {
@@ -49,7 +48,9 @@ export const readServerProfile = async (): Promise<AuthenticatedProfile | null> 
   const apiBaseCandidates = resolveApiBaseCandidates();
 
   if (apiBaseCandidates.length === 0) {
-    throw new Error("Missing NEXT_PUBLIC_API_URL (or NEXT_INTERNAL_API_URL) for auth session lookups");
+    throw new Error(
+      "Missing NEXT_PUBLIC_API_URL (or NEXT_INTERNAL_API_URL) for auth session lookups"
+    );
   }
 
   for (const baseUrl of apiBaseCandidates) {

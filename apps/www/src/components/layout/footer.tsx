@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState, useRef, useCallback } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { Heart } from "phosphor-react";
-import { motion, AnimatePresence } from "motion/react";
+import { useCallback, useMemo, useRef, useState } from "react";
 
 import { geist } from "@/app/fonts";
 
@@ -73,7 +73,9 @@ export function Footer() {
       <div className="mx-auto w-full max-w-6xl px-6 py-8 lg:px-8 lg:py-10">
         <div className="flex flex-col gap-8 md:grid md:grid-cols-[auto_1fr_auto] md:items-center md:gap-10">
           <nav aria-label={t("navigation.title")} className="flex flex-col gap-3">
-            <h3 className={`${geist.className} text-xs font-semibold uppercase tracking-[0.32em] text-neutral-400`}>
+            <h3
+              className={`${geist.className} text-xs font-semibold uppercase tracking-[0.32em] text-neutral-400`}
+            >
               {t("navigation.title")}
             </h3>
             <ul className="grid grid-cols-1 gap-2 text-sm font-medium text-neutral-200 sm:grid-cols-2">
@@ -92,7 +94,9 @@ export function Footer() {
             </ul>
           </nav>
 
-          <p className="text-sm font-medium text-neutral-200 md:justify-self-center md:text-center">{copyright}</p>
+          <p className="text-sm font-medium text-neutral-200 md:justify-self-center md:text-center">
+            {copyright}
+          </p>
 
           <div className="flex flex-col items-start gap-3 text-sm text-neutral-300 md:items-end md:text-right">
             <div className="flex flex-wrap gap-4 text-sm font-medium text-neutral-300">
@@ -118,14 +122,14 @@ export function Footer() {
                     exit={{ opacity: 0, scale: 0.8, y: -10 }}
                     className="font-bold text-amber-400 bg-clip-text text-transparent bg-gradient-to-r from-amber-300 to-orange-500 text-left md:text-right"
                   >
-                    {t("meta.secret")} 
-                    <motion.span 
-                       initial={{ opacity: 0 }} 
-                       animate={{ opacity: 1 }} 
-                       transition={{ delay: 0.2 }}
-                       className="ml-2 text-white inline-block"
+                    {t("meta.secret")}
+                    <motion.span
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.2 }}
+                      className="ml-2 text-white inline-block"
                     >
-                       🎉
+                      🎉
                     </motion.span>
                   </motion.span>
                 ) : (
@@ -158,6 +162,3 @@ export function Footer() {
     </footer>
   );
 }
-
-
-

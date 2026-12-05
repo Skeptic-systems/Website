@@ -1,22 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowCircleDown, ChartLineUp, Gauge, GearSix, TerminalWindow } from "phosphor-react";
-
-import { Button } from "@/components/ui/button";
-import { getApiBaseUrl } from "@/lib/api";
-import { authClient } from "@/lib/auth/client";
-import type { AuthenticatedProfile } from "@/lib/auth/types";
-import { cn } from "@/lib/utils";
-
-import { DashboardDownloadsSection } from "./dashboard-downloads";
-import { DashboardMetricsSection } from "./dashboard-metrics";
-import { DashboardOverviewSection } from "./dashboard-overview";
-import { DashboardSettingsSection } from "./dashboard-settings";
-import { DashboardTerminalSection } from "./dashboard-terminal";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import type {
   CreateUserInput,
   DashboardSection,
@@ -29,6 +17,16 @@ import type {
   TerminalMessagesResponse,
   UserListResponse,
 } from "@/components/login/dashboard-types";
+import { Button } from "@/components/ui/button";
+import { getApiBaseUrl } from "@/lib/api";
+import { authClient } from "@/lib/auth/client";
+import type { AuthenticatedProfile } from "@/lib/auth/types";
+import { cn } from "@/lib/utils";
+import { DashboardDownloadsSection } from "./dashboard-downloads";
+import { DashboardMetricsSection } from "./dashboard-metrics";
+import { DashboardOverviewSection } from "./dashboard-overview";
+import { DashboardSettingsSection } from "./dashboard-settings";
+import { DashboardTerminalSection } from "./dashboard-terminal";
 
 const resolveProfileEndpoint = (): string => `${getApiBaseUrl()}/auth/me`;
 const resolveUsersEndpoint = (): string => `${getApiBaseUrl()}/auth/users`;
@@ -179,7 +177,7 @@ export function DashboardPage({ initialProfile }: DashboardPageProps) {
       label: t("nav.settings.label"),
       description: t("nav.settings.description"),
     }),
-    [t],
+    [t]
   );
 
   useEffect(() => {
@@ -210,7 +208,7 @@ export function DashboardPage({ initialProfile }: DashboardPageProps) {
         {
           method: "PATCH",
           body: JSON.stringify(input.payload),
-        },
+        }
       );
       return result.message;
     },
@@ -229,9 +227,12 @@ export function DashboardPage({ initialProfile }: DashboardPageProps) {
 
   const deleteMessageMutation = useMutation({
     mutationFn: async (messageId: string) => {
-      await fetchAuthedJson<{ deleted: boolean }>(`${resolveTerminalAdminEndpoint()}/${messageId}`, {
-        method: "DELETE",
-      });
+      await fetchAuthedJson<{ deleted: boolean }>(
+        `${resolveTerminalAdminEndpoint()}/${messageId}`,
+        {
+          method: "DELETE",
+        }
+      );
     },
     onSuccess: async () => {
       setTerminalFeedback({ tone: "success", text: t("terminal.feedback.deleted") });
@@ -466,7 +467,9 @@ export function DashboardPage({ initialProfile }: DashboardPageProps) {
                     </span>
                     <div className="flex flex-col">
                       <span className="text-sm font-semibold">{item.label}</span>
-                      <span className="text-xs text-neutral-500 dark:text-neutral-400">{item.description}</span>
+                      <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                        {item.description}
+                      </span>
                     </div>
                   </button>
                 );
@@ -487,7 +490,11 @@ export function DashboardPage({ initialProfile }: DashboardPageProps) {
                   aria-label={settingsEntry.label}
                   title={settingsEntry.description}
                 >
-                  <SettingsIcon size={24} weight={activeSection === "settings" ? "fill" : "regular"} aria-hidden />
+                  <SettingsIcon
+                    size={24}
+                    weight={activeSection === "settings" ? "fill" : "regular"}
+                    aria-hidden
+                  />
                 </button>
               </div>
             ) : null}
@@ -511,6 +518,3 @@ export function DashboardPage({ initialProfile }: DashboardPageProps) {
     </main>
   );
 }
-
-
-

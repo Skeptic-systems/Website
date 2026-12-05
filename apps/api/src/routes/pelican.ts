@@ -76,5 +76,3 @@ pelicanRoutes.get("/servers/:identifier/resources", async (c) => {
     return c.json({ error: "Failed to fetch Pelican server resources" }, 502);
   }
 });
-
-

@@ -294,8 +294,7 @@
         "body": "On the systems side, I’m at home in both Windows and Linux land, mainly with Ubuntu and Debian. I work with common virtualization stacks like Hyper-V, VMware, and Proxmox, and I deploy and manage containers using Docker, Podman, and Kubernetes. For security and networking, I handle firewalls, routing, and edge services with tools like Securepoint, Cloudflare, and nginx as a reverse proxy."
       }
     }
-  }
-  ,
+  },
   "tools": {
     "title": "Language & Tools",
     "accent": "STACK & WORKFLOW",
@@ -360,8 +359,7 @@
         }
       }
     }
-  }
-  ,
+  },
   "terminal": {
     "accent": "COMMUNITY FEED",
     "title": "Community Terminal",
@@ -430,8 +428,7 @@
         "error": "We couldn't send the report."
       }
     }
-  }
-  ,
+  },
   "activity": {
     "title": "Activity",
     "sections": {
@@ -450,8 +447,7 @@
       "noActivities": "No other activity detected.",
       "noTracks": "No favorite tracks found right now."
     }
-  }
-  ,
+  },
   "selfhosted": {
     "title": "Selfhosted",
     "intro": {
@@ -520,8 +516,7 @@
         "generatedAt": "Last updated {timestamp}"
       }
     }
-  }
-  ,
+  },
   "skills": {
     "meta": {
       "title": "AI Skills",
@@ -930,8 +925,7 @@
       "notFoundTitle": "We couldn't find that project.",
       "notFoundBody": "The link may be outdated or the repository is no longer pinned. Return to the overview to browse available projects."
     }
-  }
-  ,
+  },
   "privacy": {
     "meta": {
       "title": "Privacy Policy",
@@ -1006,11 +1000,7 @@
     "operator": {
       "heading": "Site operator",
       "name": "Jonas Vieth",
-      "address": [
-        "Wienerstra\u00DFe 25",
-        "91056 Erlangen",
-        "Bavaria, Germany"
-      ],
+      "address": ["Wienerstra\u00DFe 25", "91056 Erlangen", "Bavaria, Germany"],
       "emailLabel": "Email (preferred)",
       "email": "mail@jonas-vieth.de",
       "phoneLabel": "Phone",
@@ -1201,8 +1191,7 @@
         "yearly": "Yearly on Jan 1st at midnight"
       }
     }
-  }
-  ,
+  },
   "quickCommands": {
     "library": "Command Library",
     "copy": "Copy",

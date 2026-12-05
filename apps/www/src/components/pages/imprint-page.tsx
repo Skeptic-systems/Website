@@ -81,22 +81,32 @@ export function ImprintPageContent() {
           </div>
 
           <header className="space-y-5 text-center">
-            <p className={`${geist.className} text-xs uppercase tracking-[0.32em] text-neutral-500 dark:text-neutral-400`}>
+            <p
+              className={`${geist.className} text-xs uppercase tracking-[0.32em] text-neutral-500 dark:text-neutral-400`}
+            >
               {meta.updated}
             </p>
-            <h1 className={`${geist.className} text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50 sm:text-5xl`}>
+            <h1
+              className={`${geist.className} text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50 sm:text-5xl`}
+            >
               {meta.title}
             </h1>
-            <p className="mx-auto max-w-2xl text-base text-neutral-600 dark:text-neutral-300">{meta.tagline}</p>
+            <p className="mx-auto max-w-2xl text-base text-neutral-600 dark:text-neutral-300">
+              {meta.tagline}
+            </p>
           </header>
 
           <article className={cardClass}>
             <div className="space-y-5">
-              <h2 className={`${geist.className} text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50`}>
+              <h2
+                className={`${geist.className} text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50`}
+              >
                 {operator.heading}
               </h2>
               <div className="space-y-2 text-sm leading-relaxed">
-                <p className="font-medium text-neutral-800 dark:text-neutral-100">{operator.name}</p>
+                <p className="font-medium text-neutral-800 dark:text-neutral-100">
+                  {operator.name}
+                </p>
                 <address className="not-italic text-neutral-600 dark:text-neutral-300">
                   {operator.address.map((line) => (
                     <div key={line}>{line}</div>
@@ -106,13 +116,19 @@ export function ImprintPageContent() {
               <div className="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
                 <p>
                   {operator.emailLabel}:{" "}
-                  <a href={`mailto:${operator.email}`} className="underline-offset-4 transition hover:underline">
+                  <a
+                    href={`mailto:${operator.email}`}
+                    className="underline-offset-4 transition hover:underline"
+                  >
                     {operator.email}
                   </a>
                 </p>
                 <p>
                   {operator.phoneLabel}:{" "}
-                  <a href={`tel:${normalizePhone(operator.phone)}`} className="underline-offset-4 transition hover:underline">
+                  <a
+                    href={`tel:${normalizePhone(operator.phone)}`}
+                    className="underline-offset-4 transition hover:underline"
+                  >
                     {operator.phone}
                   </a>
                 </p>
@@ -126,7 +142,9 @@ export function ImprintPageContent() {
               return (
                 <article key={section.title} className={cardClass}>
                   <div className="space-y-5">
-                    <h2 className={`${geist.className} text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50`}>
+                    <h2
+                      className={`${geist.className} text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50`}
+                    >
                       {section.title}
                     </h2>
                     <div className="space-y-4 text-sm leading-relaxed">
@@ -153,7 +171,12 @@ export function ImprintPageContent() {
 function renderLink(link: ImprintLink) {
   if (link.external) {
     return (
-      <a href={link.href} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
+      <a
+        href={link.href}
+        target="_blank"
+        rel="noreferrer"
+        className="underline-offset-4 hover:underline"
+      >
         {link.label}
       </a>
     );
@@ -169,4 +192,3 @@ function renderLink(link: ImprintLink) {
 function normalizePhone(phone: string) {
   return phone.replace(/[^+\d]/g, "");
 }
-

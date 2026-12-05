@@ -92,9 +92,7 @@ export function StarField() {
         const twinkle = prefersReduced
           ? star.baseOpacity
           : star.baseOpacity +
-            Math.sin(time * star.twinkleSpeed + star.twinkleOffset) *
-              star.baseOpacity *
-              0.6;
+            Math.sin(time * star.twinkleSpeed + star.twinkleOffset) * star.baseOpacity * 0.6;
 
         const opacity = Math.max(0, Math.min(1, twinkle));
 

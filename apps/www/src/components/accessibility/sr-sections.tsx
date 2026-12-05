@@ -7,10 +7,12 @@ export function SrSections() {
 
   return (
     <>
-      <section id="tools" className="sr-only">{t("tools")}</section>
-      <section id="selfhosted" className="sr-only">{t("selfhosted")}</section>
+      <section id="tools" className="sr-only">
+        {t("tools")}
+      </section>
+      <section id="selfhosted" className="sr-only">
+        {t("selfhosted")}
+      </section>
     </>
   );
 }
-
-

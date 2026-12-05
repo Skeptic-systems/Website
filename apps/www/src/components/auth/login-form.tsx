@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { FormEvent, useEffect, useState, useTransition } from "react";
+import { type FormEvent, useEffect, useState, useTransition } from "react";
 
 import { Button } from "@/components/ui/button";
 import { getApiBaseUrl } from "@/lib/api";
@@ -213,7 +213,9 @@ export function LoginForm() {
             return;
           }
 
-          const errorPayload = (await response.json().catch(() => null)) as { error?: string } | null;
+          const errorPayload = (await response.json().catch(() => null)) as {
+            error?: string;
+          } | null;
           const message = errorPayload?.error ?? t("owner.feedback.error");
           setOwnerFeedback({ tone: "error", text: message });
           return;
@@ -235,7 +237,9 @@ export function LoginForm() {
   return (
     <div className="relative mx-auto flex w-full max-w-xl flex-col items-center gap-8 rounded-[32px] border border-neutral-200/70 bg-white/80 p-8 text-neutral-900 shadow-xl backdrop-blur-md transition dark:border-neutral-800/70 dark:bg-neutral-900/70 dark:text-neutral-100">
       <div className="space-y-3 text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.32em] text-emerald-500/80">{t("accent")}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.32em] text-emerald-500/80">
+          {t("accent")}
+        </p>
         <h1 className="text-3xl font-semibold">{heading}</h1>
         <p className="text-sm text-neutral-600 dark:text-neutral-300">{t("description")}</p>
         {showOwnerStatusLoader ? (
@@ -304,7 +308,9 @@ export function LoginForm() {
         </form>
       ) : (
         <div className="flex w-full flex-col items-center gap-4">
-          <p className="text-sm text-neutral-600 dark:text-neutral-300">{t("signedInDescription")}</p>
+          <p className="text-sm text-neutral-600 dark:text-neutral-300">
+            {t("signedInDescription")}
+          </p>
           <Button onClick={handleSignOut} disabled={isPending}>
             {isPending ? t("actions.signingOut") : t("actions.signOut")}
           </Button>
@@ -318,7 +324,9 @@ export function LoginForm() {
               {t("owner.accent")}
             </p>
             <h2 className="text-2xl font-semibold">{t("owner.title")}</h2>
-            <p className="text-sm text-neutral-600 dark:text-neutral-300">{t("owner.description")}</p>
+            <p className="text-sm text-neutral-600 dark:text-neutral-300">
+              {t("owner.description")}
+            </p>
           </div>
 
           {ownerFeedback ? (
@@ -409,13 +417,11 @@ export function LoginForm() {
             </div>
           </form>
 
-          <p className="mt-4 text-xs text-neutral-500 dark:text-neutral-400">{t("owner.ctaSignInLocked")}</p>
+          <p className="mt-4 text-xs text-neutral-500 dark:text-neutral-400">
+            {t("owner.ctaSignInLocked")}
+          </p>
         </div>
       ) : null}
     </div>
   );
 }
-
-
-
-

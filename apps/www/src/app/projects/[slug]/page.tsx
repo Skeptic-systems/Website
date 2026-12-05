@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 
 import { ProjectDetail } from "@/components/pages/project-detail";
-import { buildRepositorySlug } from "@/lib/github";
 import type { GitHubPinnedRepository, PinnedResponse } from "@/lib/github";
+import { buildRepositorySlug } from "@/lib/github";
 
 const requestConfig: RequestInit = {
   cache: "no-store",
@@ -121,8 +121,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   const repositories = await readPinnedRepositories();
 
   const targetSlug = normalizeSlug(slug);
-  const repository =
-    repositories.find((repo) => buildRepositorySlug(repo) === targetSlug) ?? null;
+  const repository = repositories.find((repo) => buildRepositorySlug(repo) === targetSlug) ?? null;
 
   if (!repository) {
     notFound();
@@ -130,5 +129,3 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
   return <ProjectDetail repository={repository} />;
 }
-
-

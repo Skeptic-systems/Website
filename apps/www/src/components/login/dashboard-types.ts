@@ -1,5 +1,5 @@
-import type { ComponentType } from "react";
 import type { IconProps } from "phosphor-react";
+import type { ComponentType } from "react";
 
 import type { AuthenticatedProfile } from "@/lib/auth/types";
 
@@ -63,4 +63,3 @@ export type TerminalFormState = {
   textEn: string;
   textDe: string;
 };
-

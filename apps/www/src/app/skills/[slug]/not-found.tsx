@@ -14,10 +14,14 @@ export default function SkillNotFound() {
       <div className="accent-glow-layer-right" />
       <div className="pointer-events-none absolute inset-0 bg-white/80 dark:bg-black/80 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
       <div className="relative z-10 mx-auto flex w-full max-w-lg flex-col items-center gap-6 rounded-[40px] border border-neutral-200/70 bg-white/80 p-12 text-center shadow-2xl backdrop-blur-md dark:border-neutral-800/80 dark:bg-neutral-900/70">
-        <p className={`${geist.className} text-xs uppercase tracking-[0.32em] text-neutral-500 dark:text-neutral-400`}>
+        <p
+          className={`${geist.className} text-xs uppercase tracking-[0.32em] text-neutral-500 dark:text-neutral-400`}
+        >
           {t("detail.notFoundAccent")}
         </p>
-        <h1 className={`${geist.className} text-3xl font-semibold text-neutral-900 dark:text-neutral-50`}>
+        <h1
+          className={`${geist.className} text-3xl font-semibold text-neutral-900 dark:text-neutral-50`}
+        >
           {t("detail.notFoundTitle")}
         </h1>
         <p className="text-sm text-neutral-600 dark:text-neutral-300">{t("detail.notFoundBody")}</p>

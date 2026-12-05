@@ -30,4 +30,3 @@ spotifyRoutes.get("/currently-playing", async (c) => {
     return c.json({ error: "Failed to fetch Spotify playback" }, 502);
   }
 });
-

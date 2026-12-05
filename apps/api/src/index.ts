@@ -7,19 +7,19 @@ import { rewriteAuthCookies } from "./lib/cookies";
 import { authRoutes } from "./routes/auth";
 import { discordRoutes } from "./routes/discord";
 import { githubRoutes } from "./routes/github";
-import { pelicanRoutes } from "./routes/pelican";
 import { jellyfinRoutes } from "./routes/jellyfin";
+import { pelicanRoutes } from "./routes/pelican";
 import { spotifyRoutes } from "./routes/spotify";
 import { terminalRoutes } from "./routes/terminal";
-import { verifyDiscordConnection } from "./services/discord";
-import { verifyGitHubConnection } from "./services/github";
-import { verifyPelicanConnection } from "./services/pelican";
-import { verifyJellyfinConnection } from "./services/jellyfin";
-import { verifySpotifyConnection } from "./services/spotify";
-import { verifyRedisConnection } from "./services/redis";
-import { initializeTerminalPersistence } from "./services/terminal-persistence";
 import { initializeAuth } from "./services/auth";
 import { initializeDatabase } from "./services/database";
+import { verifyDiscordConnection } from "./services/discord";
+import { verifyGitHubConnection } from "./services/github";
+import { verifyJellyfinConnection } from "./services/jellyfin";
+import { verifyPelicanConnection } from "./services/pelican";
+import { verifyRedisConnection } from "./services/redis";
+import { verifySpotifyConnection } from "./services/spotify";
+import { initializeTerminalPersistence } from "./services/terminal-persistence";
 
 const app = new Hono();
 

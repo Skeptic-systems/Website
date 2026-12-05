@@ -72,7 +72,7 @@ export function buildMetadata(baseUrlInput?: string, overrides: SeoOverrides = {
 }
 
 function toMetadataPlainText(
-  value: string | NonNullable<Metadata["title"]> | null | undefined,
+  value: string | NonNullable<Metadata["title"]> | null | undefined
 ): string | undefined {
   if (!value) {
     return undefined;
@@ -123,7 +123,3 @@ function buildAbsoluteUrl(baseUrl: string, path: string): string {
 
   return `${baseUrl}${ensureLeadingSlash(path)}`;
 }
-
-
-
-

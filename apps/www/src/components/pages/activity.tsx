@@ -2,18 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 import { useTranslations } from "next-intl";
+import { type ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { geist } from "@/app/fonts";
+import { sectionHeadingClass } from "@/components/common/section-heading";
 import { Button } from "@/components/ui/button";
-import {
-  type GsapSectionSetup,
-  useGsapSection,
-} from "@/lib/gsap-animations";
+import { type GsapSectionSetup, useGsapSection } from "@/lib/gsap-animations";
 import { requestJson } from "@/lib/request";
 import { useSectionIntersection } from "@/lib/use-section-intersection";
-import { sectionHeadingClass } from "@/components/common/section-heading";
 
 type SpotifyArtist = {
   id: string;
@@ -75,8 +72,7 @@ function readCachedTopTracks(): SpotifyTrack[] | null {
   } catch {
     try {
       window.sessionStorage.removeItem(TOP_TRACKS_CACHE_KEY);
-    } catch {
-    }
+    } catch {}
     return null;
   }
 }
@@ -143,8 +139,12 @@ function formatMsToTime(ms: number): string {
 function SectionHeader({ accent, title }: { accent: string; title: string }): ReactElement {
   return (
     <div data-animate="subheader" className="space-y-2">
-      <p className={`${geist.className} text-xs uppercase tracking-[0.32em] text-emerald-400/90`}>{accent}</p>
-      <h3 className={`${geist.className} text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50`}>
+      <p className={`${geist.className} text-xs uppercase tracking-[0.32em] text-emerald-400/90`}>
+        {accent}
+      </p>
+      <h3
+        className={`${geist.className} text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50`}
+      >
         {title}
       </h3>
     </div>
@@ -156,7 +156,7 @@ export function Activity() {
   const tCommon = useTranslations("common");
   const apiBase =
     (typeof window === "undefined"
-      ? process.env.NEXT_INTERNAL_API_URL ?? process.env.NEXT_PUBLIC_API_URL
+      ? (process.env.NEXT_INTERNAL_API_URL ?? process.env.NEXT_PUBLIC_API_URL)
       : process.env.NEXT_PUBLIC_API_URL) ?? null;
   const shouldLoadActivity = useSectionIntersection("activity", { rootMargin: "35%" });
 
@@ -235,7 +235,7 @@ export function Activity() {
         if (!isMounted) {
           return;
         }
-        if (!data || !data.playback) {
+        if (!data?.playback) {
           setPlayback(null);
           setDisplayProgressMs(null);
           setIsNowPlayingLoading(false);
@@ -268,7 +268,7 @@ export function Activity() {
   }, [playback]);
 
   const showProgressBar = useMemo(() => {
-    if (!playback || !playback.isPlaying) {
+    if (!playback?.isPlaying) {
       return false;
     }
     if (!playback.track || playback.track.durationMs <= 0) {
@@ -278,7 +278,12 @@ export function Activity() {
   }, [playback]);
 
   useEffect(() => {
-    if (!showProgressBar || !playback || !playback.isPlaying || playback.progressMs === null || !playback.track) {
+    if (
+      !showProgressBar ||
+      !playback?.isPlaying ||
+      playback.progressMs === null ||
+      !playback.track
+    ) {
       if (animationFrameRef.current !== null) {
         cancelAnimationFrame(animationFrameRef.current);
         animationFrameRef.current = null;
@@ -348,7 +353,9 @@ export function Activity() {
         controller.abort();
       }
       controller = new AbortController();
-      requestJson<DiscordPresenceResponse>(`${apiBase}/discord/presence`, { signal: controller.signal })
+      requestJson<DiscordPresenceResponse>(`${apiBase}/discord/presence`, {
+        signal: controller.signal,
+      })
         .then((data) => {
           if (!isMounted) {
             return;
@@ -377,7 +384,7 @@ export function Activity() {
   }, [apiBase, shouldLoadActivity]);
 
   const progressPercent = useMemo(() => {
-    if (!showProgressBar || !playback || !playback.track || displayProgressMs === null) {
+    if (!showProgressBar || !playback?.track || displayProgressMs === null) {
       return 0;
     }
     const progress = displayProgressMs ?? 0;
@@ -396,7 +403,7 @@ export function Activity() {
   }, [displayProgressMs, playback, showProgressBar]);
 
   const progressLabel = useMemo(() => {
-    if (!showProgressBar || !playback || !playback.track) {
+    if (!showProgressBar || !playback?.track) {
       return null;
     }
     if (displayProgressMs === null) {
@@ -419,61 +426,99 @@ export function Activity() {
   const activitySignature = activities.map((activity) => activity.id).join("|");
   const playbackSignature = playback?.track?.id ?? (playback ? "active" : "idle");
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the signatures re-run the animation when new items render
   const activityAnimation = useCallback<GsapSectionSetup<HTMLDivElement>>(
     ({ node, gsap }) => {
       const ease = "power2.out";
 
       const heading = node.querySelector<HTMLElement>("[data-animate='section-heading']");
       if (heading) {
-        gsap.fromTo(heading, { y: 20, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 0.45, ease,
-          scrollTrigger: { trigger: heading, start: "top 88%", once: true },
-          clearProps: "all",
-        });
+        gsap.fromTo(
+          heading,
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            ease,
+            scrollTrigger: { trigger: heading, start: "top 88%", once: true },
+            clearProps: "all",
+          }
+        );
       }
 
       const subheaders = node.querySelectorAll<HTMLElement>("[data-animate='subheader']");
       subheaders.forEach((block) => {
-        gsap.fromTo(block, { y: 16, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 0.35, ease,
-          scrollTrigger: { trigger: block, start: "top 88%", once: true },
-          clearProps: "all",
-        });
+        gsap.fromTo(
+          block,
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.35,
+            ease,
+            scrollTrigger: { trigger: block, start: "top 88%", once: true },
+            clearProps: "all",
+          }
+        );
       });
 
       const panels = node.querySelectorAll<HTMLElement>("[data-animate='panel']");
       panels.forEach((panel) => {
-        gsap.fromTo(panel, { y: 30, opacity: 0, scale: 0.97 }, {
-          y: 0, opacity: 1, scale: 1, duration: 0.5, ease,
-          scrollTrigger: { trigger: panel, start: "top 82%", once: true },
-          clearProps: "transform,opacity",
-        });
+        gsap.fromTo(
+          panel,
+          { y: 30, opacity: 0, scale: 0.97 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.5,
+            ease,
+            scrollTrigger: { trigger: panel, start: "top 82%", once: true },
+            clearProps: "transform,opacity",
+          }
+        );
       });
 
       const trackWrapper = node.querySelector<HTMLElement>("[data-animate='tracks-wrapper']");
       const trackCards = node.querySelectorAll<HTMLElement>("[data-animate='track-card']");
       if (trackWrapper && trackCards.length > 0) {
-        gsap.fromTo(trackCards, { y: 20, opacity: 0, scale: 0.96 }, {
-          y: 0, opacity: 1, scale: 1, duration: 0.4, ease,
-          stagger: 0.05,
-          scrollTrigger: { trigger: trackWrapper, start: "top 82%", once: true },
-          clearProps: "transform,opacity",
-        });
+        gsap.fromTo(
+          trackCards,
+          { y: 20, opacity: 0, scale: 0.96 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.4,
+            ease,
+            stagger: 0.05,
+            scrollTrigger: { trigger: trackWrapper, start: "top 82%", once: true },
+            clearProps: "transform,opacity",
+          }
+        );
       }
 
       const presenceWrapper = node.querySelector<HTMLElement>("[data-animate='presence-wrapper']");
       const presenceCards = node.querySelectorAll<HTMLElement>("[data-animate='presence-card']");
       if (presenceWrapper && presenceCards.length > 0) {
-        gsap.fromTo(presenceCards, { y: 18, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 0.35, ease,
-          stagger: 0.04,
-          scrollTrigger: { trigger: presenceWrapper, start: "top 82%", once: true },
-          clearProps: "transform,opacity",
-        },
+        gsap.fromTo(
+          presenceCards,
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.35,
+            ease,
+            stagger: 0.04,
+            scrollTrigger: { trigger: presenceWrapper, start: "top 82%", once: true },
+            clearProps: "transform,opacity",
+          }
         );
       }
     },
-    [activitySignature, playbackSignature, trackSignature],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- signatures re-run the animation when new items render
+    [activitySignature, playbackSignature, trackSignature]
   );
 
   const sectionRef = useGsapSection<HTMLDivElement>(activityAnimation);
@@ -502,7 +547,10 @@ export function Activity() {
       <div className="relative z-10 px-6 -mt-10 sm:-mt-16 md:-mt-24 pb-20">
         <div className="mx-auto w-full max-w-7xl space-y-20">
           <div className="space-y-10">
-            <SectionHeader accent={t("sections.nowPlayingAccent")} title={t("sections.nowPlaying")} />
+            <SectionHeader
+              accent={t("sections.nowPlayingAccent")}
+              title={t("sections.nowPlaying")}
+            />
             <div
               data-animate="panel"
               className="relative overflow-hidden rounded-[32px] border border-neutral-200/70 bg-white/70 backdrop-blur-md shadow-lg dark:border-neutral-800/80 dark:bg-neutral-900/70"
@@ -529,13 +577,17 @@ export function Activity() {
                   </div>
                 ) : null}
                 <div className="flex w-full flex-col gap-6">
-                  {playback && playback.track ? (
+                  {playback?.track ? (
                     <>
                       <div className="space-y-2">
-                        <p className={`${geist.className} text-sm uppercase tracking-[0.22em] text-emerald-500/90`}>
+                        <p
+                          className={`${geist.className} text-sm uppercase tracking-[0.22em] text-emerald-500/90`}
+                        >
                           {t("sections.nowPlayingAccent")}
                         </p>
-                        <h4 className={`${geist.className} text-3xl sm:text-4xl font-semibold text-neutral-900 dark:text-neutral-50`}>
+                        <h4
+                          className={`${geist.className} text-3xl sm:text-4xl font-semibold text-neutral-900 dark:text-neutral-50`}
+                        >
                           {playback.track.name}
                         </h4>
                         <p className="text-base text-neutral-600 dark:text-neutral-300">
@@ -548,7 +600,11 @@ export function Activity() {
                             asChild
                             className="rounded-full bg-emerald-500 px-6 py-2 text-sm font-semibold text-neutral-950 transition hover:bg-emerald-400"
                           >
-                            <Link href={playback.track.externalUrl} target="_blank" rel="noreferrer">
+                            <Link
+                              href={playback.track.externalUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
                               {t("labels.playInSpotify")}
                             </Link>
                           </Button>
@@ -587,28 +643,32 @@ export function Activity() {
               className="grid gap-6 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5"
             >
               {isTopTracksLoading
-                ? Array.from({ length: 5 }).map((_, index) => (
-                    <div
-                      key={`track-skeleton-${index}`}
-                      className="relative flex min-h-[240px] flex-col overflow-hidden rounded-3xl border border-neutral-200/70 bg-neutral-100/60 backdrop-blur-md dark:border-neutral-800/80 dark:bg-neutral-900/60"
-                    >
-                      <div className="flex flex-1 flex-col justify-between p-6">
-                        <div className="space-y-3">
-                          <div className="flex items-center gap-2">
-                            <div className="h-5 w-8 rounded-full bg-neutral-200/60 dark:bg-neutral-700/40" />
-                            <div className="h-3 w-20 rounded-full bg-emerald-200/40 dark:bg-emerald-500/15" />
+                ? Array.from({ length: 5 }, (_, index) => `track-skeleton-${index}`).map(
+                    (skeletonKey) => (
+                      <div
+                        key={skeletonKey}
+                        className="relative flex min-h-[240px] flex-col overflow-hidden rounded-3xl border border-neutral-200/70 bg-neutral-100/60 backdrop-blur-md dark:border-neutral-800/80 dark:bg-neutral-900/60"
+                      >
+                        <div className="flex flex-1 flex-col justify-between p-6">
+                          <div className="space-y-3">
+                            <div className="flex items-center gap-2">
+                              <div className="h-5 w-8 rounded-full bg-neutral-200/60 dark:bg-neutral-700/40" />
+                              <div className="h-3 w-20 rounded-full bg-emerald-200/40 dark:bg-emerald-500/15" />
+                            </div>
+                            <div className="h-5 w-3/4 rounded-full bg-neutral-200/70 dark:bg-neutral-700/50" />
+                            <div className="h-3 w-1/2 rounded-full bg-neutral-200/50 dark:bg-neutral-700/30" />
                           </div>
-                          <div className="h-5 w-3/4 rounded-full bg-neutral-200/70 dark:bg-neutral-700/50" />
-                          <div className="h-3 w-1/2 rounded-full bg-neutral-200/50 dark:bg-neutral-700/30" />
+                          <div className="h-8 w-28 rounded-full bg-emerald-200/30 dark:bg-emerald-500/10" />
                         </div>
-                        <div className="h-8 w-28 rounded-full bg-emerald-200/30 dark:bg-emerald-500/10" />
+                        <div className="animate-shimmer absolute inset-0" />
                       </div>
-                      <div className="animate-shimmer absolute inset-0" />
-                    </div>
-                  ))
+                    )
+                  )
                 : null}
               {!isTopTracksLoading && topTracks.length === 0 ? (
-                <p className="col-span-full text-neutral-600 dark:text-neutral-300">{t("empty.noTracks")}</p>
+                <p className="col-span-full text-neutral-600 dark:text-neutral-300">
+                  {t("empty.noTracks")}
+                </p>
               ) : null}
               {!isTopTracksLoading
                 ? topTracks.map((track, index) => {
@@ -635,9 +695,15 @@ export function Activity() {
                               <span className="rounded-full bg-white/10 px-3 py-1 text-[0.65rem] font-semibold text-white backdrop-blur-sm">
                                 #{rank}
                               </span>
-                              <span className={`${geist.className}`}>{t("sections.topTracksAccent").toUpperCase()}</span>
+                              <span className={`${geist.className}`}>
+                                {t("sections.topTracksAccent").toUpperCase()}
+                              </span>
                             </div>
-                            <h4 className={`${geist.className} text-xl font-semibold leading-tight`}>{track.name}</h4>
+                            <h4
+                              className={`${geist.className} text-xl font-semibold leading-tight`}
+                            >
+                              {track.name}
+                            </h4>
                             <p className="text-sm text-white/80">{artistsLabel(track)}</p>
                           </div>
                           {track.externalUrl ? (
@@ -664,19 +730,21 @@ export function Activity() {
             <div data-animate="presence-wrapper" className="space-y-4">
               {isPresenceLoading ? (
                 <div className="space-y-4">
-                  {Array.from({ length: 2 }).map((_, index) => (
-                    <div
-                      key={`presence-skeleton-${index}`}
-                      className="relative flex h-24 gap-5 overflow-hidden rounded-3xl border border-neutral-200/70 bg-neutral-100/50 p-6 backdrop-blur-md dark:border-neutral-800/80 dark:bg-neutral-900/60"
-                    >
-                      <div className="h-16 w-16 shrink-0 rounded-2xl bg-neutral-200/60 dark:bg-neutral-700/50" />
-                      <div className="flex min-w-0 flex-col justify-center gap-2">
-                        <div className="h-4 w-32 rounded-full bg-neutral-200/70 dark:bg-neutral-700/50" />
-                        <div className="h-3 w-48 rounded-full bg-neutral-200/50 dark:bg-neutral-700/30" />
+                  {Array.from({ length: 2 }, (_, index) => `presence-skeleton-${index}`).map(
+                    (skeletonKey) => (
+                      <div
+                        key={skeletonKey}
+                        className="relative flex h-24 gap-5 overflow-hidden rounded-3xl border border-neutral-200/70 bg-neutral-100/50 p-6 backdrop-blur-md dark:border-neutral-800/80 dark:bg-neutral-900/60"
+                      >
+                        <div className="h-16 w-16 shrink-0 rounded-2xl bg-neutral-200/60 dark:bg-neutral-700/50" />
+                        <div className="flex min-w-0 flex-col justify-center gap-2">
+                          <div className="h-4 w-32 rounded-full bg-neutral-200/70 dark:bg-neutral-700/50" />
+                          <div className="h-3 w-48 rounded-full bg-neutral-200/50 dark:bg-neutral-700/30" />
+                        </div>
+                        <div className="animate-shimmer absolute inset-0" />
                       </div>
-                      <div className="animate-shimmer absolute inset-0" />
-                    </div>
-                  ))}
+                    )
+                  )}
                 </div>
               ) : null}
               {!isPresenceLoading && activities.length === 0 ? (
@@ -684,7 +752,8 @@ export function Activity() {
               ) : null}
               {!isPresenceLoading
                 ? activities.map((activity) => {
-                    const cover = activity.assets?.large?.url ?? activity.assets?.small?.url ?? null;
+                    const cover =
+                      activity.assets?.large?.url ?? activity.assets?.small?.url ?? null;
                     return (
                       <div
                         data-animate="presence-card"
@@ -693,7 +762,13 @@ export function Activity() {
                       >
                         <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-neutral-200/60 bg-neutral-100 dark:border-neutral-800/60 dark:bg-neutral-800/70">
                           {cover ? (
-                            <Image src={cover} alt={activity.name} fill sizes="64px" className="object-cover" />
+                            <Image
+                              src={cover}
+                              alt={activity.name}
+                              fill
+                              sizes="64px"
+                              className="object-cover"
+                            />
                           ) : (
                             <div className="flex h-full w-full items-center justify-center text-sm text-neutral-500 dark:text-neutral-400">
                               {activity.name.slice(0, 2).toUpperCase()}
@@ -701,12 +776,20 @@ export function Activity() {
                           )}
                         </div>
                         <div className="flex min-w-0 flex-col justify-center gap-1">
-                          <h4 className={`${geist.className} text-lg font-semibold text-neutral-900 dark:text-neutral-50`}>{activity.name}</h4>
+                          <h4
+                            className={`${geist.className} text-lg font-semibold text-neutral-900 dark:text-neutral-50`}
+                          >
+                            {activity.name}
+                          </h4>
                           {activity.details ? (
-                            <p className="truncate text-sm text-neutral-600 dark:text-neutral-300">{activity.details}</p>
+                            <p className="truncate text-sm text-neutral-600 dark:text-neutral-300">
+                              {activity.details}
+                            </p>
                           ) : null}
                           {activity.state ? (
-                            <p className="truncate text-sm text-neutral-500 dark:text-neutral-400">{activity.state}</p>
+                            <p className="truncate text-sm text-neutral-500 dark:text-neutral-400">
+                              {activity.state}
+                            </p>
                           ) : null}
                         </div>
                       </div>
@@ -720,4 +803,3 @@ export function Activity() {
     </section>
   );
 }
-

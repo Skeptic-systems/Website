@@ -218,7 +218,10 @@ const sanitizeGitHubError = (status: number, body: string): string => {
   return body || `GitHub API returned status ${status}`;
 };
 
-const githubGraphQlFetch = async <T>(query: string, variables: Record<string, unknown>): Promise<T> => {
+const githubGraphQlFetch = async <T>(
+  query: string,
+  variables: Record<string, unknown>
+): Promise<T> => {
   const response = await fetch(GITHUB_GRAPHQL_URL, {
     method: "POST",
     headers: {
@@ -231,7 +234,9 @@ const githubGraphQlFetch = async <T>(query: string, variables: Record<string, un
 
   const text = await response.text();
   if (!response.ok) {
-    throw new Error(`GitHub GraphQL request failed: ${response.status} ${response.statusText} - ${sanitizeGitHubError(response.status, text)}`);
+    throw new Error(
+      `GitHub GraphQL request failed: ${response.status} ${response.statusText} - ${sanitizeGitHubError(response.status, text)}`
+    );
   }
 
   const payload = JSON.parse(text) as GitHubGraphQlResponse<T>;
@@ -248,7 +253,10 @@ const githubGraphQlFetch = async <T>(query: string, variables: Record<string, un
   return payload.data;
 };
 
-const githubRestFetch = async (path: string, searchParams: Record<string, string | null>): Promise<Response> => {
+const githubRestFetch = async (
+  path: string,
+  searchParams: Record<string, string | null>
+): Promise<Response> => {
   const url = new URL(`${GITHUB_REST_BASE_URL}${path}`);
   Object.entries(searchParams).forEach(([key, value]) => {
     if (value !== null) {
@@ -395,7 +403,7 @@ const fetchRepositoryContentsLive = async (
   ref: string | null
 ): Promise<GitHubContentEntry[]> => {
   const response = await githubRestFetch(buildRepoPath(owner, repo, path), { ref });
-  const payload = await response.json() as GitHubContentPayload | GitHubContentPayload[];
+  const payload = (await response.json()) as GitHubContentPayload | GitHubContentPayload[];
 
   if (Array.isArray(payload)) {
     return payload.map(mapContentEntry);
@@ -415,7 +423,7 @@ const fetchRepositoryFileLive = async (
   ref: string | null
 ): Promise<GitHubFileContent> => {
   const response = await githubRestFetch(buildRepoPath(owner, repo, path), { ref });
-  const payload = await response.json() as GitHubFilePayload;
+  const payload = (await response.json()) as GitHubFilePayload;
 
   if (payload.type !== "file") {
     throw new Error(`Requested path does not point to a file: ${payload.path}`);
@@ -442,7 +450,7 @@ const fetchRepositoryReadmeLive = async (
   ref: string | null
 ): Promise<GitHubReadme> => {
   const response = await githubRestFetch(`/repos/${owner}/${repo}/readme`, { ref });
-  const payload = await response.json() as GitHubReadmePayload;
+  const payload = (await response.json()) as GitHubReadmePayload;
 
   if (typeof payload.content !== "string" || payload.encoding !== "base64") {
     throw new Error(`GitHub README payload for ${owner}/${repo} is missing base64 content`);
@@ -459,13 +467,22 @@ const fetchRepositoryReadmeLive = async (
   };
 };
 
-const getCachedPinnedRepositories = createCachedFetcher(fetchPinnedRepositoriesLive, PINNED_CACHE_TTL_MS);
+const getCachedPinnedRepositories = createCachedFetcher(
+  fetchPinnedRepositoriesLive,
+  PINNED_CACHE_TTL_MS
+);
 
-const getCachedRepositoryContents = createCachedFetcher(fetchRepositoryContentsLive, CONTENTS_CACHE_TTL_MS);
+const getCachedRepositoryContents = createCachedFetcher(
+  fetchRepositoryContentsLive,
+  CONTENTS_CACHE_TTL_MS
+);
 
 const getCachedRepositoryFile = createCachedFetcher(fetchRepositoryFileLive, FILE_CACHE_TTL_MS);
 
-const getCachedRepositoryReadme = createCachedFetcher(fetchRepositoryReadmeLive, README_CACHE_TTL_MS);
+const getCachedRepositoryReadme = createCachedFetcher(
+  fetchRepositoryReadmeLive,
+  README_CACHE_TTL_MS
+);
 
 export const fetchGitHubPinnedRepositories = async (): Promise<GitHubPinnedRepository[]> =>
   getCachedPinnedRepositories();
@@ -474,13 +491,15 @@ export const fetchGitHubRepositoryContents = async (
   repository: GitHubRepositoryIdentifier,
   path: string,
   ref: string | null
-): Promise<GitHubContentEntry[]> => getCachedRepositoryContents(repository.owner, repository.name, path, ref);
+): Promise<GitHubContentEntry[]> =>
+  getCachedRepositoryContents(repository.owner, repository.name, path, ref);
 
 export const fetchGitHubRepositoryFile = async (
   repository: GitHubRepositoryIdentifier,
   path: string,
   ref: string | null
-): Promise<GitHubFileContent> => getCachedRepositoryFile(repository.owner, repository.name, path, ref);
+): Promise<GitHubFileContent> =>
+  getCachedRepositoryFile(repository.owner, repository.name, path, ref);
 
 export const fetchGitHubRepositoryReadme = async (
   repository: GitHubRepositoryIdentifier,
@@ -490,5 +509,3 @@ export const fetchGitHubRepositoryReadme = async (
 export const verifyGitHubConnection = async (): Promise<void> => {
   await fetchPinnedRepositoriesLive();
 };
-
-

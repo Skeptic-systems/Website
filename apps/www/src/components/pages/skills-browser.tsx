@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import {
@@ -12,7 +13,6 @@ import {
   MagnifyingGlass,
 } from "phosphor-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { motion } from "motion/react";
 
 import { geist } from "@/app/fonts";
 import { MarkdownContent } from "@/components/common/markdown-content";
@@ -34,10 +34,7 @@ type SkillsBrowserProps = {
 const SKILL_VIEWER_SCROLL_PADDING = 112;
 const TOC_SCROLL_LOCK_MS = 900;
 
-function getHeadingTopInScrollContainer(
-  scrollContainer: HTMLElement,
-  target: HTMLElement,
-): number {
+function getHeadingTopInScrollContainer(scrollContainer: HTMLElement, target: HTMLElement): number {
   const containerRect = scrollContainer.getBoundingClientRect();
   const targetRect = target.getBoundingClientRect();
   return scrollContainer.scrollTop + (targetRect.top - containerRect.top);
@@ -46,7 +43,7 @@ function getHeadingTopInScrollContainer(
 function computeScrollTopForHeading(
   scrollContainer: HTMLElement,
   target: HTMLElement,
-  scrollPadding: number,
+  scrollPadding: number
 ): number {
   const raw = getHeadingTopInScrollContainer(scrollContainer, target) - scrollPadding;
   const maxScrollTop = Math.max(0, scrollContainer.scrollHeight - scrollContainer.clientHeight);
@@ -56,7 +53,7 @@ function computeScrollTopForHeading(
 function resolveActiveHeadingId(
   scrollContainer: HTMLElement,
   headings: SkillHeading[],
-  scrollPadding: number,
+  scrollPadding: number
 ): string | null {
   const scrollLine = scrollContainer.scrollTop + scrollPadding + 1;
   let activeId: string | null = headings[0]?.id ?? null;
@@ -92,7 +89,7 @@ export function SkillsBrowser({ skills, activeSkill }: SkillsBrowserProps) {
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
   const [activeHeadingId, setActiveHeadingId] = useState<string | null>(
-    activeSkill.headings[0]?.id ?? null,
+    activeSkill.headings[0]?.id ?? null
   );
 
   const filteredSkills = useMemo(() => {
@@ -107,13 +104,16 @@ export function SkillsBrowser({ skills, activeSkill }: SkillsBrowserProps) {
     });
   }, [filter, skills]);
 
+  const firstHeadingId = activeSkill.headings[0]?.id ?? null;
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reset scroll whenever the active skill changes
   useEffect(() => {
     const scrollContainer = scrollContainerNodeRef.current;
     if (scrollContainer) {
       scrollContainer.scrollTop = 0;
     }
-    setActiveHeadingId(activeSkill.headings[0]?.id ?? null);
-  }, [activeSkill.slug, activeSkill.headings[0]?.id]);
+    setActiveHeadingId(firstHeadingId);
+  }, [activeSkill.slug, firstHeadingId]);
 
   useEffect(() => {
     const scrollContainer = scrollContainerNodeRef.current;
@@ -129,7 +129,7 @@ export function SkillsBrowser({ skills, activeSkill }: SkillsBrowserProps) {
       const nextId = resolveActiveHeadingId(
         scrollContainer,
         activeSkill.headings,
-        SKILL_VIEWER_SCROLL_PADDING,
+        SKILL_VIEWER_SCROLL_PADDING
       );
       if (nextId) {
         setActiveHeadingId(nextId);
@@ -142,7 +142,7 @@ export function SkillsBrowser({ skills, activeSkill }: SkillsBrowserProps) {
     return () => {
       scrollContainer.removeEventListener("scroll", syncActiveHeading);
     };
-  }, [activeSkill.headings, activeSkill.slug, scrollContainerReady]);
+  }, [activeSkill.headings, scrollContainerReady]);
 
   const handleTocHeadingClick = useCallback((headingId: string) => {
     const scrollContainer = scrollContainerNodeRef.current;
@@ -163,11 +163,7 @@ export function SkillsBrowser({ skills, activeSkill }: SkillsBrowserProps) {
     isTocScrollingRef.current = true;
     setActiveHeadingId(headingId);
 
-    const top = computeScrollTopForHeading(
-      scrollContainer,
-      target,
-      SKILL_VIEWER_SCROLL_PADDING,
-    );
+    const top = computeScrollTopForHeading(scrollContainer, target, SKILL_VIEWER_SCROLL_PADDING);
 
     scrollContainer.scrollTo({ top, behavior: "smooth" });
 
@@ -311,7 +307,7 @@ function SkillsSidebar({
     <aside
       className={cn(
         "flex min-h-0 flex-col overflow-hidden rounded-2xl border border-neutral-200/50 bg-white/70 shadow-lg backdrop-blur-xl dark:border-neutral-800/60 dark:bg-neutral-950/60",
-        isOpen ? "flex" : "hidden lg:flex",
+        isOpen ? "flex" : "hidden lg:flex"
       )}
     >
       <div className="border-b border-neutral-200/50 p-3 dark:border-neutral-800/60">
@@ -335,7 +331,9 @@ function SkillsSidebar({
           {t("sidebar.vaultRoot")}
         </div>
         <div className="mt-1.5 flex items-center justify-between gap-2">
-          <p className={`${geist.className} text-sm font-semibold text-neutral-900 dark:text-neutral-50`}>
+          <p
+            className={`${geist.className} text-sm font-semibold text-neutral-900 dark:text-neutral-50`}
+          >
             {t("sidebar.sectionLabel")}
           </p>
           <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[0.6rem] font-medium text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400">
@@ -362,30 +360,34 @@ function SkillsSidebar({
                       "group relative flex items-center gap-2.5 rounded-xl px-3 py-2 transition",
                       isActive
                         ? "bg-[hsl(var(--accent))]/10 text-neutral-900 dark:text-neutral-50"
-                        : "text-neutral-700 hover:bg-neutral-100/80 dark:text-neutral-300 dark:hover:bg-white/5",
+                        : "text-neutral-700 hover:bg-neutral-100/80 dark:text-neutral-300 dark:hover:bg-white/5"
                     )}
                   >
                     <span
                       className={cn(
                         "absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-full transition",
-                        isActive ? "bg-[hsl(var(--accent))]" : "bg-transparent",
+                        isActive ? "bg-[hsl(var(--accent))]" : "bg-transparent"
                       )}
                     />
                     <FileText
                       className={cn(
                         "h-3.5 w-3.5 shrink-0",
-                        isActive ? "text-[hsl(var(--accent))]" : "text-neutral-400",
+                        isActive ? "text-[hsl(var(--accent))]" : "text-neutral-400"
                       )}
                       weight={isActive ? "fill" : "regular"}
                     />
                     <span className="min-w-0">
-                      <span className={`${geist.className} block truncate text-[0.8rem] font-medium leading-tight`}>
+                      <span
+                        className={`${geist.className} block truncate text-[0.8rem] font-medium leading-tight`}
+                      >
                         {skill.title}
                       </span>
                       <span
                         className={cn(
                           "block truncate text-[0.65rem] leading-tight",
-                          isActive ? "text-neutral-500 dark:text-neutral-400" : "text-neutral-400 dark:text-neutral-500",
+                          isActive
+                            ? "text-neutral-500 dark:text-neutral-400"
+                            : "text-neutral-400 dark:text-neutral-500"
                         )}
                       >
                         {skill.slug}.md
@@ -428,7 +430,9 @@ function SkillsViewer({
       <div className="shrink-0 border-b border-neutral-200/50 px-5 py-5 sm:px-6 dark:border-neutral-800/60">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 space-y-2">
-            <h1 className={`${geist.className} text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50 sm:text-3xl`}>
+            <h1
+              className={`${geist.className} text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50 sm:text-3xl`}
+            >
               {skill.frontmatter.title}
             </h1>
             {skill.summary.length > 0 ? (
@@ -471,7 +475,11 @@ function SkillsViewer({
               className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200/60 bg-white/80 px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-neutral-700 transition hover:border-neutral-300 dark:border-neutral-700/60 dark:bg-neutral-800/60 dark:text-neutral-200 dark:hover:border-neutral-600"
             >
               <Copy className="h-3.5 w-3.5" />
-              {copied ? t("actions.copied") : copyFailed ? t("actions.copyFailed") : t("actions.copyRaw")}
+              {copied
+                ? t("actions.copied")
+                : copyFailed
+                  ? t("actions.copyFailed")
+                  : t("actions.copyRaw")}
             </button>
             <a
               href={downloadHref}
@@ -514,7 +522,9 @@ function SkillsToc({ headings, activeHeadingId, onHeadingClick, t }: SkillsTocPr
   return (
     <aside className="hidden min-h-0 flex-col overflow-hidden rounded-2xl border border-neutral-200/50 bg-white/70 shadow-lg backdrop-blur-xl lg:flex dark:border-neutral-800/60 dark:bg-neutral-950/60">
       <div className="shrink-0 border-b border-neutral-200/50 px-4 py-3 dark:border-neutral-800/60">
-        <p className={`${geist.className} text-[0.65rem] font-semibold uppercase tracking-[0.32em] text-neutral-500 dark:text-neutral-400`}>
+        <p
+          className={`${geist.className} text-[0.65rem] font-semibold uppercase tracking-[0.32em] text-neutral-500 dark:text-neutral-400`}
+        >
           {t("toc.title")}
         </p>
       </div>
@@ -539,7 +549,7 @@ function SkillsToc({ headings, activeHeadingId, onHeadingClick, t }: SkillsTocPr
                       heading.level === 3 ? "pl-5" : "",
                       isActive
                         ? "bg-[hsl(var(--accent))]/10 font-medium text-neutral-900 dark:text-neutral-50"
-                        : "text-neutral-500 hover:text-neutral-800 hover:bg-neutral-100/80 dark:text-neutral-400 dark:hover:text-neutral-200 dark:hover:bg-white/5",
+                        : "text-neutral-500 hover:text-neutral-800 hover:bg-neutral-100/80 dark:text-neutral-400 dark:hover:text-neutral-200 dark:hover:bg-white/5"
                     )}
                   >
                     {heading.text}

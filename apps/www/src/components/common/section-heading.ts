@@ -9,8 +9,3 @@ const BASE_HEADING_CLASSES =
 export const sectionHeadingClass = (extra?: string): string => {
   return cn(geist.className, BASE_HEADING_CLASSES, extra);
 };
-
-
-
-
-

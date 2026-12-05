@@ -35,7 +35,9 @@ export function SkillsSetupPage({ script }: SkillsSetupPageProps) {
         </Link>
 
         <header className="space-y-5">
-          <h1 className={`${geist.className} text-3xl font-bold leading-tight text-neutral-950 dark:text-neutral-50 sm:text-4xl`}>
+          <h1
+            className={`${geist.className} text-3xl font-bold leading-tight text-neutral-950 dark:text-neutral-50 sm:text-4xl`}
+          >
             {t("setup.hero.title")}
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-neutral-600 dark:text-neutral-300">

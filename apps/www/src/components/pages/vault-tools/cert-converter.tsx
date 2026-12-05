@@ -1,21 +1,21 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Copy, Check, ArrowRight } from "phosphor-react";
+import { ArrowRight, Check, Copy } from "phosphor-react";
 import { useCallback, useMemo, useState } from "react";
 
 import { geist } from "@/app/fonts";
 import {
-  type SourceType,
-  type TargetType,
-  type TargetCategory,
   type CertParams,
   DEFAULT_PARAMS,
-  SOURCE_GROUPS,
-  TARGET_META,
-  getValidTargets,
-  getOperationSpec,
   generateCommand,
+  getOperationSpec,
+  getValidTargets,
+  SOURCE_GROUPS,
+  type SourceType,
+  TARGET_META,
+  type TargetCategory,
+  type TargetType,
 } from "@/lib/vault-tools/cert-commands";
 
 const CATEGORY_ORDER: readonly TargetCategory[] = [
@@ -34,10 +34,7 @@ export function CertConverter() {
   const [copied, setCopied] = useState(false);
   const [showSubject, setShowSubject] = useState(false);
 
-  const targets = useMemo(
-    () => (source ? getValidTargets(source) : []),
-    [source],
-  );
+  const targets = useMemo(() => (source ? getValidTargets(source) : []), [source]);
 
   const groupedTargets = useMemo(() => {
     const groups: Record<string, TargetType[]> = {};
@@ -46,19 +43,20 @@ export function CertConverter() {
       if (!groups[cat]) groups[cat] = [];
       groups[cat].push(tgt);
     }
-    return CATEGORY_ORDER
-      .filter((cat) => (groups[cat]?.length ?? 0) > 0)
-      .map((cat) => ({ category: cat, items: groups[cat] }));
+    return CATEGORY_ORDER.filter((cat) => (groups[cat]?.length ?? 0) > 0).map((cat) => ({
+      category: cat,
+      items: groups[cat],
+    }));
   }, [targets]);
 
   const spec = useMemo(
     () => (source && target ? getOperationSpec(source, target) : null),
-    [source, target],
+    [source, target]
   );
 
   const command = useMemo(
     () => (source && target ? generateCommand(source, target, params) : null),
-    [source, target, params],
+    [source, target, params]
   );
 
   const handleSourceSelect = useCallback((s: SourceType) => {
@@ -92,12 +90,16 @@ export function CertConverter() {
   const hasSubjectFields = spec?.params.some((p) => p.key === "cn") ?? false;
 
   const subjectKeys: Array<keyof CertParams> = [
-    "cn", "org", "ou", "country", "state", "locality", "email",
+    "cn",
+    "org",
+    "ou",
+    "country",
+    "state",
+    "locality",
+    "email",
   ];
 
-  const coreParams = spec?.params.filter(
-    (p) => !subjectKeys.includes(p.key),
-  );
+  const coreParams = spec?.params.filter((p) => !subjectKeys.includes(p.key));
 
   return (
     <div className="space-y-6">
@@ -128,9 +130,7 @@ export function CertConverter() {
                           : "text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800/60"
                       }`}
                     >
-                      <span className="block font-medium leading-snug">
-                        {t(`source.${s}`)}
-                      </span>
+                      <span className="block font-medium leading-snug">{t(`source.${s}`)}</span>
                       <span className="block text-[0.65rem] leading-snug text-neutral-500 dark:text-neutral-500">
                         {t(`source.${s}Hint`)}
                       </span>
@@ -144,10 +144,7 @@ export function CertConverter() {
 
         {/* Arrow */}
         <div className="hidden items-center justify-center md:flex">
-          <ArrowRight
-            className="h-4 w-4 text-neutral-300 dark:text-neutral-700"
-            weight="bold"
-          />
+          <ArrowRight className="h-4 w-4 text-neutral-300 dark:text-neutral-700" weight="bold" />
         </div>
 
         {/* Right: I want */}
@@ -176,9 +173,7 @@ export function CertConverter() {
                             : "text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800/60"
                         }`}
                       >
-                        <span className="block font-medium leading-snug">
-                          {t(`target.${tgt}`)}
-                        </span>
+                        <span className="block font-medium leading-snug">{t(`target.${tgt}`)}</span>
                         <span className="block text-[0.65rem] leading-snug text-neutral-500 dark:text-neutral-500">
                           {t(`target.${tgt}Hint`)}
                         </span>
@@ -226,9 +221,7 @@ export function CertConverter() {
                 onClick={() => setShowSubject((p) => !p)}
                 className="text-xs font-medium text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
               >
-                {showSubject
-                  ? t("params.hideSubject")
-                  : t("params.showSubject")}
+                {showSubject ? t("params.hideSubject") : t("params.showSubject")}
               </button>
 
               {showSubject && (

@@ -35,7 +35,10 @@ const TERMINAL_MESSAGE_LIST_KEY = "terminal:messages";
 const TERMINAL_MESSAGE_MAX_ENTRIES = 100;
 const TERMINAL_MESSAGE_TTL_SECONDS = 60 * 60 * 24 * 7;
 
-const toTerminalMessageRecord = (row: DbTerminalMessage, reportCount: number = 0): TerminalMessageRecord => ({
+const toTerminalMessageRecord = (
+  row: DbTerminalMessage,
+  reportCount: number = 0
+): TerminalMessageRecord => ({
   id: row.id,
   sessionId: row.sessionId,
   textDefault: row.textDefault,
@@ -61,7 +64,9 @@ const parseRecord = (payload: string): TerminalMessageRecord | null => {
     }
 
     const reportCountValue =
-      typeof parsed.reportCount === "number" && Number.isFinite(parsed.reportCount) ? parsed.reportCount : 0;
+      typeof parsed.reportCount === "number" && Number.isFinite(parsed.reportCount)
+        ? parsed.reportCount
+        : 0;
 
     return {
       id: parsed.id,
@@ -96,7 +101,7 @@ const cacheMessages = async (records: TerminalMessageRecord[]): Promise<void> =>
 };
 
 export const persistTerminalMessage = async (
-  input: PersistTerminalMessageInput,
+  input: PersistTerminalMessageInput
 ): Promise<TerminalMessageRecord> => {
   const record: TerminalMessageRecord = {
     id: randomUUID(),
@@ -128,18 +133,14 @@ export const persistTerminalMessage = async (
 };
 
 export const fetchRecentTerminalMessages = async (
-  limit: number,
+  limit: number
 ): Promise<TerminalMessageRecord[]> => {
   if (limit <= 0) {
     return [];
   }
 
   const boundedLimit = Math.min(limit, TERMINAL_MESSAGE_MAX_ENTRIES);
-  const rawEntries = await redis.lrange(
-    TERMINAL_MESSAGE_LIST_KEY,
-    0,
-    boundedLimit - 1,
-  );
+  const rawEntries = await redis.lrange(TERMINAL_MESSAGE_LIST_KEY, 0, boundedLimit - 1);
 
   const parsedEntries = rawEntries
     .map((entry) => parseRecord(entry))
@@ -178,7 +179,7 @@ export const rebuildTerminalMessageCache = async (): Promise<void> => {
 };
 
 export const updateTerminalMessage = async (
-  input: UpdateTerminalMessageInput,
+  input: UpdateTerminalMessageInput
 ): Promise<TerminalMessageRecord | null> => {
   const [updated] = await db
     .update(terminalMessages)
@@ -200,7 +201,10 @@ export const updateTerminalMessage = async (
 };
 
 export const deleteTerminalMessageById = async (id: string): Promise<boolean> => {
-  const deleted = await db.delete(terminalMessages).where(eq(terminalMessages.id, id)).returning({ id: terminalMessages.id });
+  const deleted = await db
+    .delete(terminalMessages)
+    .where(eq(terminalMessages.id, id))
+    .returning({ id: terminalMessages.id });
 
   if (deleted.length === 0) {
     return false;
@@ -210,4 +214,4 @@ export const deleteTerminalMessageById = async (id: string): Promise<boolean> =>
   return true;
 };
 
-export type { TerminalMessageRecord, PersistTerminalMessageInput, UpdateTerminalMessageInput };
+export type { PersistTerminalMessageInput, TerminalMessageRecord, UpdateTerminalMessageInput };

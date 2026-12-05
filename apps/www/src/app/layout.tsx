@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { QueryProvider } from "@/components/providers/query-provider";
-import { ThemeProvider } from "@/components/providers/theme-provider";
-import { PathNormalizer } from "@/components/providers/path-normalizer";
-import { ScrollReset } from "@/components/providers/scroll-reset";
 import { Topbar } from "@/components/layout/topbar";
 import { IntlProvider } from "@/components/providers/intl-provider";
+import { PathNormalizer } from "@/components/providers/path-normalizer";
+import { QueryProvider } from "@/components/providers/query-provider";
+import { ScrollReset } from "@/components/providers/scroll-reset";
 import { TanstackDevtools } from "@/components/providers/tanstack-devtools";
+import { ThemeProvider } from "@/components/providers/theme-provider";
 import { buildMetadata } from "@/lib/seo";
 import "./globals.css";
 
@@ -41,7 +41,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="min-h-screen bg-background text-foreground antialiased">
         <IntlProvider defaultLocale={locale} defaultMessages={messages}>
           <QueryProvider>
-            <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+            <ThemeProvider
+              attribute="class"
+              defaultTheme="dark"
+              enableSystem
+              disableTransitionOnChange
+            >
               <PathNormalizer />
               <ScrollReset />
               <Topbar />

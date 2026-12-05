@@ -9,7 +9,7 @@ type SectionIntersectionOptions = {
 
 export function useSectionIntersection(
   sectionId: string,
-  { rootMargin = "200px", threshold = 0 }: SectionIntersectionOptions = {},
+  { rootMargin = "200px", threshold = 0 }: SectionIntersectionOptions = {}
 ): boolean {
   const [hasIntersected, setHasIntersected] = useState(false);
 
@@ -41,7 +41,7 @@ export function useSectionIntersection(
           }
         }
       },
-      { rootMargin, threshold },
+      { rootMargin, threshold }
     );
 
     observer.observe(target);
@@ -53,10 +53,3 @@ export function useSectionIntersection(
 
   return hasIntersected;
 }
-
-
-
-
-
-
-

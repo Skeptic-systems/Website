@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, type MutableRefObject } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { type MutableRefObject, useEffect, useRef } from "react";
 
 export const gsapSectionConfig = {
   triggerStart: "top 80%",
@@ -35,7 +35,7 @@ const ensureScrollTrigger = (): void => {
 };
 
 export function useGsapSection<T extends HTMLElement>(
-  setup: GsapSectionSetup<T>,
+  setup: GsapSectionSetup<T>
 ): MutableRefObject<T | null> {
   const ref = useRef<T | null>(null);
 
@@ -57,5 +57,3 @@ export function useGsapSection<T extends HTMLElement>(
 
   return ref;
 }
-
-

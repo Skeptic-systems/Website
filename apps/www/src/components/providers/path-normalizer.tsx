@@ -17,5 +17,3 @@ export function PathNormalizer() {
 
   return null;
 }
-
-

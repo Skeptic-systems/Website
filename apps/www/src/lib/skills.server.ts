@@ -1,4 +1,4 @@
-import { readFile, readdir } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 import {
@@ -6,9 +6,9 @@ import {
   extractHeadings,
   normalizeSkillSlug,
   resolveWikiLinks,
-  splitSkillMarkdown,
   type SkillDocument,
   type SkillListItem,
+  splitSkillMarkdown,
 } from "@/lib/skills.shared";
 
 export type {
@@ -29,7 +29,7 @@ const SKILLS_PUBLIC_DIR = path.join(process.cwd(), "public", "skills");
 
 const readSkillFile = async (
   filename: string,
-  knownSlugs: ReadonlySet<string>,
+  knownSlugs: ReadonlySet<string>
 ): Promise<SkillDocument | null> => {
   const filePath = path.join(SKILLS_PUBLIC_DIR, filename);
 
@@ -69,7 +69,9 @@ const listSkillFilenames = async (): Promise<string[]> => {
     return [];
   }
 
-  return entries.filter((entry) => entry.toLowerCase().endsWith(".md")).sort((left, right) => left.localeCompare(right));
+  return entries
+    .filter((entry) => entry.toLowerCase().endsWith(".md"))
+    .sort((left, right) => left.localeCompare(right));
 };
 
 export const listSkills = async (): Promise<SkillListItem[]> => {

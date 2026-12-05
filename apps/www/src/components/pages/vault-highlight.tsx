@@ -1,25 +1,17 @@
 "use client";
 
+import { IconBrandDocker, IconCertificate, IconClock, IconTerminal2 } from "@tabler/icons-react";
+import { motion } from "motion/react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useCallback, type ReactNode } from "react";
-import { motion } from "motion/react";
-import {
-  IconCertificate,
-  IconClock,
-  IconBrandDocker,
-  IconTerminal2,
-} from "@tabler/icons-react";
 import { Brain, CaretRight } from "phosphor-react";
+import { type ReactNode, useCallback } from "react";
 
 import { geist } from "@/app/fonts";
 import { sectionHeadingClass } from "@/components/common/section-heading";
-import {
-  type GsapSectionSetup,
-  useGsapSection,
-} from "@/lib/gsap-animations";
-import { buildVaultToolHref, VAULT_TOOLS } from "@/lib/vault";
+import { type GsapSectionSetup, useGsapSection } from "@/lib/gsap-animations";
 import { cn } from "@/lib/utils";
+import { buildVaultToolHref, VAULT_TOOLS } from "@/lib/vault";
 
 type IconRenderer = (props: { className: string }) => ReactNode;
 
@@ -77,41 +69,60 @@ export function VaultHighlight() {
 
     const heading = node.querySelector<HTMLElement>("[data-animate='section-heading']");
     if (heading) {
-      gsap.fromTo(heading, { y: 20, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.45, ease,
-        scrollTrigger: { trigger: heading, start: "top 88%", once: true },
-        clearProps: "all",
-      });
+      gsap.fromTo(
+        heading,
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.45,
+          ease,
+          scrollTrigger: { trigger: heading, start: "top 88%", once: true },
+          clearProps: "all",
+        }
+      );
     }
 
     const copies = node.querySelectorAll<HTMLElement>("[data-animate='section-copy']");
     copies.forEach((copy, index) => {
-      gsap.fromTo(copy, { y: 12, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.3, ease, delay: index * 0.04,
-        scrollTrigger: { trigger: copy, start: "top 88%", once: true },
-        clearProps: "all",
-      });
+      gsap.fromTo(
+        copy,
+        { y: 12, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.3,
+          ease,
+          delay: index * 0.04,
+          scrollTrigger: { trigger: copy, start: "top 88%", once: true },
+          clearProps: "all",
+        }
+      );
     });
 
     const cards = node.querySelectorAll<HTMLElement>("[data-animate='vault-hl-card']");
     if (cards.length > 0) {
-      gsap.fromTo(cards, { y: 18, opacity: 0, scale: 0.96 }, {
-        y: 0, opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)",
-        stagger: 0.05,
-        scrollTrigger: { trigger: cards[0], start: "top 84%", once: true },
-        clearProps: "transform,opacity",
-      });
+      gsap.fromTo(
+        cards,
+        { y: 18, opacity: 0, scale: 0.96 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.35,
+          ease: "back.out(1.4)",
+          stagger: 0.05,
+          scrollTrigger: { trigger: cards[0], start: "top 84%", once: true },
+          clearProps: "transform,opacity",
+        }
+      );
     }
   }, []);
 
   const sectionRef = useGsapSection<HTMLDivElement>(vaultAnimation);
 
   return (
-    <section
-      ref={sectionRef}
-      id="vault"
-      className="relative w-full overflow-hidden"
-    >
+    <section ref={sectionRef} id="vault" className="relative w-full overflow-hidden">
       <div className="absolute inset-0 [background-size:40px_40px] [background-image:linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)] dark:[background-image:linear-gradient(to_right,#262626_1px,transparent_1px),linear-gradient(to_bottom,#262626_1px,transparent_1px)]" />
       <div className="accent-glow-layer-right" />
       <div className="accent-glow-layer-left-lower" />
@@ -120,10 +131,7 @@ export function VaultHighlight() {
       <div className="relative z-10 px-6 py-24 sm:py-28">
         <div className="mx-auto w-full max-w-6xl">
           <div className="flex flex-col items-center gap-4 text-center">
-            <h2
-              data-animate="section-heading"
-              className={sectionHeadingClass("text-center")}
-            >
+            <h2 data-animate="section-heading" className={sectionHeadingClass("text-center")}>
               {t("headline")}
             </h2>
 
@@ -186,7 +194,7 @@ function VaultHighlightCard({ item, t }: VaultHighlightCardProps) {
           <div
             className={cn(
               "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-900/90 text-white shadow-md ring-1 ring-white/10 dark:bg-white/10",
-              item.accent,
+              item.accent
             )}
           >
             {item.icon({ className: "h-5 w-5" })}
@@ -198,7 +206,9 @@ function VaultHighlightCard({ item, t }: VaultHighlightCardProps) {
         </div>
 
         <div className="relative min-w-0 flex-1 space-y-1.5">
-          <h3 className={`${geist.className} text-base font-bold text-neutral-900 dark:text-neutral-50`}>
+          <h3
+            className={`${geist.className} text-base font-bold text-neutral-900 dark:text-neutral-50`}
+          >
             {t(`items.${item.key}.title`)}
           </h3>
           <p className="text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">

@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { eq, gt, lt } from "drizzle-orm";
-import { db } from "../db";
-import { redis } from "../lib/redis";
 import { terminalSessionEnv } from "../config/env";
+import { db } from "../db";
 import { terminalSessions } from "../db/schema";
+import { redis } from "../lib/redis";
 
 const SESSION_PREFIX = "terminal:session:";
 const { ttlSeconds, textLimit } = terminalSessionEnv;
@@ -233,4 +233,3 @@ export const loadTerminalSession = async (sessionId: string): Promise<TerminalSe
   await syncSessionState(normalized);
   return normalized;
 };
-

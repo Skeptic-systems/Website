@@ -1,4 +1,4 @@
-import { getAccentColor, hexToRgba, type GitHubRepositoryLanguage } from "@/lib/github";
+import { type GitHubRepositoryLanguage, getAccentColor, hexToRgba } from "@/lib/github";
 
 type LanguageBadgeProps = {
   language: GitHubRepositoryLanguage;
@@ -26,5 +26,3 @@ export function LanguageBadge({ language }: LanguageBadgeProps) {
     </span>
   );
 }
-
-

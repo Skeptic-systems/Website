@@ -20,4 +20,3 @@ export const loadTerminalContext = async (): Promise<string> => {
     throw new Error(`Failed to load terminal AI context: ${message}`);
   }
 };
-

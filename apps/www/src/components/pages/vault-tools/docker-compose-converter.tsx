@@ -41,8 +41,10 @@ function HighlightedYaml({ yaml }: { yaml: string }) {
   return (
     <>
       {lines.map((line, lineIdx) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: lines are positional within the document
         <span key={`${lineIdx}-${line}`}>
           {tokenizeLine(line).map((token, tokenIdx) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: tokens are positional within a line
             <span key={`${tokenIdx}-${token.text}`} className={token.className}>
               {token.text}
             </span>

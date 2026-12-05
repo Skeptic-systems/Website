@@ -130,7 +130,7 @@ const buildUserPrompt = (toonPayload: string): string =>
   ].join("\n\n");
 
 export const moderateTerminalMessage = async (
-  input: TerminalModerationInput,
+  input: TerminalModerationInput
 ): Promise<TerminalModerationResult> => {
   try {
     const baseContext = await loadTerminalContext();
@@ -185,12 +185,10 @@ export const moderateTerminalMessage = async (
       textDe: trimmedDe,
     };
   } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Unknown moderation failure";
+    const message = error instanceof Error ? error.message : "Unknown moderation failure";
     logDebug("Moderation exception", { sessionId: input.session.id, error: message });
     throw new Error(`Terminal moderation failed: ${message}`);
   }
 };
 
 export type { TerminalModerationInput, TerminalModerationResult };
-

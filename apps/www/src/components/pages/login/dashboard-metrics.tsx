@@ -11,12 +11,9 @@ export function DashboardMetricsSection() {
         {t("nav.placeholders.metrics.badge")}
       </p>
       <h2 className="mt-3 text-2xl font-semibold">{t("nav.placeholders.metrics.title")}</h2>
-      <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-300">{t("nav.placeholders.metrics.body")}</p>
+      <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-300">
+        {t("nav.placeholders.metrics.body")}
+      </p>
     </section>
   );
 }
-
-
-
-
-

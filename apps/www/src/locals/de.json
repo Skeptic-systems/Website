@@ -294,8 +294,7 @@
         "body": "Auf der Systemseite bin ich sowohl in der Windows- als auch in der Linux-Welt zu Hause, hauptsächlich mit Ubuntu und Debian. Ich arbeite mit gängigen Virtualisierungs-Stacks wie Hyper-V, VMware und Proxmox und deploye sowie verwalte Container mit Docker, Podman und Kubernetes. Für Sicherheit und Netzwerk übernehme ich Firewalls, Routing und Edge-Services mit Tools wie Securepoint, Cloudflare und nginx als Reverse Proxy."
       }
     }
-  }
-  ,
+  },
   "tools": {
     "title": "Sprachen & Tools",
     "accent": "STACK & WORKFLOW",
@@ -360,8 +359,7 @@
         }
       }
     }
-  }
-  ,
+  },
   "terminal": {
     "accent": "COMMUNITY FEED",
     "title": "Community Terminal",
@@ -430,8 +428,7 @@
         "error": "Die Meldung konnte nicht gesendet werden."
       }
     }
-  }
-  ,
+  },
   "activity": {
     "title": "Aktivität",
     "sections": {
@@ -450,8 +447,7 @@
       "noActivities": "Keine weitere Aktivität erkannt.",
       "noTracks": "Derzeit keine Favoriten vorhanden."
     }
-  }
-  ,
+  },
   "selfhosted": {
     "title": "Selfhosted",
     "intro": {
@@ -520,8 +516,7 @@
         "generatedAt": "Zuletzt aktualisiert {timestamp}"
       }
     }
-  }
-  ,
+  },
   "skills": {
     "meta": {
       "title": "AI Skills",
@@ -930,8 +925,7 @@
       "notFoundTitle": "Dieses Projekt konnten wir nicht finden.",
       "notFoundBody": "Der Link ist vielleicht veraltet oder das Repository ist nicht mehr angepinnt. Kehre zur Übersicht zurück, um verfügbare Projekte zu durchstöbern."
     }
-  }
-  ,
+  },
   "privacy": {
     "meta": {
       "title": "Datenschutzerklärung",
@@ -1006,11 +1000,7 @@
     "operator": {
       "heading": "Betreiber der Website",
       "name": "Jonas Vieth",
-      "address": [
-        "Wienerstraße 25",
-        "91056 Erlangen",
-        "Bayern, Deutschland"
-      ],
+      "address": ["Wienerstraße 25", "91056 Erlangen", "Bayern, Deutschland"],
       "emailLabel": "E-Mail (bevorzugt)",
       "email": "mail@jonas-vieth.de",
       "phoneLabel": "Telefon",
@@ -1201,8 +1191,7 @@
         "yearly": "Jährlich am 1. Januar um Mitternacht"
       }
     }
-  }
-  ,
+  },
   "quickCommands": {
     "library": "Command Library",
     "copy": "Kopieren",

@@ -57,6 +57,7 @@ export function LocaleToggle() {
         >
           {LOCALES.map((loc) => (
             <button
+              type="button"
               key={loc}
               role="menuitemradio"
               aria-checked={currentLocale === loc}
@@ -66,7 +67,7 @@ export function LocaleToggle() {
                   window.localStorage.setItem("www-locale", loc);
                 } catch {}
                 window.dispatchEvent(
-                  new CustomEvent("app:locale-changed", { detail: { locale: loc } }),
+                  new CustomEvent("app:locale-changed", { detail: { locale: loc } })
                 );
               }}
               className={`flex w-full items-center justify-between rounded-sm px-2 py-1.5 text-sm hover:bg-accent hover:text-accent-foreground ${
@@ -75,7 +76,9 @@ export function LocaleToggle() {
             >
               <span className="uppercase">{t(LOCALE_LABEL_KEYS[loc])}</span>
               {currentLocale === loc ? (
-                <span aria-hidden className="text-xs">✓</span>
+                <span aria-hidden className="text-xs">
+                  ✓
+                </span>
               ) : null}
             </button>
           ))}
