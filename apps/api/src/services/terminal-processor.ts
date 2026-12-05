@@ -33,11 +33,29 @@ type TerminalModerationResult =
       reason: string;
     };
 
+type ReasoningEffort = "none" | "minimal" | "low" | "medium" | "high";
+
+const REASONING_EFFORTS: readonly ReasoningEffort[] = ["none", "minimal", "low", "medium", "high"];
+const REASONING_MODEL_PATTERN = /^(gpt-([5-9]|\d{2,})|o\d)/;
+
+// Reasoning models only accept function tools in chat completions when
+// reasoning is disabled, so default them to "none" unless configured.
+const resolveReasoningEffort = (): ReasoningEffort | undefined => {
+  const configured = terminalModerationEnv.reasoningEffort as ReasoningEffort | undefined;
+  if (configured && REASONING_EFFORTS.includes(configured)) {
+    return configured;
+  }
+
+  return REASONING_MODEL_PATTERN.test(terminalModerationEnv.model) ? "none" : undefined;
+};
+
 const createModerationChain = () => {
+  const reasoningEffort = resolveReasoningEffort();
   const model = new ChatOpenAI({
     apiKey: terminalModerationEnv.openAIApiKey,
     model: terminalModerationEnv.model,
     temperature: 0,
+    ...(reasoningEffort ? { reasoning: { effort: reasoningEffort } } : {}),
   });
 
   return model.withStructuredOutput(moderationSchema, {

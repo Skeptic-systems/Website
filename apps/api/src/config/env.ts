@@ -123,6 +123,7 @@ export const terminalSessionEnv = {
 export const terminalModerationEnv = {
   openAIApiKey: readEnv("OPENAI_API_KEY"),
   model: readEnv("TERMINAL_OPENAI_MODEL"),
+  reasoningEffort: readOptionalEnv("TERMINAL_OPENAI_REASONING_EFFORT"),
   debugVerbose: parseBooleanEnv(readOptionalEnv("TERMINAL_AI_DEBUG")),
 };
 
