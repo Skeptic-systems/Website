@@ -37,7 +37,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "@tanstack/react-query-devtools": "^5.108.4",
+    "@tanstack/react-query-devtools": "^5.108.7",
     "@tanstack/router-devtools": "^1.167.4",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
