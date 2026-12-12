@@ -21,7 +21,7 @@
     "@langchain/openai": "^1.8.6",
     "@spotify/web-api-ts-sdk": "^1.2.0",
     "@toon-format/toon": "^4.4.0",
-    "better-auth": "^1.7.29",
+    "better-auth": "^1.7.30",
     "dotenv": "^18.0.10",
     "dotenv-cli": "^11.1.0",
     "drizzle-kit": "^0.31.11",
