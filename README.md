@@ -68,7 +68,7 @@ The website blends storytelling with real-time integrations. Visitors can explor
 ## Highlights
 - **Interactive terminal**: Submit moderated messages that flow into a multilingual message feed with rate limiting and session persistence.
 - **AI moderation pipeline**: Orchestrated with [LangChain](https://www.langchain.com/) and [OpenAI](https://platform.openai.com/), using [Toon Format](https://github.com/toon-format/toon) prompts to minimise token usage.
-- **Live data integrations**: Background jobs pull from GitHub, Spotify, Jellyfin, and other services for the activity and self-hosted sections.
+- **Live data integrations**: Background jobs pull from GitHub, Spotify, and Discord for the activity section.
 - **Two-language experience**: Server and client components read from `apps/www/src/locals`, offering a consistent bilingual UI.
 - **Dynamic accent system**: Visitors can switch the accent palette, driving a site-wide glow theme showcased in the tools section.
 - **Self-hosted showcase**: Dedicated section for infrastructure projects, powered by the same API that operates the terminal.
@@ -117,11 +117,6 @@ The terminal is a core feature that mixes UX polish with backend automation:
 <figure>
   <img src="docs/assets/projects.png" alt="Projects grid with hover states" width="880" />
   <figcaption>Projects Overview</figcaption>
-</figure>
-
-<figure>
-  <img src="docs/assets/selfhosted-pt.png" alt="Self-hosted infrastructure cards" width="880" />
-  <figcaption>Self-Hosted Services</figcaption>
 </figure>
 
 <figure>
@@ -230,11 +225,6 @@ SPOTIFY_CLIENT_ID=
 SPOTIFY_CLIENT_SECRET=
 DISCORD_USER_ID=
 GITHUB_TOKEN=
-PELICAN_API_URL=
-PELICAN_API_KEY=
-PELICAN_SITE_IDENTIFIER=
-JELLYFIN_BASE_URL=
-JELLYFIN_API_KEY=
 
 # Terminal
 TERMINAL_SESSION_COOKIE_NAME=user_id

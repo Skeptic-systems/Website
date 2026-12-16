@@ -4,7 +4,6 @@ import { AboutMe } from "@/components/pages/aboutme";
 import { Activity } from "@/components/pages/activity";
 import { Hero } from "@/components/pages/hero";
 import { Projects } from "@/components/pages/projects";
-import { Selfhosted } from "@/components/pages/selfhosted";
 import { Terminal } from "@/components/pages/terminal";
 import { Tools } from "@/components/pages/tools";
 import { VaultHighlight } from "@/components/pages/vault-highlight";
@@ -22,7 +21,6 @@ export default function HomePage() {
       <Tools />
       <VaultHighlight />
       <Projects />
-      <Selfhosted />
       <Footer />
       <SrSections />
     </main>

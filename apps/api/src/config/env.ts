@@ -138,20 +138,7 @@ export const discordEnv = {
   apiBaseUrl: readOptionalEnv("LANYARD_API_BASE_URL") ?? "https://api.lanyard.rest",
 };
 
-export const pelicanEnv = {
-  apiBaseUrl: readEnv("PELICAN_API_URL"),
-  apiKey: readEnv("PELICAN_API_KEY"),
-  siteIdentifier: readOptionalEnv("PELICAN_SITE_IDENTIFIER"),
-};
 
-export const jellyfinEnv = {
-  apiBaseUrl: readEnv("JELLYFIN_BASE_URL"),
-  apiKey: readEnv("JELLYFIN_API_KEY"),
-  clientName: readOptionalEnv("JELLYFIN_CLIENT_NAME"),
-  deviceName: readOptionalEnv("JELLYFIN_DEVICE_NAME"),
-  deviceId: readOptionalEnv("JELLYFIN_DEVICE_ID"),
-  appVersion: readOptionalEnv("JELLYFIN_APP_VERSION"),
-};
 
 export const githubEnv = {
   token: readEnv("GITHUB_TOKEN"),

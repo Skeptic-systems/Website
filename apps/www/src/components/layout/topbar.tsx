@@ -26,7 +26,6 @@ export function Topbar() {
     { name: t("links.about"), link: "/#about" },
     { name: t("links.tools"), link: "/#tools" },
     { name: t("links.vault"), link: "/vault" },
-    { name: t("links.selfhosted"), link: "/#selfhosted" },
   ];
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);

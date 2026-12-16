@@ -7,16 +7,12 @@ import { rewriteAuthCookies } from "./lib/cookies";
 import { authRoutes } from "./routes/auth";
 import { discordRoutes } from "./routes/discord";
 import { githubRoutes } from "./routes/github";
-import { jellyfinRoutes } from "./routes/jellyfin";
-import { pelicanRoutes } from "./routes/pelican";
 import { spotifyRoutes } from "./routes/spotify";
 import { terminalRoutes } from "./routes/terminal";
 import { initializeAuth } from "./services/auth";
 import { initializeDatabase } from "./services/database";
 import { verifyDiscordConnection } from "./services/discord";
 import { verifyGitHubConnection } from "./services/github";
-import { verifyJellyfinConnection } from "./services/jellyfin";
-import { verifyPelicanConnection } from "./services/pelican";
 import { verifyRedisConnection } from "./services/redis";
 import { verifySpotifyConnection } from "./services/spotify";
 import { initializeTerminalPersistence } from "./services/terminal-persistence";
@@ -52,8 +48,6 @@ app.route("/auth", authRoutes);
 app.route("/github", githubRoutes);
 app.route("/spotify", spotifyRoutes);
 app.route("/discord", discordRoutes);
-app.route("/pelican", pelicanRoutes);
-app.route("/jellyfin", jellyfinRoutes);
 app.route("/terminal", terminalRoutes);
 
 const port = process.env.PORT ? parseInt(process.env.PORT, 10) : 3001;
@@ -88,36 +82,6 @@ const registeredRoutes = [
     method: "GET",
     path: "/discord/presence",
     description: "Discord presence",
-  },
-  {
-    method: "GET",
-    path: "/pelican/servers/:identifier/resources",
-    description: "Pelican server resources",
-  },
-  {
-    method: "GET",
-    path: "/pelican/active-server",
-    description: "Active Pelican servers",
-  },
-  {
-    method: "GET",
-    path: "/pelican/total-number",
-    description: "Total Pelican servers",
-  },
-  {
-    method: "GET",
-    path: "/pelican/servers/overview",
-    description: "Pelican server overview",
-  },
-  {
-    method: "GET",
-    path: "/jellyfin/overview",
-    description: "Jellyfin overview statistics",
-  },
-  {
-    method: "GET",
-    path: "/jellyfin/active-sessions",
-    description: "Jellyfin active sessions",
   },
   {
     method: "GET",
@@ -202,21 +166,7 @@ const runStartupChecks = async (): Promise<void> => {
     console.error(`⚠️ Discord presence check failed: ${message}`);
   }
 
-  try {
-    await verifyPelicanConnection();
-    console.log("🟥 Pelican panel reachable");
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Unknown error";
-    console.error(`⚠️ Pelican connection check failed: ${message}`);
-  }
 
-  try {
-    await verifyJellyfinConnection();
-    console.log("🟦 Jellyfin server reachable");
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Unknown error";
-    console.error(`⚠️ Jellyfin connection check failed: ${message}`);
-  }
 };
 
 const bootstrap = async (): Promise<void> => {

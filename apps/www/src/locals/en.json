@@ -19,16 +19,14 @@
   },
   "home": {
     "sections": {
-      "tools": "Tools section placeholder",
-      "selfhosted": "Selfhosted section placeholder"
+      "tools": "Tools section placeholder"
     }
   },
   "navbar": {
     "links": {
       "about": "About",
       "tools": "Tools",
-      "vault": "Vault",
-      "selfhosted": "Selfhosted"
+      "vault": "Vault"
     },
     "cta": {
       "login": "Login",
@@ -446,75 +444,6 @@
       "notPlaying": "Nothing is playing right now.",
       "noActivities": "No other activity detected.",
       "noTracks": "No favorite tracks found right now."
-    }
-  },
-  "selfhosted": {
-    "title": "Selfhosted",
-    "intro": {
-      "title": "I like to keep my data where it belongs: with me.",
-      "bodyOne": "So I run a bunch of services on my own hardware – for work, learning and everyday life.",
-      "bodyTwo": "It’s part privacy, part control, and part “let’s see what breaks if I try this.”"
-    },
-    "common": {
-      "placeholder": "—"
-    },
-    "sections": {
-      "pelican": {
-        "title": "Pelican",
-        "accent": "Game server fleet",
-        "description": "Powered by Pelican and Wings, this cluster keeps game servers ready to spin up in seconds with tuned limits, automated housekeeping, and plugin support.",
-        "metrics": {
-          "total": "Total servers",
-          "active": "Active now",
-          "resources": "Memory in use",
-          "cpu": "Average CPU load"
-        },
-        "states": {
-          "error": "We couldn't load the Pelican servers right now.",
-          "empty": "No servers are running at the moment."
-        },
-        "cards": {
-          "uptime": "Uptime",
-          "limits": {
-            "cpu": "CPU",
-            "memory": "Memory",
-            "disk": "Disk space",
-            "unlimited": "Unlimited"
-          }
-        }
-      },
-      "jellyfin": {
-        "title": "Jellyfin",
-        "accent": "Media hub",
-        "description": "My Jellyfin stack serves movies, series and music from the homelab with hardware transcoding and instant device hand-off.",
-        "metrics": {
-          "active": "Active sessions",
-          "transcoding": "Transcoding",
-          "users": "Users",
-          "media": "Library items"
-        },
-        "states": {
-          "error": "We couldn't load the Jellyfin overview right now.",
-          "empty": "No one is streaming anything at the moment."
-        },
-        "server": {
-          "heading": "Server",
-          "os": "Operating system"
-        },
-        "sessions": {
-          "title": "Sessions",
-          "nowPlaying": "Now playing",
-          "paused": "Paused",
-          "idle": "Idle"
-        },
-        "library": {
-          "movies": "Movies",
-          "series": "Series",
-          "episodes": "Episodes",
-          "songs": "Songs"
-        },
-        "generatedAt": "Last updated {timestamp}"
-      }
     }
   },
   "skills": {
@@ -961,7 +890,7 @@
           "Session cookie \"user_id\" to keep terminal sessions, enforce rate limits, and prevent spam.",
           "Local storage entries for accent selection, language preference, theme choice, and terminal UI state."
         ],
-        "footer": "Legal basis: Art. 6(1)(f) GDPR together with \u00A7 25 Abs. 1 TDDDG/TTDSG for storage that is strictly necessary for providing this service. No separate consent banner is required."
+        "footer": "Legal basis: Art. 6(1)(f) GDPR together with § 25 Abs. 1 TDDDG/TTDSG for storage that is strictly necessary for providing this service. No separate consent banner is required."
       },
       {
         "title": "Terminal content and liability",
@@ -991,7 +920,7 @@
   "imprint": {
     "meta": {
       "title": "Imprint",
-      "tagline": "Legal disclosure pursuant to \u00A7 5 DDG and \u00A7 18 MStV.",
+      "tagline": "Legal disclosure pursuant to § 5 DDG and § 18 MStV.",
       "updated": "Last updated: 16 November 2025"
     },
     "actions": {
@@ -1000,7 +929,11 @@
     "operator": {
       "heading": "Site operator",
       "name": "Jonas Vieth",
-      "address": ["Wienerstra\u00DFe 25", "91056 Erlangen", "Bavaria, Germany"],
+      "address": [
+        "Wienerstraße 25",
+        "91056 Erlangen",
+        "Bavaria, Germany"
+      ],
       "emailLabel": "Email (preferred)",
       "email": "mail@jonas-vieth.de",
       "phoneLabel": "Phone",
@@ -1021,7 +954,7 @@
       {
         "title": "Editorial responsibility",
         "paragraphs": [
-          "Responsible under \u00A7 18 Abs. 2 MStV: Jonas Vieth, address as listed above."
+          "Responsible under § 18 Abs. 2 MStV: Jonas Vieth, address as listed above."
         ]
       },
       {
@@ -1093,7 +1026,7 @@
     },
     "meta": {
       "madeWith": "Made with <heart></heart> by Skeptic",
-      "copyright": "\u00A9 Skeptic Systems {start} - {end}",
+      "copyright": "© Skeptic Systems {start} - {end}",
       "secret": "Moneymarc aka Monetenmarc is the best"
     }
   },

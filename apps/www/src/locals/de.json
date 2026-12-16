@@ -19,16 +19,14 @@
   },
   "home": {
     "sections": {
-      "tools": "Tools Abschnitt Platzhalter",
-      "selfhosted": "Selfhosted Abschnitt Platzhalter"
+      "tools": "Tools Abschnitt Platzhalter"
     }
   },
   "navbar": {
     "links": {
       "about": "Über mich",
       "tools": "Tools",
-      "vault": "Tresor",
-      "selfhosted": "Selfhosted"
+      "vault": "Tresor"
     },
     "cta": {
       "login": "Anmelden",
@@ -446,75 +444,6 @@
       "notPlaying": "Aktuell läuft nichts.",
       "noActivities": "Keine weitere Aktivität erkannt.",
       "noTracks": "Derzeit keine Favoriten vorhanden."
-    }
-  },
-  "selfhosted": {
-    "title": "Selfhosted",
-    "intro": {
-      "title": "Ich bewahre meine Daten gerne dort auf, wo sie hingehören: bei mir.",
-      "bodyOne": "Deshalb betreibe ich eine ganze Reihe von Diensten auf eigener Hardware – für Arbeit, Lernen und den Alltag.",
-      "bodyTwo": "Das ist ein Teil Privatsphäre, ein Teil Kontrolle und ein Teil „Mal sehen, was passiert, wenn ich es ausprobiere.“"
-    },
-    "common": {
-      "placeholder": "—"
-    },
-    "sections": {
-      "pelican": {
-        "title": "Pelican",
-        "accent": "Game-Server-Flotte",
-        "description": "Mit Pelican und Wings starten meine Game-Server in Sekunden, mit abgestimmten Limits, automatisierten Wartungsjobs und Plugin-Support.",
-        "metrics": {
-          "total": "Server insgesamt",
-          "active": "Gerade aktiv",
-          "resources": "Genutzter Arbeitsspeicher",
-          "cpu": "Durchschnittliche CPU-Last"
-        },
-        "states": {
-          "error": "Die Pelican-Server konnten gerade nicht geladen werden.",
-          "empty": "Momentan läuft kein Server."
-        },
-        "cards": {
-          "uptime": "Laufzeit",
-          "limits": {
-            "cpu": "CPU",
-            "memory": "Arbeitsspeicher",
-            "disk": "Speicherplatz",
-            "unlimited": "Unbegrenzt"
-          }
-        }
-      },
-      "jellyfin": {
-        "title": "Jellyfin",
-        "accent": "Medienzentrale",
-        "description": "Jellyfin streamt Filme, Serien und Musik direkt aus dem Homelab – mit Hardware-Transcoding und nahtlosem Gerätewechsel.",
-        "metrics": {
-          "active": "Aktive Sitzungen",
-          "transcoding": "Transcoding",
-          "users": "Benutzer",
-          "media": "Bibliothekseinträge"
-        },
-        "states": {
-          "error": "Die Jellyfin-Übersicht konnte gerade nicht geladen werden.",
-          "empty": "Zurzeit streamt niemand etwas."
-        },
-        "server": {
-          "heading": "Server",
-          "os": "Betriebssystem"
-        },
-        "sessions": {
-          "title": "Sitzungen",
-          "nowPlaying": "Wiedergabe",
-          "paused": "Pausiert",
-          "idle": "Inaktiv"
-        },
-        "library": {
-          "movies": "Filme",
-          "series": "Serien",
-          "episodes": "Episoden",
-          "songs": "Songs"
-        },
-        "generatedAt": "Zuletzt aktualisiert {timestamp}"
-      }
     }
   },
   "skills": {
@@ -961,7 +890,7 @@
           "Session-Cookie \"user_id\" zur Aufrechterhaltung der Terminal-Sitzung, zur Durchsetzung von Limits und zum Schutz vor Spam.",
           "Local-Storage-Einträge für Akzentwahl, Sprache, Theme-Einstellung und Terminal-Oberflächenzustand."
         ],
-        "footer": "Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO in Verbindung mit \u00A7 25 Abs. 1 TDDDG/TTDSG für zwingend erforderliche Speicherung. Ein gesondertes Einwilligungs-Banner ist daher nicht notwendig."
+        "footer": "Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO in Verbindung mit § 25 Abs. 1 TDDDG/TTDSG für zwingend erforderliche Speicherung. Ein gesondertes Einwilligungs-Banner ist daher nicht notwendig."
       },
       {
         "title": "Haftung für Terminal-Inhalte",
@@ -991,7 +920,7 @@
   "imprint": {
     "meta": {
       "title": "Impressum",
-      "tagline": "Angaben gemäß \u00A7 5 DDG und \u00A7 18 MStV.",
+      "tagline": "Angaben gemäß § 5 DDG und § 18 MStV.",
       "updated": "Stand: 16. November 2025"
     },
     "actions": {
@@ -1000,7 +929,11 @@
     "operator": {
       "heading": "Betreiber der Website",
       "name": "Jonas Vieth",
-      "address": ["Wienerstraße 25", "91056 Erlangen", "Bayern, Deutschland"],
+      "address": [
+        "Wienerstraße 25",
+        "91056 Erlangen",
+        "Bayern, Deutschland"
+      ],
       "emailLabel": "E-Mail (bevorzugt)",
       "email": "mail@jonas-vieth.de",
       "phoneLabel": "Telefon",
@@ -1021,7 +954,7 @@
       {
         "title": "Verantwortlich für den Inhalt",
         "paragraphs": [
-          "Verantwortlich im Sinne des \u00A7 18 Abs. 2 MStV: Jonas Vieth, Anschrift wie oben."
+          "Verantwortlich im Sinne des § 18 Abs. 2 MStV: Jonas Vieth, Anschrift wie oben."
         ]
       },
       {
@@ -1093,7 +1026,7 @@
     },
     "meta": {
       "madeWith": "Mit <heart></heart> gemacht von Skeptic",
-      "copyright": "\u00A9 Skeptic Systems {start} - {end}",
+      "copyright": "© Skeptic Systems {start} - {end}",
       "secret": "Moneymarc aka Monetenmarc ist der Beste"
     }
   },

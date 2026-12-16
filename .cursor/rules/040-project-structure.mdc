@@ -29,7 +29,7 @@ alwaysApply: true
 
 ## apps/api layout
 - `src/routes` – All Hono route handlers grouped by integration (`github.ts`, `spotify.ts`, etc.); add new endpoints here.
-- `src/services` – Business logic and external service clients (GitHub, Discord, Jellyfin, Redis, terminal processing).
+- `src/services` – Business logic and external service clients (GitHub, Discord, Spotify, Redis, terminal processing).
 - `src/db` – Drizzle schema, migrations, and database bootstrap utilities.
 - `src/config` – Environment parsing and static configuration helpers.
 - `src/lib` – Reusable libraries such as Redis helpers.
