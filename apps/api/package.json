@@ -29,7 +29,7 @@
     "hono": "^4.13.23",
     "ioredis": "^6.1.1",
     "kysely": "^0.29.9",
-    "langchain": "^1.6.10",
+    "langchain": "^1.6.12",
     "neverthrow": "^8.2.0",
     "pg": "^8.23.1",
     "postgres": "^4.2.0",
