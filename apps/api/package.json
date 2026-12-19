@@ -18,7 +18,7 @@
     "@hono/node-server": "^2.1.11",
     "@hono/zod-validator": "^0.9.1",
     "@langchain/core": "^1.5.2",
-    "@langchain/openai": "^1.8.6",
+    "@langchain/openai": "^1.8.8",
     "@spotify/web-api-ts-sdk": "^1.2.0",
     "@toon-format/toon": "^4.4.0",
     "better-auth": "^1.7.29",
