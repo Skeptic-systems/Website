@@ -27,7 +27,7 @@
     "drizzle-kit": "^0.31.11",
     "drizzle-orm": "^0.45.4",
     "hono": "^4.13.23",
-    "ioredis": "^6.1.1",
+    "ioredis": "^6.2.0",
     "kysely": "^0.29.9",
     "langchain": "^1.6.10",
     "neverthrow": "^8.2.0",
